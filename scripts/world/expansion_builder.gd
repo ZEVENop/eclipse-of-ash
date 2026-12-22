@@ -598,7 +598,7 @@ func _chapel(pos: Vector3) -> void:
 	root.name = "AshenChapel"
 	root.position = pos
 	_chunk_holder(pos).add_child(root)
-	var stone := art._mat("castle_brick", Vector3(5, 4, 1),
+	var stone := art._mat("castle_stone", Vector3(5, 4, 1),
 		Color(0.72, 0.7, 0.75))
 	art._box(root, "ChapelNave", Vector3(0, 3.5, 0),
 		Vector3(10, 7, 16), stone, true)
@@ -736,7 +736,7 @@ func _cliff_path_point(t: float) -> Vector3:
 	var dir := (Vector3(g.x, 0, g.z) - Vector3(a.x, 0, a.z)).normalized()
 	var side := Vector3(-dir.z, 0, dir.x)
 	var p := a.lerp(g, t)
-	p += side * sin(t * PI * 2.3) * 8.0 * (1.0 - t * 0.55)
+	p += side * sin(t * PI * 3.0) * 14.0 * sin(t * PI)
 	p.y = 26.0 * t * t * (3.0 - 2.0 * t)
 	return p
 
@@ -762,12 +762,12 @@ func _build_ravine_citadel() -> void:
 	wet = wet.duplicate() as StandardMaterial3D
 	wet.roughness = 0.18
 	wet.metallic = 0.1
-	var rock := art._mat("rock_face", Vector3(14, 8, 1),
+	var rock := art._mat("rock", Vector3(14, 8, 1),
 		Color(0.55, 0.57, 0.62))
-	var rock_dark := art._mat("rock_face", Vector3(10, 10, 1),
+	var rock_dark := art._mat("rock", Vector3(10, 10, 1),
 		Color(0.44, 0.46, 0.52))
-	var moss := art._flat(Color(0.16, 0.26, 0.14))
-	var parapet_mat := art._mat("castle_brick", Vector3(3, 1, 1),
+	var iron := art._mat("armor", Vector3.ONE, Color("594f49"))
+	var parapet_mat := art._mat("castle_stone", Vector3(3, 1, 1),
 		Color(0.45, 0.46, 0.5))
 	# Winding ascending slab path: solid ramp segments + irregular
 	# wet slabs + moss edges + segmented stone parapet (right,
@@ -802,28 +802,13 @@ func _build_ravine_citadel() -> void:
 				Vector3(pitch, seg_yaw + _rng.randf_range(-0.09, 0.09), 0),
 				false)
 			slab.visibility_range_end = 150.0
-		# Moss/grass edges.
-		for s in [-1.0, 1.0]:
-			var mp: Vector3 = midp + seg_side * s * 1.45
-			var m := art._box(root, "MossEdge",
-				mp + Vector3(0, 0.02, 0),
-				Vector3(0.55, 0.12, seg_len), moss, false, rot, false)
-			m.visibility_range_end = 150.0
-		# Right parapet: irregular stacked stone, solid.
-		if i % 3 != 2:
-			var rp: Vector3 = midp - seg_side * 1.8
-			var rail := art._box(root, "BrokenParapet",
-				rp + Vector3(0, 0.3, 0),
-				Vector3(0.5, 0.6 + _rng.randf_range(-0.2, 0.2), seg_len * 0.8),
-				parapet_mat, true, rot, false)
-			rail.visibility_range_end = 220.0
-		# Left low edge stones, solid (cannot fall to river).
-		if i % 4 == 0:
-			var lp2: Vector3 = midp + seg_side * 1.8
-			var edge := art._box(root, "EdgeStones",
-				lp2 + Vector3(0, 0.16, 0), Vector3(0.5, 0.34, seg_len * 0.6),
-				rock_dark, true, rot, false)
-			edge.visibility_range_end = 220.0
+		for sign_x in [-1,1]:
+			var edge_pos: Vector3 = midp + seg_side * sign_x * 1.64
+			art._ramp_collision(root,"IronBarrier",edge_pos+Vector3.UP*0.57,Vector3(0.14,1.25,seg_len),rot)
+			art._box(root,"IronRail",edge_pos+Vector3.UP,Vector3(0.075,0.09,seg_len),iron,false,rot,false)
+			art._cyl(root,"IronPost",edge_pos+Vector3.UP*0.52,0.08,1.12,iron)
+		if i % 3 == 0:
+			_cc0(root,"rock_07",midp-seg_side*4.8-Vector3.UP*1.5,4.0)
 		# Sheer cliff face below path every other segment.
 		if i % 2 == 0:
 			var cp: Vector3 = midp + seg_side * _rng.randf_range(-3.0, 3.0)
@@ -899,29 +884,12 @@ func _build_ravine_citadel() -> void:
 	fall.visibility_range_end = 280.0
 	root.add_child(fall)
 	_fog_wisps_at(root, fall_pos + Vector3(0, -9, 0), 6, 7.0)
-	# RIGHT far below: green hellfire fissures in the abyss.
-	var fissure_mat := art._flat(Color(0.15, 0.9, 0.32), 2.2)
-	for i in 7:
-		var t := 0.12 + float(i) * 0.13
-		var base: Vector3 = _cliff_path_point(t) - side * 17.0
-		base.y = -5.0
-		art._box(root, "HellfireFissure",
-			base + Vector3(0, 0.1, 0),
-			Vector3(_rng.randf_range(3.0, 5.5), 0.2,
-				_rng.randf_range(0.6, 1.2)),
-			fissure_mat, false,
-			Vector3(0, _rng.randf() * TAU, 0), false)
-		art._flame(root, base + Vector3(0, 1.2, 0),
-			_rng.randf_range(3.2, 4.4), Color(0.2, 0.95, 0.35))
-		if i % 2 == 0:
-			art._torch_light(root, base + Vector3(0, 2.0, 0),
-				Color(0.3, 0.95, 0.45), 1.4, 18.0, 1)
 	# Grey fog layers along path + around spires.
 	for i in 5:
 		_fog_wisps_at(root, _cliff_path_point(0.25 + i * 0.17)
 			+ Vector3(0, 3.0, 0), 5, 13.0)
 	# Citadel on cliff top: gatehouse + massive keep/spires.
-	var stone := art._mat("castle_brick", Vector3(8, 6, 1),
+	var stone := art._mat("castle_stone", Vector3(8, 6, 1),
 		Color(0.66, 0.68, 0.74))
 	var roof := art._mat("roof", Vector3(4, 3, 1),
 		Color(0.18, 0.2, 0.28))
@@ -944,6 +912,7 @@ func _build_ravine_citadel() -> void:
 	keep.position = citadel
 	keep.rotation.y = yaw
 	root.add_child(keep)
+	_cc0(keep,"large_castle_door",Vector3(0,0,10.55),8.0)
 	art._box(keep, "KeepBody", Vector3(0, 18, 0),
 		Vector3(24, 36, 21), stone, true)
 	for corner in [Vector3(-12, 0, -10), Vector3(12, 0, -10),
@@ -1138,7 +1107,7 @@ func _build_surreal_beings() -> void:
 	eye_mtn.position = Vector3(-150, 0, -210)
 	root.add_child(eye_mtn)
 	art._cyl(eye_mtn, "EyeMountainPeak", Vector3(0, 34, 0),
-		46.0, 68.0, art._mat("rock_face", Vector3(10, 8, 1),
+		46.0, 68.0, art._mat("rock", Vector3(10, 8, 1),
 			Color(0.42, 0.44, 0.52)), 6.0, Vector3.ZERO, 9, true)
 	var eye_white := art._sphere(eye_mtn, "GiantEye",
 		Vector3(20, 44, 26), 11.0,
@@ -1151,7 +1120,7 @@ func _build_surreal_beings() -> void:
 		art._flat(Color(0.02, 0.05, 0.03), 0.2), Vector3(1, 1, 0.4), false)
 	_eye_lid = art._sphere(eye_mtn, "GiantEyelid",
 		Vector3(20, 52, 26), 11.4,
-		art._mat("rock_face", Vector3(6, 4, 1), Color(0.4, 0.42, 0.5)),
+		art._mat("rock", Vector3(6, 4, 1), Color(0.4, 0.42, 0.5)),
 		Vector3(1, 0.25, 0.5), false)
 	# Moon-face beings: fortress (pale) + citadel (green).
 	_moon_faces.append(_moon_face(root, Vector3(90, 78, -260),
@@ -1639,7 +1608,7 @@ func _build_eye_weenie() -> void:
 	eye.position = Vector3(1905, 0, -1905)
 	eye.mountain_height = 170.0
 	eye.base_radius = 85.0
-	eye.iris_color = Color(0.15, 0.95, 0.45)
+	eye.iris_color = Color(0.87,0.48,0.20)
 	add_child(eye)
 	var faces := BlinkingCelestialFaces.new()
 	faces.name = "BlinkingSunMoon"
@@ -1732,3 +1701,19 @@ func _spawn_grave_wave() -> void:
 	var hud := get_tree().get_first_node_in_group("hud")
 	if hud != null and hud.has_method("show_toast"):
 		hud.show_toast("The Cursed Graveyard stirs...")
+
+func _cc0(parent: Node3D, id: String, point: Vector3, height: float) -> void:
+	var path := "res://assets/models/%s/%s.gltf" % [id,id]
+	if not ResourceLoader.exists(path): return
+	var model := (load(path) as PackedScene).instantiate() as Node3D
+	parent.add_child(model)
+	var bounds := AABB()
+	for item in model.find_children("*","MeshInstance3D",true,false):
+		var part := item as MeshInstance3D
+		part.visibility_range_end = 78.0
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var box: AABB = (model.global_transform.affine_inverse()*part.global_transform)*part.get_aabb()
+		bounds = box if not bounds.has_volume() else bounds.merge(box)
+	var factor := height/maxf(bounds.size.y,0.1)
+	model.scale = Vector3.ONE*factor
+	model.position = point-(bounds.get_center()-Vector3.UP*bounds.size.y*0.5)*factor

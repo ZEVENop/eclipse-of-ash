@@ -27,7 +27,7 @@ func _ready() -> void:
 	_blink_timer = randf_range(blink_interval_min, blink_interval_max)
 
 func _build_mountain() -> void:
-	var stone_mat := StandardMaterial3D.new()
+	var stone_mat := PixelMaterials.named("rock",Vector3(8,8,1)).duplicate() as StandardMaterial3D
 	stone_mat.albedo_color = stone_color
 	stone_mat.roughness = 0.92
 	stone_mat.metallic = 0.05

@@ -189,6 +189,7 @@ func _ready() -> void:
 	var minimap := Minimap.new()
 	minimap.name = "Minimap"
 	add_child(minimap)
+	add_child(preload("res://scripts/world/eclipse_encounter.gd").new())
 	_setup_title_flow()
 
 
@@ -471,7 +472,7 @@ func _on_new_game(knight_name: String) -> void:
 		_class_manager.apply_class(_title.selected_class, true)
 	_title.hide_title()
 	if _perf != null:
-		_perf.exit_title_mode()
+		_perf.enter_title_mode()
 	hud.visible = false
 	_touch_layer.visible = false
 	var player := get_tree().get_first_node_in_group("player")

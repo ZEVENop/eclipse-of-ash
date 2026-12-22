@@ -39,6 +39,7 @@ var _flash_light: DirectionalLight3D
 var _flash_timer: float = -1.0       # >=0 while flashing
 var _flash_pattern: Array = []       # [time_offset, energy] strikes
 var _lightning_cooldown: float = 14.0
+var _ascent := false
 var _thunder: AudioStreamPlayer
 var _mist: Array = []                # [MeshInstance3D, base_pos, phase, speed]
 var _birds: MultiMeshInstance3D      # day flock (village + castle)
@@ -152,6 +153,13 @@ func _update_rain(delta: float) -> void:
 	if force_rain or (_in_rain_zone(player.global_position)
 			and GameState.session_started):
 		target = 0.45 + 0.55 * _darkness()
+	var on_road := player.global_position.distance_to(Vector3(1611,13,-1561)) < 106.0 and GameState.session_started
+	if on_road:
+		target = 1.0
+		if not _ascent:
+			_lightning_cooldown = 0.6
+			gust_at(player.global_position)
+	_ascent = on_road
 	_rain_amount = move_toward(_rain_amount, target, delta * 0.35)
 	_rain.emitting = _rain_amount > 0.03
 	_rain.amount_ratio = clampf(_rain_amount, 0.0, 1.0)
@@ -182,7 +190,36 @@ func strike_lightning() -> void:
 	## Public QA/gameplay hook: double-strike flash + delayed thunder.
 	_flash_timer = 0.0
 	_flash_pattern = [[0.0, 2.6], [0.09, 0.4], [0.17, 3.4], [0.30, 0.0]]
-	_thunder.play()
+	if not _ascent:
+		_thunder.play()
+		return
+	var tip := Vector3(1719,73,-1669)
+	var mesh := ImmediateMesh.new()
+	var bolt := MeshInstance3D.new()
+	bolt.mesh = mesh
+	add_child(bolt)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(0.87,0.73,1)
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP,mat)
+	for i in 17:
+		var point := tip+Vector3(randf_range(-4,4) if i else 0.0,i*5,randf_range(-3,3) if i else 0.0)
+		mesh.surface_add_vertex(point)
+		mesh.surface_add_vertex(point+Vector3(0.56,0,0.56))
+	mesh.surface_end()
+	get_tree().create_timer(0.25,false).timeout.connect(bolt.queue_free)
+	var listener := get_viewport().get_camera_3d()
+	var delay := listener.global_position.distance_to(tip)/343.0 if listener else 0.5
+	await get_tree().create_timer(delay,false).timeout
+	var boom := AudioStreamPlayer3D.new()
+	boom.stream = _thunder.stream
+	boom.unit_size = 95
+	boom.max_distance = 420
+	add_child(boom)
+	boom.global_position = tip
+	boom.finished.connect(boom.queue_free)
+	boom.play()
 
 
 func _update_lightning(delta: float) -> void:
@@ -205,10 +242,13 @@ func _update_lightning(delta: float) -> void:
 		return
 	# Only storm at night; Mission storms often, Chill rarely/softly.
 	var darkness := _darkness()
-	if darkness < 0.45 or not GameState.session_started:
+	if (darkness < 0.45 and not _ascent) or not GameState.session_started:
 		_lightning_cooldown = 6.0
 		return
 	strike_lightning()
+	if _ascent:
+		_lightning_cooldown = randf_range(4,8)
+		return
 	_lightning_cooldown = _rng.randf_range(16.0, 34.0) \
 		if not GameState.is_chill() else _rng.randf_range(45.0, 80.0)
 

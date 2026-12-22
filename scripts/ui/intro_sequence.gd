@@ -1,30 +1,16 @@
 class_name IntroSequence
 extends Node3D
-## IntroSequence — skippable original Knightbound story cinematic.
-##
-## Camera glides through the existing world (kingdom vista, throne
-## hall, meadow, dark fortress, back to the hub) while story panels
-## tell how it came to be, using the player's chosen name. No
-## external assets; the title theme keeps playing underneath.
-
 signal finished
-
-const SHOTS: Array = [
-	{"pos": Vector3(9, 4.5, 160), "look": Vector3(0, 2.8, 136),
-		"title": "THE CHILL KINGDOM",
-		"body": "Emberford Village wakes under a bright sky, {name}. Roads, forests and old castles wait beyond its gates."},
-	{"pos": Vector3(-10, 4.2, 158), "look": Vector3(0, 2.8, 134),
-		"title": "FOUR HEROES",
-		"body": "Knight, Mage, Elf and Dwarf each walk their own road — sword, staff, bow and axe ready for adventure."},
-	{"pos": Vector3(7, 3.2, 154), "look": Vector3(0, 2.2, 138),
-		"title": "A PRINCESS IN DANGER",
-		"body": "Princess Elia is missing, monsters trouble the roads, and King Aldric needs a hero he can trust."},
-	{"pos": Vector3(0, 4.4, 162), "look": Vector3(0, 3, 130),
-		"title": "MISSION OR CHILL",
-		"body": "Take quests and rescue the princess, {name} — or ride, rest by campfires and explore in Chill Mode."},
+const SHOTS := [
+	{"title":"THE FALLEN SKY","body":"Under the watching sun, our captain promised us a kingdom."},
+	{"title":"THE SACRIFICE","body":"He gave the eclipse our names. Wings opened where his banner fell."},
+	{"title":"THE IRON SEVERANCE","body":"The beast held my left arm. My last shard of steel bought my freedom."},
+	{"title":"ECLIPSE OF ASH","body":"Wake, {name}. An iron hand. A blade cast from the bells of Emberford."}
 ]
 const SHOT_SECONDS: float = 4.0
 
+var _was_disabled := false
+var _art := Node2D.new()
 var _camera: Camera3D
 var _layer: CanvasLayer
 var _title_label: Label
@@ -57,6 +43,8 @@ func _build_ui() -> void:
 	_layer.layer = 32
 	_layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_layer)
+	_layer.add_child(_art)
+	_art.draw.connect(_paint)
 	# Letterbox bars for the cinematic feel.
 	for top in [true, false]:
 		var bar := ColorRect.new()
@@ -101,6 +89,7 @@ func play(player_camera: Camera3D) -> void:
 
 
 func _play_shots(player_camera: Camera3D) -> void:
+	_was_disabled = get_viewport().disable_3d
 	_player_camera = player_camera
 	_time = 0.0
 	_shot_index = -1
@@ -112,7 +101,7 @@ func _play_shots(player_camera: Camera3D) -> void:
 	var cycle := get_tree().get_first_node_in_group("day_night")
 	if cycle != null and cycle.has_method("set_time_hours"):
 		cycle.set_time_hours(10.0) # Graphics Light morning
-	_build_stage()
+	get_viewport().disable_3d = true
 	AudioManager.play_sfx("intro_whoosh", -7.0)
 
 
@@ -138,6 +127,7 @@ func current_shot() -> int:
 
 func _finish() -> void:
 	_playing = false
+	get_viewport().disable_3d = _was_disabled
 	# Graphics Light: gameplay begins in bright clean morning.
 	var cycle := get_tree().get_first_node_in_group("day_night")
 	if cycle != null and cycle.has_method("set_time_hours"):
@@ -153,43 +143,11 @@ func _finish() -> void:
 	finished.emit()
 
 
-## Animated in-engine staging: the four original procedural
-## heroes walk in place on Emberford street, jointed limbs
-## swinging, while the camera glides past.
-func _build_stage() -> void:
-	if _stage != null and is_instance_valid(_stage):
-		return
-	_stage = Node3D.new()
-	_stage.name = "IntroStage"
-	add_child(_stage)
-	_demons.clear()
-	for i in 4:
-		var class_id: String = ClassManager.CLASS_ORDER[i]
-		var holder := Node3D.new()
-		holder.position = Vector3(-3.3 + float(i) * 2.2, 0, 140)
-		holder.rotation.y = PI
-		_stage.add_child(holder)
-		var model := ClassVisuals.build_class_model(class_id, holder, {
-			"weapon_tier": 1, "armor_tier": 1})
-		var loco := Locomotion.new()
-		loco.setup(model)
-		_demons.append([holder, loco, float(i) * 0.37])
-	_hero_fig = null
-
-
-func _animate_stage(delta: float) -> void:
-	for entry in _demons:
-		var holder := entry[0] as Node3D
-		var loco := entry[1] as Locomotion
-		if holder != null and is_instance_valid(holder):
-			loco.update(delta, 2.4, true)
-			holder.position.y = absf(sin(_time * 4.4 + float(entry[2]) * 6.0)) * 0.03
-
 func _process(delta: float) -> void:
 	if not _playing:
 		return
 	_time += delta
-	_animate_stage(delta)
+	_art.queue_redraw()
 	var total := SHOT_SECONDS * SHOTS.size()
 	if _time >= total:
 		_finish()
@@ -207,18 +165,55 @@ func _process(delta: float) -> void:
 			dots += "● " if i == index else "○ "
 		_dots_label.text = dots
 		AudioManager.play_sfx("intro_whoosh", -11.0)
-	# Glide from this shot toward the next; gentle sway on top.
-	var from_pos: Vector3 = SHOTS[index]["pos"]
-	var from_look: Vector3 = SHOTS[index]["look"]
-	var next_index := mini(index + 1, SHOTS.size() - 1)
-	var to_pos: Vector3 = SHOTS[next_index]["pos"]
-	var to_look: Vector3 = SHOTS[next_index]["look"]
-	var drift := clampf(eased * 0.55, 0.0, 0.55)
-	var pos := from_pos.lerp(to_pos, drift)
-	pos.y += sin(_time * 0.6) * 0.14
-	_camera.global_position = pos
-	_camera.look_at(from_look.lerp(to_look, drift), Vector3.UP)
 	# Story panel fades in/out at shot edges.
 	var fade := clampf(minf(shot_time / 0.7, (SHOT_SECONDS - shot_time) / 0.7),
 		0.0, 1.0)
 	_panel.modulate.a = fade
+
+func _paint() -> void:
+	var size := get_viewport().get_visible_rect().size
+	_art.draw_set_transform(Vector2.ZERO,0,size/Vector2(1280,720))
+	var t := fposmod(_time,SHOT_SECONDS)/SHOT_SECONDS
+	var ink := Color("090913")
+	var sky := Color("171629").lerp(Color("7c2829"),0.35+0.25*sin(_time))
+	_art.draw_rect(Rect2(0,0,1280,720),sky)
+	var sun := Vector2(620+80*t,226)
+	for i in range(8,0,-1):
+		_art.draw_circle(sun,119+i*18,Color(1,0.23,0.05,0.032))
+	_art.draw_circle(sun,122,Color("df5428"))
+	_art.draw_circle(sun+Vector2(-46+44*t,-9),112,ink)
+	for layer in 2:
+		for i in range(-1,10):
+			var x := i*170.0-t*(40+layer*75)
+			var y := 290+layer*76+sin(i*5.1)*54
+			_art.draw_colored_polygon(PackedVector2Array([Vector2(x-180,540),Vector2(x-35,y),Vector2(x-44,y-58),Vector2(x,y+5),Vector2(x+45,y-65),Vector2(x+38,y),Vector2(x+175,540)]),Color("2a1b29") if layer==0 else ink)
+			if layer==0:
+				var h := 10.0*smoothstep(0.1,0.7,t)
+				_art.draw_colored_polygon(PackedVector2Array([Vector2(x-27,y+35),Vector2(x,y+34-h),Vector2(x+27,y+35),Vector2(x,y+36+h)]),Color("e58948"))
+				_art.draw_line(Vector2(x,y+35-h),Vector2(x,y+35+h),ink,5)
+	if _shot_index>0:
+		var o := Vector2(640,310+(1-t)*54 if _shot_index==3 else 310)
+		_art.draw_circle(o,24,ink)
+		for side in [-1,1]:
+			var v := Vector2(side,1)
+			_art.draw_line(o+Vector2(0,90),o+v*Vector2(38,184),ink,25)
+			if _shot_index==1:
+				_art.draw_colored_polygon(PackedVector2Array([o,o+v*Vector2(260,-174)*t,o+v*Vector2(198,-50)*t,o+v*Vector2(246,18)*t,o+v*Vector2(111,21)*t,o+Vector2(0,90)]),ink)
+				for i in 3:
+					_art.draw_line(Vector2(640+side*(110+i*118),436),Vector2(640+side*(205+i*118),459),ink,29)
+		_art.draw_line(o,o+Vector2(0,110),ink,60)
+		if _shot_index==2:
+			var jaw := o+Vector2(-140-200*maxf(0,t-0.7),45)
+			_art.draw_circle(jaw,62,ink)
+			_art.draw_circle(jaw+Vector2(27,-20),6,Color.ORANGE_RED)
+			_art.draw_line(o+Vector2(0,30),o+Vector2(-105 if t<0.7 else -40,45),ink,19)
+			_art.draw_line(o+Vector2(35,65),o+Vector2(-75,25-86*absf(sin(t*10))),Color.SILVER,10)
+			if absf(t-0.62)<0.03:
+				_art.draw_rect(Rect2(0,0,1280,720),Color(0.85,0.12,0.06,0.38))
+		if _shot_index==3:
+			for i in 6:
+				_art.draw_line(o+Vector2(-29+i*2,32+i*12),o+Vector2(-48+i*2,34+i*12),Color.SLATE_GRAY,10)
+			_art.draw_line(o+Vector2(25,68),o+Vector2(143,-156),Color("899099"),33)
+			for i in 92:
+				var p := Vector2((i*137)%1280,fposmod(i*79+_time*560,720))
+				_art.draw_line(p,p+Vector2(-6,23),Color(0.76,0.82,1,0.27),1.5)

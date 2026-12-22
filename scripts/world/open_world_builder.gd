@@ -346,9 +346,12 @@ func _build_emberford(world: Node3D) -> void:
 	var village := Node3D.new()
 	village.name = "EmberfordVillage"
 	world.add_child(village)
-	# Dirt plaza + paths.
+	for pt in [Vector3(-10,0,140),Vector3(12,0,144),Vector3(-13,0,158),Vector3(10,0,161)]:
+		_giant_mushroom(village,pt,0.86,Color("633735"))
+	_face_tree(village,Vector3(-10,0,148),1.3)
+	# Stone plaza + paths.
 	art._cyl(village, "EmberfordPlaza", Vector3(0, 0.0, 150), 13.0, 0.04,
-		art._mat("dirt_road", Vector3(10, 10, 1), Color(0.9, 0.84, 0.72)),
+		art._mat("cobble", Vector3(10, 10, 1), Color(0.9, 0.84, 0.72)),
 		-1.0, Vector3.ZERO, 28, false, false)
 	# Well at the plaza heart.
 	art._cyl(village, "VillageWell", Vector3(-3, 0.55, 152), 1.15, 1.1,

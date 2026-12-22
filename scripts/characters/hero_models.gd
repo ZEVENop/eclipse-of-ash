@@ -13,6 +13,7 @@ extends RefCounted
 ## KayKit chibi pack permanently deleted from res://.
 
 const PATHS := {
+	"knight":"res://assets/mixamo_dropin/knight.glb",
 	"witch": "res://assets/models/adult_heroes/Witch_Animated.glb",
 	"adventurer_m": "res://assets/models/adult_heroes/Hero_Men_Adventurer.glb",
 	"adventurer_w": "res://assets/models/adult_heroes/Hero_Women_Adventurer.glb",
@@ -23,6 +24,7 @@ const PATHS := {
 }
 ## Target height (m), source AABB height (m), source AABB min-y.
 const SPECS := {
+	"knight":[1.82,1.82,0.0],
 	"witch": [1.78, 2.045, 0.0],
 	"adventurer_m": [1.82, 1.856, 0.0],
 	"adventurer_w": [1.78, 1.828, 0.0],

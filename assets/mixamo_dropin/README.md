@@ -1,0 +1,1 @@
+Place a licensed, self-contained knight.glb here before import. Use a 1.82 m Y-up character with feet at origin, facing +Z, Skeleton3D and embedded AnimationPlayer. Bake retargeted in-place clips named idle, walk, run and attack_slash. Raw FBX and separate draw/sheathe clips are not wired. Do not commit private source assets to a public repo.
