@@ -1,0 +1,27 @@
+name: Blender pipeline verification
+on:
+  push:
+    branches: [retro-rebuild]
+    paths: ['.github/workflows/blender-pipeline.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+      - name: Verify headless glTF exporter
+        run: |
+          mkdir -p pipeline-check
+          blender -b --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.wm.save_as_mainfile(filepath='$(pwd)/pipeline-check/empty.blend'); bpy.ops.export_scene.gltf(filepath='$(pwd)/pipeline-check/empty.glb', export_format='GLB')"
+          test -s pipeline-check/empty.glb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-pipeline-check
+          path: pipeline-check/
