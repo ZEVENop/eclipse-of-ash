@@ -21,7 +21,19 @@ jobs:
           java-version: '21'
       - name: Install Android SDK
         run: |
-          sdkmanager 'platforms;android-36' 'build-tools;36.1.0'
+          SDK="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$SDK/cmdline-tools" "$RUNNER_TEMP/android-commandline"
+          curl --fail --location --retry 3 --silent --show-error https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o "$RUNNER_TEMP/android-commandline.zip"
+          unzip -q "$RUNNER_TEMP/android-commandline.zip" -d "$RUNNER_TEMP/android-commandline"
+          mv "$RUNNER_TEMP/android-commandline/cmdline-tools" "$SDK/cmdline-tools/latest"
+          SDKMANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses
+          set -o pipefail
+          "$SDKMANAGER" --sdk_root="$SDK" 'platform-tools' 'platforms;android-36' 'build-tools;36.1.0'
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
       - name: Install Blender and Godot from official releases
         run: |
           mkdir -p "$RUNNER_TEMP/engines" "$HOME/.local/share/godot/export_templates/4.8.stable"
