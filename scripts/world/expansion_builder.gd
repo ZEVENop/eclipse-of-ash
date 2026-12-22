@@ -807,8 +807,34 @@ func _build_ravine_citadel() -> void:
 			art._ramp_collision(root,"IronBarrier",edge_pos+Vector3.UP*0.57,Vector3(0.14,1.25,seg_len),rot)
 			art._box(root,"IronRail",edge_pos+Vector3.UP,Vector3(0.075,0.09,seg_len),iron,false,rot,false)
 			art._cyl(root,"IronPost",edge_pos+Vector3.UP*0.52,0.08,1.12,iron)
-		if i % 3 == 0:
-			_cc0(root,"rock_07",midp-seg_side*4.8-Vector3.UP*1.5,4.0)
+		# Tapered, faceted wall with a continuous shoulder under the road.
+		var wall := MeshInstance3D.new()
+		var geom := SurfaceTool.new()
+		geom.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for band in 8:
+			for q in [Vector2i(0,0),Vector2i(1,0),Vector2i(0,1),Vector2i(1,0),Vector2i(1,1),Vector2i(0,1)]:
+				var j: int = i+q.x
+				var u := float(j)/segs
+				var h: int = band+q.y
+				var rim := _cliff_path_point(u)
+				var tangent := _cliff_path_point(u+0.001)-_cliff_path_point(u-0.001)
+				var outward := Vector3(-tangent.z,0,tangent.x).normalized()
+				var rough := 0.5+0.5*sin(float(j*47+h*29))
+				var span := 2.1+rough*1.4+maxf(0,h-4)*0.85
+				var lift := (h-4)*4.3+rough*1.9
+				geom.set_uv(Vector2(j*1.4,h))
+				geom.add_vertex(rim-outward*span+Vector3.UP*lift)
+		geom.generate_normals()
+		geom.generate_tangents()
+		wall.mesh = geom.commit()
+		var stone_wall := PixelMaterials.named("rock",Vector3.ONE,Color("80787a")).duplicate() as StandardMaterial3D
+		stone_wall.cull_mode = BaseMaterial3D.CULL_DISABLED
+		wall.material_override = stone_wall
+		wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		wall.visibility_range_end = 115
+		root.add_child(wall)
+		if i % 4 == 0:
+			_cc0(root,"rock_07",midp-seg_side*7.0-Vector3.UP*1.5,3.0)
 		# Sheer cliff face below path every other segment.
 		if i % 2 == 0:
 			var cp: Vector3 = midp + seg_side * _rng.randf_range(-3.0, 3.0)
@@ -1114,7 +1140,7 @@ func _build_surreal_beings() -> void:
 		art._flat(Color(0.92, 0.95, 0.9), 0.35), Vector3(1, 0.72, 0.45), false)
 	eye_white.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	art._sphere(eye_mtn, "GiantIris", Vector3(24.5, 44, 30.5), 5.2,
-		art._flat(Color(0.15, 0.95, 0.4), 1.4), Vector3(1, 1, 0.4), false)
+		art._flat(Color(0.72, 0.32, 0.09), 0.6), Vector3(1, 1, 0.4), false)
 	_eye_pupil = art._sphere(eye_mtn, "GiantPupil",
 		Vector3(26.5, 44, 32.5), 2.3,
 		art._flat(Color(0.02, 0.05, 0.03), 0.2), Vector3(1, 1, 0.4), false)
@@ -1122,45 +1148,11 @@ func _build_surreal_beings() -> void:
 		Vector3(20, 52, 26), 11.4,
 		art._mat("rock", Vector3(6, 4, 1), Color(0.4, 0.42, 0.5)),
 		Vector3(1, 0.25, 0.5), false)
-	# Moon-face beings: fortress (pale) + citadel (green).
-	_moon_faces.append(_moon_face(root, Vector3(90, 78, -260),
-		17.0, Color(0.9, 0.88, 0.78)))
-	_moon_faces.append(_moon_face(root, Vector3(1785, 92, -1785),
-		20.0, Color(0.55, 0.95, 0.6)))
-	# Giant blue veined demon face in the citadel sky.
-	_demon_face = Node3D.new()
-	_demon_face.name = "BlueDemonFace"
-	_demon_face.position = Vector3(1870, 102, -1540)
-	root.add_child(_demon_face)
-	art._sphere(_demon_face, "DemonHead", Vector3.ZERO, 24.0,
-		art._flat(Color(0.25, 0.45, 0.95), 0.5), Vector3(1, 1.15, 0.55), false)
-	for side in [-1.0, 1.0]:
-		art._sphere(_demon_face, "DemonEye",
-			Vector3(side * 8.5, 5, 12.5), 3.0,
-			art._flat(Color(1.0, 0.85, 0.3), 1.8), Vector3(1, 0.6, 0.4), false)
-		art._cyl(_demon_face, "DemonHorn",
-			Vector3(side * 17, 22, 0), 3.2, 17.0,
-			art._flat(Color(0.16, 0.2, 0.45), 0.3), 0.4,
-			Vector3(0, 0, side * -0.55), 8)
-		for v in 4:
-			art._box(_demon_face, "DemonVein",
-				Vector3(side * (4.0 + v * 3.4), 13.0 - v * 5.0, 12.8),
-				Vector3(0.55, 7.0, 0.4),
-				art._flat(Color(0.1, 0.2, 0.75), 1.1), false,
-				Vector3(0, 0, side * 0.5), false)
-	art._box(_demon_face, "DemonMouth", Vector3(0, -11, 12.6),
-		Vector3(15, 1.6, 0.5), art._flat(Color(0.05, 0.08, 0.3), 0.6),
-		false, Vector3.ZERO, false)
-	for i in 6:
-		art._cyl(_demon_face, "DemonFang",
-			Vector3(-6.2 + i * 2.5, -13.2, 12.6), 0.55, 3.4,
-			art._flat(Color(0.95, 0.95, 0.9), 0.4), 0.05,
-			Vector3(PI, 0, 0), 6)
 	# Purple nebula wisps + crescent moon over the citadel.
 	var nebula_mat := StandardMaterial3D.new()
 	nebula_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	nebula_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	nebula_mat.albedo_color = Color(0.55, 0.25, 0.95, 0.16)
+	nebula_mat.albedo_color = Color(0.19,0.22,0.29,0.085)
 	nebula_mat.disable_fog = true
 	for i in 9:
 		var wisp := MeshInstance3D.new()
@@ -1610,14 +1602,6 @@ func _build_eye_weenie() -> void:
 	eye.base_radius = 85.0
 	eye.iris_color = Color(0.87,0.48,0.20)
 	add_child(eye)
-	var faces := BlinkingCelestialFaces.new()
-	faces.name = "BlinkingSunMoon"
-	faces.sun_position = Vector3(1520, 150, -1900)
-	faces.moon_position = Vector3(1980, 135, -1560)
-	faces.face_scale = 26.0
-	add_child(faces)
-
-
 # ------------------------------------------------------------------
 # Night graveyard wave (Mission only; Chill stays peaceful)
 # ------------------------------------------------------------------

@@ -109,14 +109,14 @@ void sky() {
 	vec3 dir = EYEDIR;
 	float h = clamp(dir.y, -1.0, 1.0);
 	// Overcast slate day (v0.3.9): grey-blue, no cartoon azure.
-	vec3 day_top = vec3(0.25, 0.55, 0.95);
-	vec3 day_hor = vec3(0.78, 0.88, 0.95);
+	vec3 day_top = vec3(0.044, 0.061, 0.10);
+	vec3 day_hor = vec3(0.32, 0.38, 0.46);
 	// Grounded night: deep indigo zenith, blue-grey horizon.
 	// (The old purple horizon + magenta nebula washed the whole
 	// kingdom neon pink on the phone playtest.)
 	// Midnight indigo night.
-	vec3 night_top = vec3(0.08, 0.14, 0.34);
-	vec3 night_hor = vec3(0.28, 0.36, 0.58);
+	vec3 night_top = vec3(0.016, 0.023, 0.06);
+	vec3 night_hor = vec3(0.10, 0.14, 0.23);
 	vec3 top = mix(night_top, day_top, daylight);
 	vec3 hor = mix(night_hor, day_hor, daylight);
 	hor = mix(hor, vec3(0.78, 0.38, 0.20), dusk * 0.48);
@@ -997,7 +997,7 @@ func _apply(force: bool = false) -> void:
 		# old purple ambient (0.30,0.20,0.50) x pink moonlight
 		# is what turned the ground neon red/magenta.
 		var sky := Color(0.05, 0.06, 0.12).lerp(
-			Color(0.62, 0.76, 0.90), daylight)
+			Color(0.34, 0.41, 0.49), daylight)
 		sky = sky.lerp(Color(0.62, 0.44, 0.36), dusk * 0.25)
 		env.background_color = sky
 		env.ambient_light_color = Color(0.62, 0.70, 0.92).lerp(
@@ -1022,7 +1022,7 @@ func _apply(force: bool = false) -> void:
 		# more depth fog; the moon/stars are fog-exempt anyway.
 		var tier := Settings.effective_tier() if Settings != null else 0
 		var fog_scale: float = [0.85, 1.0, 1.18, 1.3][tier]
-		env.fog_density = lerpf(0.0022, 0.0015, daylight) * fog_scale
+		env.fog_density = lerpf(0.0032, 0.0027, daylight) * fog_scale
 		# Re-assert ACES + tier glow (ArtBuilder sets Filmic once
 		# during build; Settings owns the tier from then on).
 		if env.tonemap_mode != Environment.TONE_MAPPER_LINEAR \

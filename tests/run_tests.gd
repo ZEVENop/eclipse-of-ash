@@ -179,6 +179,16 @@ func _initialize() -> void:
 	_check("boss defeated flag set", GS.get_flag("demon_king_defeated"))
 	_check("boss fight unlocks mode toggle", GS.can_toggle_mode())
 
+	await process_frame
+	var choice: Button = null
+	for button in main_scene.find_children("*","Button",true,false):
+		if button.text.begins_with("Break the crown"):
+			choice = button
+	_check("ending presents a choice",choice != null)
+	if choice:
+		choice.pressed.emit()
+		await process_frame
+		_check("ending restores controls",not paused and GS.get_flag("ending_dawn"))
 	# Save/load applied to the live scene.
 	SS.save_path = "user://test_save.json"
 	_check("live save succeeds", SS.save_game())
