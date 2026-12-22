@@ -1674,9 +1674,9 @@ func _initialize() -> void:
 	_check("ravine citadel parts",
 		root.find_child("CliffSlabPath", true, false) != null
 		and root.find_child("BlueWaterfall", true, false) != null
-		and root.find_child("HellfireFissure", true, false) != null
+		and root.find_child("HellfireFissure", true, false) == null
 		and root.find_child("SheerCliffFace", true, false) != null
-		and root.find_child("BrokenParapet", true, false) != null)
+		and root.find_child("IronRail*", true, false) != null)
 	# v0.6.5: cliffside castle prominent at path summit.
 	var keep065 := root.find_child("CitadelKeep", true, false) as Node3D
 	var gate065 := root.find_child("CitadelGate", true, false) as Node3D

@@ -151,9 +151,11 @@ func set_sheathed(value: bool, instant: bool = false,
 	is_sheathed = value
 	_publish_state()
 	if value:
+		_play_clip("sheathe")
 		sheathe_started.emit()
 		_begin_carry()
 	else:
+		_play_clip("draw")
 		draw_started.emit()
 		_begin_draw()
 	if instant:
@@ -795,3 +797,9 @@ func _load_config() -> void:
 			"sheathe", "auto_draw_on_attack", true))
 		auto_sheathe_enabled = bool(config.get_value(
 			"sheathe", "auto_sheathe_enabled", true))
+
+func _play_clip(key: String) -> void:
+	if not is_instance_valid(_player): return
+	var animator := _player.find_child("RiggedAnimator",true,false)
+	if animator != null and animator.get("_clips").has(key):
+		animator.play_action(key)

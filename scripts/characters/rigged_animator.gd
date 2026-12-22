@@ -37,8 +37,9 @@ var _axe: Node3D
 var _axe_rest: Vector3
 
 const CLIP_KEYS := {
+	"draw":["draw"], "sheathe":["sheathe"],
 	"idle": ["idle"], "walk": ["walk"], "run": ["run", "sprint"],
-	"jump": ["jump"], "melee": ["slash", "attack", "swing"],
+	"jump": ["jump"], "melee": ["slash", "attack", "swing", "cleave"],
 	"pow": ["spin", "special", "power"], "death": ["death", "die"],
 	"roll": ["roll", "dodge"], "block": ["block"], "cast": ["cast"],
 }
@@ -123,6 +124,9 @@ func play_action(kind: String) -> void:
 	var key := "melee"
 	var speed_scale := 1.45
 	match kind:
+		"draw","sheathe":
+			key = kind
+			speed_scale = 1.0
 		"pow":
 			key = "pow" if _clips.has("pow") else ("cast" if _clips.has("cast") else "melee")
 			speed_scale = 1.1

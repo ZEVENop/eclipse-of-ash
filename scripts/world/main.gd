@@ -255,6 +255,8 @@ func _on_enemy_died(enemy: Node) -> void:
 
 
 func _on_boss_defeated() -> void:
+	if GameState.session_started:
+		_offer_ending.call_deferred()
 	var boss := get_tree().get_first_node_in_group("boss")
 	var pos := Vector3(0, 10.6, -125.7) # floor-3 dais fallback
 	if boss != null:
@@ -721,3 +723,35 @@ func _build_fortress_lock() -> void:
 		_fortress_gate.queue_free()
 
 
+
+func _offer_ending() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 55
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(layer)
+	var shade := ColorRect.new()
+	shade.color = Color(0.03,0.02,0.05,0.87)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(shade)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(center)
+	var choices := VBoxContainer.new()
+	center.add_child(choices)
+	choices.add_child(MenuStyle.make_label("IV   /   THE LAST CROWN",32,MenuStyle.GOLD))
+	var mouse := Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().paused = true
+	for dawn in [true,false]:
+		var button := MenuStyle.make_button("Break the crown · Return the dawn" if dawn else "Wear the crown · Keep the night",22,64)
+		choices.add_child(button)
+		button.pressed.connect(func():
+			GameState.set_flag("ending_dawn",dawn)
+			GameState.set_flag("ending_night",not dawn)
+			var cycle := get_tree().get_first_node_in_group("day_night")
+			if cycle: cycle.set_time_hours(6.5 if dawn else 23.0)
+			layer.queue_free()
+			get_tree().paused = false
+			Input.mouse_mode = mouse
+			hud.show_toast("Emberford hears its bells again." if dawn else "The valley kneels beneath an endless eclipse.")
+		)

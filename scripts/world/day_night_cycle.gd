@@ -59,7 +59,7 @@ var _hdri_placeholder: ImageTexture
 const HDRI_PATHS: Dictionary = {
 	"day": "res://assets/hdris/overcast_soil_puresky_2k.hdr",
 	"dusk": "res://assets/hdris/kloppenheim_02_puresky_2k.hdr",
-	"night": "res://assets/hdris/moonless_golf_2k.hdr",
+	"night": "res://assets/textures/moonlit_golf.hdr",
 	"deep": "res://assets/hdris/dikhololo_night_2k.hdr",
 }
 var _applied_hour: float = -1.0
@@ -145,7 +145,7 @@ void sky() {
 		// (and fog) owns the skyline, stars stay overhead.
 		float horizon_fade = mix(1.0,
 			smoothstep(0.02, 0.22, h), darkness);
-		float hw = hdri_amount * smoothstep(-0.18, 0.03, h)
+		float hw = darkness * hdri_amount * smoothstep(-0.18, 0.03, h)
 			* horizon_fade;
 		col = mix(col, hdri, hw);
 	}
@@ -454,7 +454,7 @@ func refresh_glow() -> void:
 ## releases the textures. Missing files degrade gracefully
 ## to the procedural sky (amount stays 0).
 func _refresh_hdri_sky(tier: int) -> void:
-	tier = 0 # Graphics Light: procedural sky only, no HDRI cost
+
 	if _sky_material == null or tier == _hdri_applied_tier:
 		return
 	_hdri_applied_tier = tier
@@ -488,6 +488,8 @@ func _refresh_hdri_sky(tier: int) -> void:
 		if not _hdri_textures.has(key) \
 				and ResourceLoader.exists(HDRI_PATHS[key]):
 			_hdri_textures[key] = load(HDRI_PATHS[key])
+	if _hdri_textures.has("night") and not _hdri_textures.has("day"):
+		_hdri_textures["day"] = _hdri_textures["night"]
 	if not _hdri_textures.has("day") \
 			or not _hdri_textures.has("night"):
 		_sky_material.set_shader_parameter("hdri_amount", 0.0)

@@ -13,6 +13,7 @@ const HOME := Vector3(0,5,67)
 
 func _ready() -> void:
 	sun = _mask(false)
+	_corona(sun)
 	sun.position = Vector3(4,30,86)
 	sun.scale = Vector3.ONE*10
 	fiend = _mask(true)
@@ -88,9 +89,10 @@ func _physics_process(dt: float) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player==null or not GameState.session_started: return
 	time += dt
+	sun.get_node("Corona").rotation.z = time*0.09
 	sun.position.y = 30+sin(time*0.4)
 	sun.visible = player.global_position.distance_to(sun.position)<125
-	fiend.visible = hp>0 and player.global_position.distance_to(HOME)<70
+	fiend.visible = not GameState.get_flag("eclipse_fiend") and hp>0 and player.global_position.distance_to(HOME)<70
 	if not fiend.visible or GameState.is_chill() or GameState.controls_locked:
 		ball.hide()
 		return
@@ -123,8 +125,34 @@ func _physics_process(dt: float) -> void:
 		AudioManager.play_sfx_3d("fireball_hit",ball.position)
 		if reflected:
 			hp -= 1
+			if hp == 0:
+				GameState.set_flag("eclipse_fiend",true)
+				LootDrop.spawn(self,HOME-Vector3.UP*4,"item",1,"gold_bar","Gold Bar")
 			for enemy in get_tree().get_nodes_in_group("enemies"):
 				if enemy.has_method("take_damage") and enemy.global_position.distance_to(target)<7:
 					enemy.take_damage(60)
 		elif chest.distance_to(target)<2.8:
 			combat.take_damage(14)
+
+func _corona(parent: Node3D) -> void:
+	var rays := MeshInstance3D.new()
+	rays.name = "Corona"
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in 43:
+		var a := TAU*i/43.0
+		for v in [Vector2(0.93,-0.085),Vector2(1.14+0.2*sin(i*14.0),0.09),Vector2(0.93,0.085)]:
+			var q: Vector2 = v.rotated(a)
+			st.add_vertex(Vector3(q.x,q.y,-0.08))
+	rays.mesh = st.commit()
+	var fire := ShaderMaterial.new()
+	fire.shader = Shader.new()
+	fire.shader.code = """
+shader_type spatial;
+render_mode cull_disabled,unshaded;
+void vertex(){VERTEX.xy*=1.0+0.07*sin(TIME*3.0+VERTEX.y*14.0+VERTEX.x*9.0);}
+void fragment(){ALBEDO=vec3(1.0,0.15,0.025);}
+"""
+	rays.material_override = fire
+	rays.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(rays)

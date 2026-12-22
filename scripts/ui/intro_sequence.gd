@@ -164,7 +164,7 @@ func _process(delta: float) -> void:
 		for i in SHOTS.size():
 			dots += "● " if i == index else "○ "
 		_dots_label.text = dots
-		AudioManager.play_sfx("intro_whoosh", -11.0)
+		AudioManager.play_sfx(["intro_whoosh","demon_roar","block_clang","power_slash"][index], -11.0)
 	# Story panel fades in/out at shot edges.
 	var fade := clampf(minf(shot_time / 0.7, (SHOT_SECONDS - shot_time) / 0.7),
 		0.0, 1.0)
