@@ -1289,7 +1289,7 @@ func _round_tree(parent: Node, pos: Vector3, scale_factor: float) -> void:
 	tree.rotation.y = fmod(absf(pos.x + pos.z) * 0.37, TAU)
 	parent.add_child(tree)
 	var bark := _mat("bark", Vector3(2, 3, 1), Color(0.42, 0.34, 0.28))
-	var foliage := _mat("pine", Vector3(4, 4, 1), Color(0.36, 0.52, 0.40))
+	var foliage := _mat("pine", Vector3(4, 4, 1), Color(0.29, 0.42, 0.34))
 	var foliage_dark := _mat("pine", Vector3(4, 4, 1),
 		Color(0.27, 0.42, 0.33))
 	_cyl(tree, "Trunk", Vector3(0, 1.5 * scale_factor, 0),

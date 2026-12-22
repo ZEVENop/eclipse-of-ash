@@ -53,6 +53,30 @@ func setup(main: Node3D, art_builder: ArtBuilder) -> void:
 func _mesh_for(file: String) -> Mesh:
 	if _meshes.has(file):
 		return _meshes[file]
+	if not ResourceLoader.exists(DIR + file):
+		var house := ArrayMesh.new()
+		var parts := [
+			[BoxMesh.new(), Vector3(1.18,1.2,1.18),Vector3(0,-0.35,0),Color("66544a")],
+			[PrismMesh.new(),Vector3(1.36,0.70,1.36),Vector3(0,0.60,0),Color("302b32")],
+			[BoxMesh.new(),Vector3(0.27,0.63,0.04),Vector3(0,-0.635,0.59),Color("281d19")]]
+		for side in [-1,1]:
+			parts.append([BoxMesh.new(),Vector3(0.17,0.25,0.04),Vector3(side*0.38,-0.32,0.59),Color("cc853b")])
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for part in parts:
+			var primitive: PrimitiveMesh = part[0]
+			primitive.set("size",part[1])
+			var arrays := primitive.get_mesh_arrays()
+			for idx in arrays[Mesh.ARRAY_INDEX]:
+				st.set_color(part[3])
+				st.set_normal(arrays[Mesh.ARRAY_NORMAL][idx])
+				st.add_vertex(arrays[Mesh.ARRAY_VERTEX][idx]+part[2])
+		var mat := StandardMaterial3D.new()
+		mat.vertex_color_use_as_albedo = true
+		st.set_material(mat)
+		st.commit(house)
+		_meshes[file] = house
+		return house
 	var scene := load(DIR + file) as PackedScene
 	if scene == null:
 		return null
@@ -126,11 +150,11 @@ func _build_town(town_name: String, centre: Vector3, count: int,
 		var yaw := -angle + PI * 0.5 + rng.randf_range(-0.15, 0.15)
 		var xf := Transform3D(
 			Basis(Vector3.UP, yaw).scaled(Vector3.ONE * k),
-			pos - centre + Vector3(0, target_h * 0.5, 0))
+			pos - centre + Vector3(0, k * 0.95, 0))
 		if not by_type.has(file):
 			by_type[file] = []
 		by_type[file].append(xf)
-		_add_collider(holder, pos, target_h)
+		_add_collider(holder, pos, k * 1.9, yaw)
 		placed_pos.append(pos)
 		placed += 1
 	# v0.4.6: quadrant-split MultiMeshes (19k-tri GLB houses):
@@ -199,6 +223,7 @@ func _build_town(town_name: String, centre: Vector3, count: int,
 			mmi.visibility_range_end = 35.0
 			mmi.add_to_group("town_stalls")
 			holder.add_child(mmi)
+			_add_collider(holder, stall_pos, 4.2, -a)
 			placed += 1
 	for i in 6:
 		var a := TAU * float(i) / 6.0 + 0.2
@@ -276,7 +301,7 @@ func _build_high_street(holder: Node3D) -> int:
 		mmi.visibility_range_end_margin = 8.0
 		mmi.add_to_group("town_buildings")
 		holder.add_child(mmi)
-		_add_collider(holder, pos, target_h)
+		_add_collider(holder, pos, target_h, mmi.rotation.y)
 		added += 1
 	# Giant purple mushrooms framing the street (reference art).
 	var cap_mat := art._flat(Color(0.64, 0.36, 0.74), 0.75)
@@ -349,19 +374,20 @@ func _build_high_street(holder: Node3D) -> int:
 
 
 func _add_collider(holder: Node3D, pos: Vector3,
-		target_h: float) -> void:
+		target_h: float, yaw: float) -> void:
 	var body := StaticBody3D.new()
 	body.name = "BuildingCollider"
 	body.collision_layer = 1
 	body.collision_mask = 1
 	body.position = pos
+	body.rotation.y = yaw
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	var w := target_h * 0.62
 	box.size = Vector3(w, target_h, w)
 	shape.shape = box
 	shape.position = Vector3(0, target_h * 0.5, 0)
-	shape.disabled = true # near-only: enabled within 75 m
+	shape.disabled = false # solid even before first proximity update
 	body.add_child(shape)
 	holder.add_child(body)
 	_colliders.append({"shape": shape, "pos": pos})
@@ -377,12 +403,12 @@ func _process(delta: float) -> void:
 		return
 	var p := player.global_position
 	for entry in _holders:
-		var near: bool = p.distance_to(entry["centre"]) < [90.0, 110.0, 140.0, 170.0][Settings.effective_tier()]
+		var near: bool = p.distance_to(entry["centre"]) < [78.0, 90.0, 120.0, 150.0][Settings.effective_tier()]
 		(entry["root"] as Node3D).visible = near
 	for entry in _colliders:
 		var shape := entry["shape"] as CollisionShape3D
 		if shape == null or not is_instance_valid(shape):
 			continue
-		var should_enable: bool = p.distance_squared_to(entry["pos"]) < 900.0 # 30 m
+		var should_enable: bool = p.distance_squared_to(entry["pos"]) < 5625.0 # 75 m
 		if shape.disabled == should_enable:
 			shape.disabled = not should_enable

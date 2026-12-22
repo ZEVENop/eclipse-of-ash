@@ -1049,6 +1049,8 @@ const HERO_DIR := "res://assets/models/hero_glb/"
 
 func _hero(parent: Node, file: String, pos: Vector3,
 		target_h: float, yaw: float = 0.0) -> Node3D:
+	if not ResourceLoader.exists(HERO_DIR + file):
+		return null
 	var scene := load(HERO_DIR + file) as PackedScene
 	if scene == null:
 		return null

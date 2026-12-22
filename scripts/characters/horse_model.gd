@@ -31,7 +31,7 @@ static func build(parent: Node, target_h: float = 1.95,
 
 
 func _build(target_h: float, with_saddle: bool) -> void:
-	var packed := load(HORSE_PATH) as PackedScene
+	var packed := load(HORSE_PATH) as PackedScene if ResourceLoader.exists(HORSE_PATH) else null
 	if packed == null:
 		# Fallback: procedural horse (never two horses at once).
 		var fallback := CharacterVisuals.build_horse(self)

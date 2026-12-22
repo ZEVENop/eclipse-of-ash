@@ -176,7 +176,7 @@ func setup(main: Node3D, art_builder: ArtBuilder) -> void:
 
 func _load_model(path: String) -> Node3D:
 	if not _cache.has(path):
-		_cache[path] = load(path)
+		_cache[path] = load(path) if ResourceLoader.exists(path) else null
 	var res: Resource = _cache[path]
 	if res == null:
 		push_warning("ModelDressing: failed to load " + path)
@@ -313,7 +313,10 @@ func _build_animals() -> void:
 			var visual := _place(animal,
 				W + "animals/" + String(pen[0]) + ".fbx",
 				Vector3.ZERO, PI, float(pen[2]), 70.0)
-			animal.setup(visual)
+			if visual != null:
+				animal.setup(visual)
+			else:
+				animal.queue_free()
 
 
 # ------------------------------------------------------------------
@@ -642,8 +645,9 @@ func _build_ruins_landmarks() -> void:
 	_place(root, R + "destroyed_walls/destroyedWalls_UV1.obj",
 		_ground(Vector3(76, 0, 104)), -0.5, 1.7, 130.0, stone)
 	# Distant castles as vista landmarks (long visibility).
-	var germanic_tex := load(
-		R + "castles/germanic_castle_texture.png") as Texture2D
+	var germanic_tex: Texture2D = null
+	if ResourceLoader.exists(R + "castles/germanic_castle_texture.png"):
+		germanic_tex = load(R + "castles/germanic_castle_texture.png")
 	var germanic_mat := StandardMaterial3D.new()
 	germanic_mat.albedo_texture = germanic_tex
 	germanic_mat.roughness = 0.95

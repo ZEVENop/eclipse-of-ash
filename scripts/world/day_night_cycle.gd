@@ -275,7 +275,16 @@ void fragment() {
 	if (has_tex < 0.5) {
 		float d = length(UV - vec2(0.5)) * 2.0;
 		float disc = 1.0 - smoothstep(0.52, 0.58, d);
-		col = mix(vec3(0.0), vec3(0.55, 0.07, 0.06), disc);
+		vec2 cell = UV * 19.0;
+		vec2 id = floor(cell);
+		float seed = fract(sin(dot(id,vec2(43.7,91.3))) * 4581.1);
+		float r = length(fract(cell)-vec2(0.32+seed*0.36,0.65-seed*0.3));
+		float pit = 1.0-smoothstep(seed*0.23,seed*0.23+0.06,r);
+		float rim = 1.0-smoothstep(0.0,0.045,abs(r-seed*0.23));
+		col = vec3(0.68,0.034,0.019)*disc*(1.0-0.75*d-0.27*pit+0.17*rim);
+		col += vec3(0.13,0.005,0.002)*(1.0-smoothstep(0.48,0.88,d));
+		col += ember_eye(UV,vec2(0.411,0.46),-0.3,eye_open)*0.45;
+		col += ember_eye(UV,vec2(0.589,0.46),0.3,eye_open)*0.45;
 	} else {
 	vec2 centre = vec2(0.498, 0.502);
 	// Breathing, plus a slight loom as the grin grows.
@@ -1011,7 +1020,7 @@ func _apply(force: bool = false) -> void:
 		# more depth fog; the moon/stars are fog-exempt anyway.
 		var tier := Settings.effective_tier() if Settings != null else 0
 		var fog_scale: float = [0.85, 1.0, 1.18, 1.3][tier]
-		env.fog_density = lerpf(0.00045, 0.00065, daylight) * fog_scale
+		env.fog_density = lerpf(0.0022, 0.0015, daylight) * fog_scale
 		# Re-assert ACES + tier glow (ArtBuilder sets Filmic once
 		# during build; Settings owns the tier from then on).
 		if env.tonemap_mode != Environment.TONE_MAPPER_LINEAR \

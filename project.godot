@@ -9,11 +9,9 @@ config/name="KNIGHTBOUND"
 config/version="0.6.5"
 config/description="KNIGHTBOUND — Chill Kingdom. Open-world knight RPG: Knight, Mage, Elf and Dwarf. Mission & Chill Mode, FPP/TPP/VR."
 run/main_scene="res://scenes/main.tscn"
-config/icon="res://assets/icon/app_icon.png"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 boot_splash/bg_color=Color(0.02, 0.02, 0.05, 1)
 boot_splash/show_image=true
-boot_splash/image="res://assets/icon/splash.png"
 boot_splash/fullsize=true
 boot_splash/minimum_display_time=400
 boot_splash/use_filter=true
@@ -196,5 +194,4 @@ anti_aliasing/quality/msaa_3d=0
 [xr]
 
 openxr/enabled=true
-openxr/default_action_map="res://openxr_action_map.tres"
 shaders/enabled=true

@@ -593,9 +593,9 @@ func _build_river_and_bridge(world: Node3D) -> void:
 	# the banks, a step/snag for walk, run and horse alike.
 	var bridge_angle := atan2(1.19, 8.5)
 	art._ramp_collision(river, "NorthBridgeRampS", Vector3(0, 0.47, 53.75),
-		Vector3(8.2, 0.25, 8.6), Vector3(-bridge_angle, 0, 0))
+		Vector3(8.4, 0.25, 8.65), Vector3(-bridge_angle, 0, 0))
 	art._ramp_collision(river, "NorthBridgeRampN", Vector3(0, 0.47, 62.25),
-		Vector3(8.2, 0.25, 8.6), Vector3(bridge_angle, 0, 0))
+		Vector3(8.4, 0.25, 8.65), Vector3(bridge_angle, 0, 0))
 	for side in [-1.0, 1.0]:
 		for i in 6:
 			var t := float(i) / 5.0
@@ -605,10 +605,10 @@ func _build_river_and_bridge(world: Node3D) -> void:
 		art._box(river, "NorthBridgeRail", Vector3(side * 4.15, 1.72, 58),
 			Vector3(0.15, 0.15, 11.2), bridge_wood)
 		art._ramp_collision(river, "NorthBridgeRailWallS",
-			Vector3(side * 4.22, 1.04, 53.75), Vector3(0.18, 1.1, 8.6),
+			Vector3(side * 4.22, 1.04, 53.75), Vector3(0.22, 1.5, 8.65),
 			Vector3(-bridge_angle, 0, 0))
 		art._ramp_collision(river, "NorthBridgeRailWallN",
-			Vector3(side * 4.22, 1.04, 62.25), Vector3(0.18, 1.1, 8.6),
+			Vector3(side * 4.22, 1.04, 62.25), Vector3(0.22, 1.5, 8.65),
 			Vector3(bridge_angle, 0, 0))
 		art._cyl(river, "BridgeTorch", Vector3(side * 4.7, 1.1, 52.8),
 			0.09, 2.2, art._mat("bark"), -1.0, Vector3.ZERO, 8, true)

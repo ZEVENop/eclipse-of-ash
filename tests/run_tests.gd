@@ -993,7 +993,7 @@ func _initialize() -> void:
 	var cls_manager: Node = main_scene.get_node_or_null("ClassManager")
 	_check("class manager exists", cls_manager != null)
 	_check("character select screen restored", title.character_select() != null)
-	for cid in ClassManager.CLASS_ORDER:
+	for cid in cls_manager.CLASS_ORDER:
 		cls_manager.apply_class(cid, true)
 		await process_frame
 		var m: Node = player.get_node("KnightModel")
@@ -1004,7 +1004,7 @@ func _initialize() -> void:
 			and m.find_child("ArmR", true, false) != null
 			and m.find_child("ForearmPivot", true, false) != null
 			and m.find_child("BlackGreatsword", true, false) == null)
-	_check("display name Knight", ClassManager.display_name("knight") == "Knight")
+	_check("display name Knight", cls_manager.display_name("knight") == "Knight")
 	cls_manager.apply_class("knight", true)
 	await process_frame
 	_check("knight sword + shield, no giant sword",

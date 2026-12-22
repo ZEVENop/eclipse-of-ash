@@ -139,7 +139,7 @@ func _find_player() -> void:
 func _buttons() -> Dictionary:
 	var s := _view_size()
 	var unit := minf(s.x / 1280.0, s.y / 720.0)
-	var top_y := 40.0 * unit
+	var top_y := 48.0 * unit
 	return {
 		"attack": [Vector2(s.x - 122.0 * unit, s.y - 122.0 * unit), 66.0 * unit, "ATK"],
 		"block": [Vector2(s.x - 248.0 * unit, s.y - 92.0 * unit), 44.0 * unit, "BLK"],
@@ -151,7 +151,7 @@ func _buttons() -> Dictionary:
 		# ring (home 150,-140 r100) with generous thumb spacing.
 		"mount": [Vector2(338.0 * unit, s.y - 88.0 * unit), 40.0 * unit, "HORSE"],
 		"whistle": [Vector2(338.0 * unit, s.y - 212.0 * unit), 34.0 * unit, "CALL"],
-		"potion": [Vector2(452.0 * unit, s.y - 88.0 * unit), 36.0 * unit, "POTION"],
+		"potion": [Vector2(452.0 * unit, s.y - 88.0 * unit), 36.0 * unit, "POT"],
 		"chill": [Vector2(s.x - 40.0 * unit, top_y), 27.0 * unit, "CHILL"],
 		"pause": [Vector2(s.x - 98.0 * unit, top_y), 27.0 * unit, "II"],
 		"camera": [Vector2(s.x - 156.0 * unit, top_y), 27.0 * unit, "CAM"],

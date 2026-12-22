@@ -619,7 +619,7 @@ func _update_tpp_camera(delta: float) -> void:
 	var hit := space.intersect_ray(query)
 	if not hit.is_empty():
 		var offset := desired - chest
-		var allowed := maxf(0.7, chest.distance_to(hit.position) - 0.25)
+		var allowed := maxf(0.08, chest.distance_to(hit.position) - 0.25)
 		target_pos = chest + offset.normalized() * allowed
 	# Sphere check at the camera spot so archway/stairwell side
 	# walls don't clip the near plane (single ray only guards
@@ -634,10 +634,10 @@ func _update_tpp_camera(delta: float) -> void:
 	sphere_query.exclude = query.exclude
 	if not space.intersect_shape(sphere_query, 1).is_empty():
 		var offset := target_pos - chest
-		var allowed := maxf(0.7, offset.length() - 0.45)
+		var allowed := maxf(0.08, offset.length() - 0.45)
 		target_pos = chest + offset.normalized() * allowed
 	_cam_dist_current = chest.distance_to(target_pos)
-	if _cam_pos_smooth == Vector3.ZERO:
+	if _cam_pos_smooth == Vector3.ZERO or _cam_dist_current < wanted - 0.01:
 		_cam_pos_smooth = target_pos
 	# Pull in fast when obstructed, ease back out slowly.
 	var pull_rate := 20.0 if target_pos.distance_to(chest) \

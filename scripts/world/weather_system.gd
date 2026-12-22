@@ -595,7 +595,7 @@ func _darkness() -> float:
 
 func _apply_quality() -> void:
 	var tier := Settings.effective_tier()
-	_rain.amount = [30, 55, 90, 140][tier]
+	_rain.amount = [16, 28, 44, 64][tier]
 	if _birds != null:
 		_birds.multimesh.visible_instance_count = BIRD_VISIBLE[tier]
 		_bats.multimesh.visible_instance_count = BAT_VISIBLE[tier]

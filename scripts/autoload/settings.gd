@@ -270,6 +270,8 @@ func quality_name() -> String:
 ## True when the real sun shadow should render this frame:
 ## Dynamic mode on High/Ultra only (see SHADOW_DISTANCE).
 func dynamic_shadows_enabled() -> bool:
+	if OS.has_feature("android"):
+		return false
 	return shadow_mode == "dynamic" and effective_tier() >= 2
 
 
