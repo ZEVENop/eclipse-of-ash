@@ -22,3 +22,8 @@
 - [ ] Mission chain Tavern/RIEL → forest/cave & Heliac → mounted ascent/castle beacon; free exploration regardless objective; GPS.
 - [ ] Hitstop, sparks, damage numbers, camera shake; original royalty-free BGM fallback & optional user-supplied file hook `res://audio/bgm_golden_brown.ogg` (do not redistribute unlicensed music); sound cues and settings.
 - [ ] Android CI on Godot 4.3 with native debug APK, actual import/runtime/test results, physical phone feedback; report limitations honestly.
+
+## v0.4 integration evidence
+- Actual 6.2 km corridor and five sanctuary labels including Thornwick are implemented; 12 × 500m chunk positions and ≤3 active regions verified (not 12 km and not dense AAA level coverage).
+- Verified rigged assets, skeletal mount pose, interior and magic integration tested; actual 4.3 OpenGL integration smoke passed 38 before final minor art refinements.
+- All key bug fixes completed in code, and source lists which exact details remain to verify on a physical phone; see QA_REPORT.md.

@@ -18,11 +18,11 @@ func prepare(cam,w,s,hud) -> void:
 	sound=s
 	ui=hud
 	# All actors rendered in engine, no third-party footage.
-	commander=actor("res://assets/actors/wizard.glb",Vector3(0,0.9,-11),2.4)
-	hero=actor("res://assets/actors/hero.glb",Vector3(0,0.2,0),1.0)
-	shadow=actor("res://assets/actors/enemy.glb",Vector3(2.5,0.3,-0.5),2.0)
+	commander=actor("res://assets/actors/fallen_falcon.glb",Vector3(0,0.9,-11),2.4)
+	hero=actor("res://assets/actors/hero_rigged.glb",Vector3(0,0.2,0),1.0)
+	shadow=actor("res://assets/actors/guardian.glb",Vector3(2.5,0.3,-0.5),2.0)
 	for i in range(5):
-		var fallen:=actor("res://assets/actors/hero.glb",Vector3((i-2)*2.7,0.35,-6-i%2*3),0.92)
+		var fallen:=actor("res://assets/actors/hero_rigged.glb",Vector3((i-2)*2.7,0.35,-6-i%2*3),0.92)
 		fallen.rotation.z=PI/2
 		fallen.rotation.y=i*0.4
 	commander.rotation.y=PI

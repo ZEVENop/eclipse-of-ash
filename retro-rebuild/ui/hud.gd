@@ -3,6 +3,7 @@ signal action(name:String)
 signal start_game(chill:bool, intro:bool)
 signal skip_intro
 signal ending(choice:String)
+signal waypoint_changed(position:Vector3,enabled:bool)
 
 const Mobile=preload("res://ui/mobile_controls.gd")
 const KingdomMap=preload("res://ui/kingdom_map.gd")
@@ -15,6 +16,17 @@ var ending_view:Control
 var controls_layer:Control
 var map_modal:Control
 var settings_modal:Control
+var class_modal:Control
+var class_label:Label
+var class_button:Button
+var map_zoom_button:Button
+var waypoint_button:Button
+var mana:ProgressBar
+var tavern_near:=false
+var selected_class:="swordsman"
+var custom_waypoint:=Vector3.ZERO
+var waypoint_enabled:=false
+var last_realm:Node
 var mini_map:Control
 var full_map:Control
 var joystick:Control
@@ -34,6 +46,7 @@ var ending_title:Label
 var ending_body:Label
 var quality_label:Label
 var music_button:Button
+var source_button:Button
 var guard_held:=false
 var mode:="menu"
 var modal:=""
@@ -47,11 +60,16 @@ var last_nav:=Vector3(INF,INF,INF)
 var nav_goal:=Vector3(INF,INF,INF)
 var quality:="medium"
 var music_enabled:=true
+# Keep logical, metre-independent UI dimensions: expand the canvas, never
+# non-uniformly scale the HUD (which would turn circular touch targets oval).
+var responsive_items:Dictionary={}
+var fullscreen_items:Array[Control]=[]
+var fullwidth_items:Array[Control]=[]
 
 func _ready() -> void:
 	root=Control.new()
 	add_child(root)
-	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fill_screen(root)
 	root.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	ui_theme=Theme.new()
 	var flat:=StyleBoxFlat.new()
@@ -82,17 +100,23 @@ func _ready() -> void:
 	make_ending()
 	make_modals()
 	switch("menu")
+	get_viewport().size_changed.connect(_viewport_resized)
+	call_deferred("_reflow_layout")
 
 func container(parent:Node=root) -> Control:
 	var c:=Control.new()
 	parent.add_child(c)
-	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fill_screen(c)
 	c.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	return c
 
 ## Design-relative placement plus responsive anchors. The actual landscape
 ## viewport can stretch/widen; corner controls stay against their safe edge.
 func place(n:Control,pos:Vector2,sz:Vector2,hx:float=0.0,vy:float=0.0) -> void:
+	responsive_items[n]=[pos,sz,hx,vy]
+	_apply_place(n,pos,sz,hx,vy)
+
+func _apply_place(n:Control,pos:Vector2,sz:Vector2,hx:float,vy:float) -> void:
 	var offset:=pos-DESIGN*Vector2(hx,vy)
 	n.set_anchor(SIDE_LEFT,hx)
 	n.set_anchor(SIDE_RIGHT,hx)
@@ -102,6 +126,38 @@ func place(n:Control,pos:Vector2,sz:Vector2,hx:float=0.0,vy:float=0.0) -> void:
 	n.offset_top=offset.y
 	n.offset_right=offset.x+sz.x
 	n.offset_bottom=offset.y+sz.y
+
+func fill_screen(n:Control) -> void:
+	responsive_items.erase(n)
+	if not fullscreen_items.has(n):fullscreen_items.append(n)
+	n.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func fill_width(n:Control) -> void:
+	responsive_items.erase(n)
+	if not fullwidth_items.has(n):fullwidth_items.append(n)
+	n.set_anchor(SIDE_LEFT,0.0)
+	n.set_anchor(SIDE_RIGHT,1.0)
+	n.offset_left=0.0
+	n.offset_right=0.0
+
+func _viewport_resized() -> void:
+	# Defer until Godot's expanded landscape viewport has settled. Anchors
+	# place controls on the new edges while maintaining exact hitbox size.
+	call_deferred("_reflow_layout")
+
+func _reflow_layout() -> void:
+	for n in fullscreen_items:
+		if is_instance_valid(n):n.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for n in fullwidth_items:
+		if is_instance_valid(n):
+			n.set_anchor(SIDE_LEFT,0.0)
+			n.set_anchor(SIDE_RIGHT,1.0)
+			n.offset_left=0.0
+			n.offset_right=0.0
+	for node in responsive_items:
+		if not is_instance_valid(node):continue
+		var data:Array=responsive_items[node]
+		_apply_place(node,data[0],data[1],data[2],data[3])
 
 func panel(parent:Node,color:Color,pos:Vector2,sz:Vector2,hx:float=0.0,vy:float=0.0) -> ColorRect:
 	var r:=ColorRect.new()
@@ -154,16 +210,18 @@ func bar(parent:Node,pos:Vector2,sz:Vector2,col:Color,hx:float=0.0,vy:float=0.0)
 func make_menu() -> void:
 	menu=container()
 	var backdrop:=panel(menu,Color(0.012,0.012,0.035,0.53),Vector2.ZERO,DESIGN)
-	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	label(menu,"A  S U R R E A L  D A R K  F A N T A S Y",Vector2(100,65),Vector2(760,30),17,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
-	var big:=label(menu,"E C L I P S E   B L A D E",Vector2(100,103),Vector2(760,82),48,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
+	fill_screen(backdrop)
+	label(menu,"A  S U R R E A L  D A R K  F A N T A S Y",Vector2(100,43),Vector2(760,30),17,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
+	var big:=label(menu,"E C L I P S E   B L A D E",Vector2(100,83),Vector2(760,82),48,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
 	big.add_theme_color_override("font_color",Color("#f1d5a4"))
-	label(menu,"Beneath the Watching Sun, nothing dies cleanly.",Vector2(100,194),Vector2(760,35),19,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
-	button(menu,"NEW GAME  ·  THE BETRAYAL",Vector2(330,245),Vector2(300,44),func():start_game.emit(false,true),0.5,0.5)
-	button(menu,"MISSION  ·  ENTER THORNWICK",Vector2(330,297),Vector2(300,42),func():start_game.emit(false,false),0.5,0.5)
-	button(menu,"CHILL  ·  WALK THE FORGOTTEN REALM",Vector2(330,347),Vector2(300,42),func():start_game.emit(true,false),0.5,0.5)
-	button(menu,"SETTINGS",Vector2(390,398),Vector2(180,36),func():open_overlay("settings"),0.5,0.5)
-	label(menu,"ECLIPSE BLADE   ·   GODOT 4 / BLENDER",Vector2(210,486),Vector2(540,28),13,HORIZONTAL_ALIGNMENT_CENTER,0.5,1.0)
+	label(menu,"Beneath the Watching Sun, nothing dies cleanly.",Vector2(100,167),Vector2(760,35),19,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
+	button(menu,"NEW GAME  ·  THE BETRAYAL",Vector2(330,213),Vector2(300,39),func():start_game.emit(false,true),0.5,0.5)
+	button(menu,"CONTINUE  ·  LAST CHECKPOINT",Vector2(330,258),Vector2(300,39),func():action.emit("continue"),0.5,0.5)
+	button(menu,"MISSION  ·  ENTER THORNWICK",Vector2(330,303),Vector2(300,39),func():start_game.emit(false,false),0.5,0.5)
+	button(menu,"CHILL  ·  WALK THE FORGOTTEN REALM",Vector2(330,348),Vector2(300,39),func():start_game.emit(true,false),0.5,0.5)
+	class_button=button(menu,"CLASS  ·  BLACK SWORDSMAN",Vector2(330,393),Vector2(300,39),func():open_overlay("class"),0.5,0.5)
+	button(menu,"SETTINGS",Vector2(390,438),Vector2(180,34),func():open_overlay("settings"),0.5,0.5)
+	label(menu,"ECLIPSE BLADE   ·   GODOT 4 / BLENDER",Vector2(210,502),Vector2(540,28),13,HORIZONTAL_ALIGNMENT_CENTER,0.5,1.0)
 
 func add_action(name:String,caption:String,pos:Vector2,diameter:float,fs:int=11,secondary:String="") -> Control:
 	var b:=Mobile.RoundAction.new()
@@ -181,6 +239,13 @@ func add_action(name:String,caption:String,pos:Vector2,diameter:float,fs:int=11,
 			if down:action.emit("guard")
 			else:action.emit("guard_release")
 		)
+	elif name=="strike":
+		b.held_changed.connect(func(down:bool):
+			if down:
+				action.emit("aim_start")
+				if selected_class in ["swordsman","dwarf"]:action.emit("strike")
+			else:action.emit("aim_release")
+		)
 	else:
 		b.activated.connect(func():action.emit(name))
 	return b
@@ -188,7 +253,7 @@ func add_action(name:String,caption:String,pos:Vector2,diameter:float,fs:int=11,
 func make_play() -> void:
 	play=container()
 	# Compact corner panel, leaving the world and camera visible.
-	panel(play,Color(0.013,0.012,0.04,0.66),Vector2(10,10),Vector2(390,98))
+	panel(play,Color(0.013,0.012,0.04,0.66),Vector2(10,10),Vector2(390,124))
 	chapter=label(play,"",Vector2(20,15),Vector2(373,25),17)
 	chapter.add_theme_color_override("font_color",Color("#f0ca90"))
 	quest=label(play,"",Vector2(20,40),Vector2(370,34),12)
@@ -197,7 +262,11 @@ func make_play() -> void:
 	health=bar(play,Vector2(48,81),Vector2(125,7),Color("#b74352"))
 	label(play,"STA",Vector2(187,77),Vector2(29,20),11)
 	stamina=bar(play,Vector2(218,81),Vector2(145,7),Color("#9bbf7b"))
-	distance_text=label(play,"",Vector2(20,111),Vector2(390,25),12)
+	label(play,"MP",Vector2(20,101),Vector2(27,20),11)
+	mana=bar(play,Vector2(48,105),Vector2(125,7),Color("#36bfc4"))
+	class_label=label(play,"BLACK SWORDSMAN",Vector2(187,98),Vector2(196,23),11)
+	class_label.add_theme_color_override("font_color",Color("#9ef8dd"))
+	distance_text=label(play,"",Vector2(20,137),Vector2(390,25),12)
 	distance_text.add_theme_color_override("font_color",Color("#fff080"))
 	gold=label(play,"◈ 0",Vector2(732,9),Vector2(105,26),18,HORIZONTAL_ALIGNMENT_RIGHT,1.0,0.0)
 	var pause_button:=button(play,"Ⅱ",Vector2(844,10),Vector2(45,35),toggle_pause,1.0,0.0)
@@ -213,8 +282,8 @@ func make_play() -> void:
 	block_controls.append(map_button)
 	# The map itself is also a protected control region, not an orbit gesture.
 	block_controls.append(mini_map)
-	boss=label(play,"",Vector2(270,125),Vector2(420,22),13,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.0)
-	boss_health=bar(play,Vector2(328,148),Vector2(304,7),Color("#b55d90"),0.5,0.0)
+	boss=label(play,"",Vector2(270,148),Vector2(420,22),13,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.0)
+	boss_health=bar(play,Vector2(328,171),Vector2(304,7),Color("#b55d90"),0.5,0.0)
 	prompt=label(play,"",Vector2(198,322),Vector2(564,44),16,HORIZONTAL_ALIGNMENT_CENTER,0.5,1.0)
 	prompt.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	controls_layer=container(play)
@@ -224,9 +293,9 @@ func make_play() -> void:
 	block_controls.append(joystick)
 	# Three skills above the main attack cluster, intentionally routed as
 	# separate gameplay action names for skill cooldown/runic unlock hooks.
-	add_action("skill1","I",Vector2(683,278),52,17,"SKILL")
-	add_action("skill2","II",Vector2(746,278),52,17,"SKILL")
-	add_action("skill3","III",Vector2(809,278),52,17,"SKILL")
+	add_action("skill1","ECLIPSE",Vector2(683,278),52,10,"SLASH")
+	add_action("skill2","SHADOW",Vector2(746,278),52,10,"DASH")
+	add_action("skill3","EMERALD",Vector2(809,278),52,9,"BURST")
 	add_action("guard","GUARD",Vector2(877,280),62,11)
 	add_action("bolt","BOLT",Vector2(650,350),53,11)
 	add_action("cannon","CANNON",Vector2(711,350),57,10)
@@ -234,6 +303,7 @@ func make_play() -> void:
 	add_action("strike","ATTACK",Vector2(857,349),91,14)
 	add_action("roll","DODGE",Vector2(786,415),64,12)
 	add_action("jump","JUMP",Vector2(881,450),65,13)
+	add_action("flask","FLASK",Vector2(565,483),47,10,"×3")
 	add_action("sheathe","SHEATHE",Vector2(618,483),47,9)
 	add_action("mount","MOUNT",Vector2(671,483),47,10)
 	add_action("talk","TALK",Vector2(724,483),47,10)
@@ -245,9 +315,9 @@ func make_play() -> void:
 func make_cinema() -> void:
 	cinema=container()
 	var top:=panel(cinema,Color(0.006,0.004,0.015,1),Vector2(0,0),Vector2(960,58))
-	top.set_anchor(SIDE_RIGHT,1.0);top.offset_right=0
+	fill_width(top)
 	var bottom:=panel(cinema,Color(0.006,0.004,0.015,1),Vector2(0,450),Vector2(960,90),0,1)
-	bottom.set_anchor(SIDE_RIGHT,1.0);bottom.offset_right=0
+	fill_width(bottom)
 	title=label(cinema,"",Vector2(190,14),Vector2(580,30),25,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.0)
 	sub=label(cinema,"",Vector2(35,465),Vector2(890,48),19,HORIZONTAL_ALIGNMENT_CENTER,0.5,1.0)
 	sub.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -257,7 +327,7 @@ func make_cinema() -> void:
 func make_ending() -> void:
 	ending_view=container()
 	var backdrop:=panel(ending_view,Color(0.012,0.01,0.03,0.78),Vector2.ZERO,DESIGN)
-	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fill_screen(backdrop)
 	ending_title=label(ending_view,"",Vector2(100,118),Vector2(760,56),34,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
 	ending_body=label(ending_view,"",Vector2(130,186),Vector2(700,65),20,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
 	ending_body.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -267,7 +337,7 @@ func make_ending() -> void:
 
 func modal_back(parent:Control) -> void:
 	var shade:=panel(parent,Color(0.008,0.006,0.022,0.8),Vector2.ZERO,DESIGN)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fill_screen(shade)
 	shade.mouse_filter=Control.MOUSE_FILTER_STOP
 
 func make_modals() -> void:
@@ -278,7 +348,11 @@ func make_modals() -> void:
 	map_modal.add_child(full_map)
 	place(full_map,Vector2(172,76),Vector2(616,405),0.5,0.5)
 	label(map_modal,"THE FORGOTTEN KINGDOM",Vector2(230,28),Vector2(500,40),25,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
-	label(map_modal,"YELLOW · ACTIVE ROUTE     CYAN · YOU     GOLD · OBJECTIVE",Vector2(230,492),Vector2(500,25),11,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
+	label(map_modal,"TAP ROAD TO SET WAYPOINT · YELLOW ROUTE · CYAN YOU",Vector2(218,492),Vector2(524,25),11,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
+	map_zoom_button=button(map_modal,"KINGDOM VIEW",Vector2(16,82),Vector2(142,36),toggle_map_zoom,0.0,0.0)
+	waypoint_button=button(map_modal,"CLEAR WAYPOINT",Vector2(16,125),Vector2(142,36),clear_waypoint,0.0,0.0)
+	waypoint_button.disabled=true
+	full_map.waypoint_selected.connect(set_waypoint)
 	button(map_modal,"CLOSE MAP",Vector2(800,32),Vector2(130,36),close_overlay,1.0,0.0)
 	settings_modal=container()
 	modal_back(settings_modal)
@@ -288,11 +362,22 @@ func make_modals() -> void:
 	for opt in ["low","medium","high"]:
 		var index:int=["low","medium","high"].find(opt)
 		button(settings_modal,opt.to_upper(),Vector2(307+index*118,208),Vector2(110,40),func():select_quality(opt),0.5,0.5)
-	music_button=button(settings_modal,"BGM  ·  ON",Vector2(317,270),Vector2(326,42),toggle_music,0.5,0.5)
+	music_button=button(settings_modal,"BGM ON",Vector2(317,270),Vector2(154,42),toggle_music,0.5,0.5)
+	source_button=button(settings_modal,"BGM SOURCE",Vector2(482,270),Vector2(161,42),func():action.emit("music_source"),0.5,0.5)
 	button(settings_modal,"KINGDOM MAP",Vector2(317,322),Vector2(326,42),func():open_overlay("map"),0.5,0.5)
 	button(settings_modal,"RESUME / CLOSE",Vector2(317,384),Vector2(326,43),close_overlay,0.5,0.5)
+	class_modal=container()
+	modal_back(class_modal)
+	panel(class_modal,Color(0.06,0.047,0.102,0.94),Vector2(218,65),Vector2(524,410),0.5,0.5)
+	label(class_modal,"CHOOSE YOUR PATH",Vector2(240,83),Vector2(480,40),26,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.5)
+	var classes:=[["swordsman","BLACK SWORDSMAN · GREAT SWORD"],["mage","MAGE · ARCANE CHANNELING"],["elf","ELF · BOW AND RANGED AIM"],["dwarf","DWARF · HEAVY HAMMER"]]
+	for i in range(classes.size()):
+		var n:=str(classes[i][0])
+		button(class_modal,str(classes[i][1]),Vector2(264,140+i*59),Vector2(432,48),func():choose_class(n),0.5,0.5)
+	button(class_modal,"BACK",Vector2(391,390),Vector2(178,40),close_overlay,0.5,0.5)
 	map_modal.hide()
 	settings_modal.hide()
+	class_modal.hide()
 
 func select_quality(level:String) -> void:
 	quality=level
@@ -314,6 +399,7 @@ func open_overlay(kind:String) -> void:
 	modal=kind
 	map_modal.visible=kind=="map"
 	settings_modal.visible=kind=="settings"
+	class_modal.visible=kind=="class"
 	controls_layer.hide()
 	joystick.reset()
 	guard_held=false
@@ -322,6 +408,7 @@ func close_overlay() -> void:
 	modal=""
 	if is_instance_valid(map_modal):map_modal.hide()
 	if is_instance_valid(settings_modal):settings_modal.hide()
+	if is_instance_valid(class_modal):class_modal.hide()
 	if is_instance_valid(controls_layer):controls_layer.visible=mode=="play"
 
 func overlay_open() -> bool:
@@ -369,15 +456,57 @@ func set_skill_state(name:String,remaining_fraction:float) -> void:
 func set_locked(value:bool) -> void:
 	if action_buttons.has("lock"):action_buttons["lock"].set_selected(value)
 
+func set_class(name:String) -> void:
+	var key:=name.to_lower().replace("class_","").replace("black ","")
+	if key not in ["swordsman","mage","elf","dwarf"]:key="swordsman"
+	selected_class=key
+	var display_name:String={"swordsman":"BLACK SWORDSMAN","mage":"MAGE","elf":"ELF","dwarf":"DWARF"}[key]
+	if is_instance_valid(class_button):class_button.text="CLASS  ·  "+display_name
+	if is_instance_valid(class_label):class_label.text=display_name
+	if action_buttons.has("strike"):
+		action_buttons["strike"].caption="AIM" if key in ["mage","elf"] else "ATTACK"
+		action_buttons["strike"].queue_redraw()
+func choose_class(name:String) -> void:
+	set_class(name)
+	action.emit("class_"+selected_class)
+	close_overlay()
+func set_flasks(count:int) -> void:
+	if action_buttons.has("flask"):
+		action_buttons["flask"].secondary="×%d" % maxi(0,count)
+		action_buttons["flask"].queue_redraw()
+func set_tavern_prompt(near:bool) -> void:
+	tavern_near=near
+func toggle_map_zoom() -> void:
+	full_map.set_overview(not full_map.overview)
+	map_zoom_button.text="LOCAL REGION" if full_map.overview else "KINGDOM VIEW"
+func set_waypoint(position:Vector3) -> void:
+	custom_waypoint=position
+	waypoint_enabled=true
+	waypoint_button.disabled=false
+	waypoint_changed.emit(position,true)
+	update_navigation()
+func clear_waypoint() -> void:
+	waypoint_enabled=false
+	if is_instance_valid(waypoint_button):waypoint_button.disabled=true
+	waypoint_changed.emit(custom_waypoint,false)
+	update_navigation()
+func has_waypoint() -> bool:return waypoint_enabled
+func get_waypoint() -> Vector3:return custom_waypoint
+func update_navigation() -> void:
+	if not is_instance_valid(mini_map) or not is_instance_valid(last_realm) or not last_nav.is_finite():return
+	var goal:Vector3=custom_waypoint if waypoint_enabled else nav_goal
+	mini_map.set_route(last_nav,goal,last_realm)
+	full_map.set_route(last_nav,goal,last_realm)
+	var d:float=Vector2(last_nav.x,last_nav.z).distance_to(Vector2(goal.x,goal.z))
+	var unit:String="%.2f km" % (d/1000.0) if d>=1000 else "%d m" % roundi(d)
+	distance_text.text="◆  %s  ·  %s" % ["WAYPOINT" if waypoint_enabled else "OBJECTIVE",unit]
 func set_navigation(hero:Vector3,goal:Vector3,realm:Node,heading:float=0.0) -> void:
 	if not is_instance_valid(mini_map):return
-	if last_nav.distance_to(hero)>0.2 or nav_goal.distance_to(goal)>0.2 or mini_map.route.is_empty():
+	if last_realm!=realm or last_nav.distance_to(hero)>0.2 or nav_goal.distance_to(goal)>0.2 or mini_map.route.is_empty():
 		last_nav=hero
 		nav_goal=goal
-		mini_map.set_route(hero,goal,realm)
-		full_map.set_route(hero,goal,realm)
-		var d:float=Vector2(hero.x,hero.z).distance_to(Vector2(goal.x,goal.z))
-		distance_text.text="◆  OBJECTIVE  ·  %d m" % roundi(d)
+		last_realm=realm
+		update_navigation()
 	mini_map.heading=heading
 	full_map.heading=heading
 
@@ -387,11 +516,22 @@ func refresh(c,b,text:String) -> void:
 	quest.text=c.goal()
 	health.value=b.health
 	stamina.value=b.stamina
+	var mp=b.get("mana")
+	var max_mp=b.get("max_mana")
+	if max_mp!=null:mana.max_value=maxf(1.0,float(max_mp))
+	if mp!=null:mana.value=float(mp)
+	var flask_count=b.get("flasks")
+	if flask_count is int:set_flasks(flask_count)
 	gold.text="◈  %d" % b.coins
-	prompt.text=text
+	prompt.text=("TALK · Enter Tavern" if tavern_near and text.is_empty() else text)
 	var enemy=b.nearest(7)
-	boss.visible=enemy!=null and enemy.kind in ["fiend","warden","regent"]
+	boss.visible=enemy!=null and enemy.kind in ["fiend","warden","regent","marrow","kaelen","vespera"]
 	boss_health.visible=boss.visible
 	if boss.visible:
-		boss.text={"fiend":"THE UMBRAL HELIAC","warden":"HOLLOW SAGE","regent":"THE FALLEN FALCON"}.get(enemy.kind,"")
+		boss.text={"fiend":"THE UMBRAL HELIAC","warden":"HOLLOW SAGE","regent":"THE FALLEN FALCON","marrow":"MARROW · PLAGUE WEAVER","kaelen":"KAELEN · MIRROR MASK","vespera":"VESPERA · RIFT MISTRESS"}.get(enemy.kind,"")
 		boss_health.value=enemy.health/enemy.max_health*100.0
+
+
+func set_music_source(personal:bool)->void:
+	if is_instance_valid(source_button):
+		source_button.text="PERSONAL BGM" if personal else "ORIGINAL BGM"

@@ -25,6 +25,7 @@ var normal_map: ImageTexture
 var surface_amendments: Dictionary = {}
 var terrain_mesh: MeshInstance3D
 var ripple_shader: Shader
+var kingdom:Node3D
 var map_pins := [
 	{"name":"Thornwick · Sanctuary","z":-10.0},
 	{"name":"Heliac Bridge","z":-68.0},
@@ -32,11 +33,18 @@ var map_pins := [
 	{"name":"Deep Forest","z":-101.0},
 	{"name":"Cave Entrance","z":-120.0},
 	{"name":"Inner Cave","z":-141.0},
-	{"name":"Witch Citadel","z":-191.0},
+	{"name":"Obsidian Castle","z":-191.0},
+	{"name":"The Embered Flagon","z":-5.5,"x":-2.0,"poi":"tavern"},
+	{"name":"RIEL","z":-7.5,"x":-3.2,"poi":"riel"},
+	{"name":"Alchemist","z":-13.0,"x":3.1,"poi":"shop"},
+	{"name":"Blacksmith","z":-24.0,"x":-3.2,"poi":"forge"},
+	{"name":"Shrine","z":-34.0,"x":3.8,"poi":"shrine"},
+	{"name":"Eye Mountain","z":-86.0,"x":10.0,"poi":"mountain"},
 ]
 
 
 func path_x(z: float) -> float:
+	if is_instance_valid(kingdom) and z < -202.0:return kingdom.path_x(z)
 	if z > -46.0:
 		return sin(z * 0.065) * 1.6
 	if z > -106.0:
@@ -44,11 +52,13 @@ func path_x(z: float) -> float:
 	return sin((z + 106.0) * 0.105) * 7.0 + sin((z + 106.0) * 0.048) * 3.0
 
 func road_y(z: float) -> float:
+	if is_instance_valid(kingdom) and z < -202.0:return kingdom.road_y(z)
 	if z > -105.0:
 		return 0.3 + sin(z * 0.06) * 0.28
 	return 0.55 + minf(17.0, (-z - 105.0) * 0.174)
 
 func height_at(x: float, z: float) -> float:
+	if is_instance_valid(kingdom) and z < -202.0:return kingdom.height_at(x,z)
 	var d := absf(x - path_x(z))
 	var y := road_y(z)
 	if d < 2.75:
@@ -59,6 +69,7 @@ func height_at(x: float, z: float) -> float:
 	return y + f * (0.3 + sin(x * 0.34 + z * 0.23) * 0.67 + cos(x * 0.21 - z * 0.31) * 0.56)
 
 func legal_position(p: Vector3) -> bool:
+	if is_instance_valid(kingdom) and p.z < -202.0:return kingdom.legal_position(p)
 	if p.z > 10.0 or p.z < -202.0:
 		return false
 	var d := absf(p.x - path_x(p.z))
@@ -276,7 +287,7 @@ func camera_house_proxy(h:Node3D) -> void:
 	# Camera mask 2 only; no movement collider on the road or doorway.
 	var body:=StaticBody3D.new()
 	body.name="CameraHouseWall"
-	body.collision_layer=2
+	body.collision_layer=3
 	body.collision_mask=0
 	var shape:=CollisionShape3D.new()
 	var bounds:=BoxShape3D.new()
@@ -417,7 +428,8 @@ func make_sign(z:float,title:String,side:float=1.0) -> void:
 func add_villager(z:float,side:float,variant:int) -> void:
 	var x:float=path_x(z)+side*3.58
 	var scale_factor:float=0.84+0.055*variant
-	var n:=model("res://assets/actors/wizard.glb",Vector3(x,height_at(x,z),z),Vector3.ONE*scale_factor,side*PI/2)
+	var citizen_path:="res://assets/actors/villager.glb" if ResourceLoader.exists("res://assets/actors/villager.glb") else "res://assets/actors/wizard.glb"
+	var n:=model(citizen_path,Vector3(x,height_at(x,z),z),Vector3.ONE*scale_factor,side*PI/2)
 	if not n:return
 	n.name="FriendlyVillager_%d"%variant
 	# No combat actor, health, pursuit, colliders or route obstacle; visual citizens only.
@@ -433,7 +445,8 @@ func add_villager(z:float,side:float,variant:int) -> void:
 						var palette:=[Color(0.78,0.95,0.82),Color(0.9,0.65,0.75),Color(0.75,0.76,1.0),Color(0.95,0.86,0.65)]
 						copy.albedo_color=palette[variant%4]
 						child.set_surface_override_material(idx,copy)
-	villagers.append({"node":n,"x":x,"z":z,"side":side,"phase":float(variant)*1.73,"pace":0.72 if variant%2==0 else 0.2,"scale":scale_factor})
+	var driver=load("res://combat/rig_driver.gd").new().bind(n)
+	villagers.append({"node":n,"x":x,"z":z,"side":side,"phase":float(variant)*1.73,"pace":0.72 if variant%2==0 else 0.2,"scale":scale_factor,"rig":driver})
 
 func build_cave() -> void:
 	# Traverse the existing ascent centerline, not a replacement level.
@@ -490,7 +503,9 @@ func set_quality(level:String) -> void:
 		if is_instance_valid(material):material.normal_enabled=quality!="low"
 
 func get_map_pins() -> Array:
-	return map_pins.duplicate(true)
+	var pins:Array=map_pins.duplicate(true)
+	if is_instance_valid(kingdom):pins.append_array(kingdom.get_map_pins())
+	return pins
 
 func build() -> void:
 	rng.seed=708
@@ -520,8 +535,9 @@ func build() -> void:
 		for side in [-1.0,1.0]:
 			var x: float=path_x(z)+side*(6.0+rng.randf_range(-0.3,0.7))
 			if i==2 and side==1.0:
-				land_model("potion_shop",x,z,1.35,PI/2)
-				alchemist=model("res://assets/actors/wizard.glb",Vector3(x-1.55,road_y(z),z-0.4),Vector3.ONE,PI/2,false)
+				var shop:=land_model("potion_shop",x,z,1.35,PI/2)
+				if shop:solid_proxy(shop,Vector3(4.12,1.80,2.72),Vector3(0,0.9,0))
+				alchemist=model("res://assets/actors/mage.glb",Vector3(x-1.55,road_y(z),z-0.4),Vector3.ONE,PI/2,false)
 				light_at(Vector3(x-2,road_y(z)+1.6,z),Color(0.12,0.92,0.47),1.8,6.0)
 				continue
 			var h:=land_model("house",x,z,rng.randf_range(0.86,1.20),side*PI/2.0+rng.randf_range(-0.12,0.12))
@@ -655,6 +671,10 @@ func update_realm(dt: float, camera_pos: Vector3) -> void:
 			n.position.x=path_x(z)+v.side*3.58
 			n.position.y=height_at(n.position.x,z)+0.012*sin(time*3.2+v.phase)
 			n.rotation.y=v.side*PI/2+sin(time*0.5+v.phase)*0.16
+			if v.rig and v.rig.is_skeletal():
+				var stride:float=cos(time*0.43+v.phase)*v.pace*0.43
+				n.rotation.y=0.0 if stride<0 else PI
+				v.rig.locomotion(absf(stride))
 	if motes:
 		var cloud_center:=Vector3(camera_pos.x,road_y(camera_pos.z),camera_pos.z)
 		motes.position=cloud_center
@@ -685,3 +705,17 @@ EMISSION=t*0.5*p;
 		mat.shader=shader
 		mat.set_shader_parameter("flame",source.albedo_texture)
 		child.set_surface_override_material(0,mat)
+
+
+func solid_proxy(parent:Node3D,dimensions:Vector3,center:Vector3)->void:
+	var body:=StaticBody3D.new()
+	body.name="SolidShopOrProp"
+	body.collision_layer=3
+	body.collision_mask=0
+	var shape:=CollisionShape3D.new()
+	var box:=BoxShape3D.new()
+	box.size=dimensions
+	shape.shape=box
+	parent.add_child(body)
+	body.add_child(shape)
+	shape.position=center

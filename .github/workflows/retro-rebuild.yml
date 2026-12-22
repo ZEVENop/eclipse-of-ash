@@ -53,7 +53,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/retro-venv"
           source "$RUNNER_TEMP/retro-venv/bin/activate"
-          pip install numpy Pillow
+          pip install numpy scipy Pillow
           bash art/build_assets.sh
           test -s assets/world/cathedral.glb
           test -s assets/actors/hero.glb

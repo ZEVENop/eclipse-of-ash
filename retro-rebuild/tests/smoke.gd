@@ -15,7 +15,7 @@ func run()->void:
 	root.add_child(game)
 	await frames(3)
 	check(game.realm.library.size()>=11,"Blender model library loaded")
-	check(game.hero.visual!=null and game.hero.pivots.has("Arm_L"),"Hero and iron arm pivots")
+	check(game.hero.visual!=null and (game.hero.has_skeleton() or game.hero.pivots.has("Arm_L")),"Hero skeletal rig or legacy iron arm pivots")
 	game.start_game(false,true)
 	await frames(3)
 	check(game.mode=="intro","New Game intro active")
@@ -59,7 +59,9 @@ func run()->void:
 	await frames(65)
 	check(game.grounded and absf(game.jump_height)<0.01,"Gravity returns to ground")
 	game.action("mount")
+	await frames(5)
 	check(game.riding and game.horse.visible,"Mount")
+	if game.hero.has_skeleton():check(game.hero.rig.current_state=="mounted" or "mounted" in str(game.hero.rig.player.current_animation).to_lower(),"Actual seated skeletal mount pose")
 	game.action("mount")
 	check(not game.riding,"Dismount")
 	game.action("view")
@@ -108,6 +110,57 @@ func run()->void:
 	c.warden=true
 	c.regent=true
 	check(c.choose("freedom"),"Ending choice")
+	# Enter rooms through implemented interaction callable; floor/collider data from room builder.
+	game._enter_interior("tavern")
+	await frames(6)
+	check(game.interior_kind=="tavern" and game.interiors.legal_position(game.hero.position),"Enterable Tavern with legal floor")
+	for pin in game.interiors.interaction_pins("tavern"):
+		if pin.id=="tavernkeep":
+			game._teleport(pin.position)
+			await frames(3)
+			game._interact()
+			check(c.tavernkeeper and game.battle.flasks==3,"Tavern supplies and dialogue")
+	for pin in game.interiors.interaction_pins("tavern"):
+		if pin.id=="riel":
+			game._teleport(pin.position)
+			await frames(3)
+			game._interact()
+			check(c.riel and game.battle.skills_unlocked,"RIEL unlocks magic")
+	game._leave_interior()
+	await frames(4)
+	check(game.interior_kind.is_empty(),"Exit to village")
+	game.battle.mana=100
+	check(game.battle.skill(0) and game.battle.mana<100 and game.battle.skill_cd[0]>0,"Eclipse Slash mana and cooldown")
+	check(game.battle.skill(1),"Shadow Dash skill")
+	check(game.battle.skill(2),"Emerald Rune Burst skill")
+	var far_pos:=Vector3(game.kingdom.path_x(-950),game.kingdom.road_y(-950),-950)
+	game.kingdom.stream(far_pos)
+	game._teleport(far_pos)
+	await frames(4)
+	check(game.kingdom.active_chunks.size()<=3 and game.kingdom.active_chunks.size()>0,"Actual 500m chunk streaming")
+	check(game.realm.legal_position(Vector3(game.realm.path_x(-6000),game.realm.road_y(-6000),-6000)),"Witch Citadel road legal")
+	var shop=game.realm.find_child("SolidShopOrProp",true,false)
+	check(shop is StaticBody3D and (shop.collision_layer & 1)!=0,"Shop has real player-body collision")
+	if shop is StaticBody3D:
+		var center:Vector3=shop.global_position
+		var side:float=1.0 if center.x>game.realm.path_x(center.z) else -1.0
+		var p:=Vector3(center.x-side*2.65,game.realm.height_at(center.x-side*2.65,center.z)+0.07,center.z)
+		game._teleport(p)
+		await frames(3)
+		var before:Vector3=game.player_body.position
+		var col=game.player_body.move_and_collide(Vector3(side*4.0,0,0))
+		check(col!=null and absf(game.player_body.position.x-before.x)<3.5,"Physical capsule stops at shop instead of passing through")
+
+	check(game.camera_arm is SpringArm3D and game.camera_arm.collision_mask==2,"Actual SpringArm3D camera")
+	check(game.player_body is CharacterBody3D,"CharacterBody3D physical player")
+	check(game.hero.has_skeleton() and game.horse.has_skeleton(),"Verified skeletal player and horse")
+	# No generic hostile knight in Witch Citadel, flying caster only.
+	var witch_ok=true
+	for foe in game.battle.enemies:
+		if foe.position.z<-5900:witch_ok=witch_ok and foe.kind in ["witch","warlock","vespera"]
+	check(witch_ok,"Witch Citadel flying witches and warlocks only")
+
+
 	game.sound.loops.stop()
 	await frames(3)
 	game.queue_free()

@@ -61,3 +61,6 @@ save('bell',3,lambda t:(.25*sin(t,220)+.12*sin(t,560)+.07*sin(t,795))*np.exp(-t*
 save('coin',.6,lambda t:(.24*sin(t,830)+.13*sin(t,1245))*np.exp(-t*7))
 save('wind',5,lambda t:noise1(t,151)*.11*(.6+.4*sin(t,.6)))
 save('heartbeat',.75,lambda t:.36*sin(t,57)*(np.exp(-t*17)+np.exp(-np.maximum(0,t-.24)*20)*(t>.24)))
+
+save('spell',1.1,lambda t:(.19*sin(t,520+220*t)+.08*sin(t,780)+.13*noise1(t,79))*np.exp(-t*2.8))
+save('crackle',2.5,lambda t:noise1(t,33)*(.12+.15*np.maximum(0,sin(t,7)))+noise1(t,10)*np.maximum(0,sin(t,2.2))*.12)
