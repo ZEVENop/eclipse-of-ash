@@ -548,10 +548,13 @@ func _physics_process(dt:float) -> void:
 	message_timer=maxf(0,message_timer-dt)
 	var hint:=""
 	var door=_near_door()
+	var near_interaction:=false
 	if not interior_kind.is_empty():
 		var near=_near_interior_pin()
+		near_interaction=not near.is_empty() or interiors.exit_trigger(interior_kind,hero.position)
 		hint="TALK · "+str(near.get("title","Exit through doorway")) if not near.is_empty() else "Exit through the doorway"
 	elif not door.is_empty():
+		near_interaction=true
 		hint="TALK · ENTER "+str(door.title)
 	elif hero.position.distance_to(castle_pass)<3.5:hint="TALK · CROSS THE CASTLE PASSAGE"
 	elif hero.position.distance_to(castle_exit)<3.5:hint="TALK · RETURN TO OBSIDIAN CASTLE"
@@ -561,6 +564,10 @@ func _physics_process(dt:float) -> void:
 	elif hero.position.z>-43.0:hint="SAFE ZONE · Thornwick Hamlet"
 	elif storm:hint="STORM ASCENT · Follow the winding road"
 	elif hero.position.z<-48 and hero.position.z>-76:hint="GUARD / PARRY to return incoming fireballs"
+	if hint.begins_with("TALK"):near_interaction=true
+	if interior_kind.is_empty() and hero.position.z<-172 and hero.position.z>-203 and campaign.mission_step()<3 and not near_interaction:
+		hint="Explore freely · Castle bosses unlock after the Valley mission."
+	if ui.has_method("set_context_controls"):ui.set_context_controls(near_interaction,not interior_kind.is_empty())
 	if battle.feedback_time>0:hint=battle.feedback
 	if message_timer>0:hint=message
 	ui.refresh(campaign,battle,hint)
@@ -939,7 +946,7 @@ func _save_checkpoint()->void:
 	var p:Vector3=interiors.exit_spawn(interior_kind) if not interior_kind.is_empty() else hero.position
 	var f:=FileAccess.open("user://eclipse_blade.save",FileAccess.WRITE)
 	if not f:return
-	f.store_string(JSON.stringify({"x":p.x,"y":p.y,"z":p.z,"class":current_class,"chill":campaign.chill,"keeper":campaign.tavernkeeper,"riel":campaign.riel,"fiend":campaign.fiend,"sigil":campaign.sigil,"scouts":campaign.scouts,"warriors":campaign.warriors,"undead":campaign.undead,"elites":campaign.elites,"rode":campaign.rode_storm,"beacon":campaign.beacon,"health":battle.health,"mana":battle.mana,"max_mana":battle.max_mana,"coins":battle.coins,"flasks":battle.flasks,"weapon":battle.weapon_level,"armor":battle.armor_level}))
+	f.store_string(JSON.stringify({"x":p.x,"y":p.y,"z":p.z,"class":current_class,"chill":campaign.chill,"keeper":campaign.tavernkeeper,"riel":campaign.riel,"fiend":campaign.fiend,"sigil":campaign.sigil,"scouts":campaign.scouts,"warriors":campaign.warriors,"undead":campaign.undead,"elites":campaign.elites,"rode":campaign.rode_storm,"beacon":campaign.beacon,"warden":campaign.warden,"regent":campaign.regent,"health":battle.health,"mana":battle.mana,"max_mana":battle.max_mana,"coins":battle.coins,"flasks":battle.flasks,"weapon":battle.weapon_level,"armor":battle.armor_level}))
 
 func _load_checkpoint()->void:
 	if not FileAccess.file_exists("user://eclipse_blade.save"):
@@ -961,6 +968,9 @@ func _load_checkpoint()->void:
 	campaign.elites=int(d.get("elites",0))
 	campaign.rode_storm=d.get("rode",false)
 	campaign.beacon=d.get("beacon",false)
+	campaign.warden=d.get("warden",false)
+	campaign.regent=d.get("regent",false)
+	battle.sync_encounters()
 	battle.skills_unlocked=campaign.riel
 	battle.health=float(d.get("health",100))
 	battle.mana=float(d.get("mana",100))

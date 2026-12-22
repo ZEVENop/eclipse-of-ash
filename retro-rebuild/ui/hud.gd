@@ -60,6 +60,9 @@ var last_nav:=Vector3(INF,INF,INF)
 var nav_goal:=Vector3(INF,INF,INF)
 var quality:="medium"
 var music_enabled:=true
+var near_interaction:=false
+var indoors_context:=false
+var arm_open:=false
 # Keep logical, metre-independent UI dimensions: expand the canvas, never
 # non-uniformly scale the HUD (which would turn circular touch targets oval).
 var responsive_items:Dictionary={}
@@ -223,14 +226,15 @@ func make_menu() -> void:
 	button(menu,"SETTINGS",Vector2(390,438),Vector2(180,34),func():open_overlay("settings"),0.5,0.5)
 	label(menu,"ECLIPSE BLADE   ·   GODOT 4 / BLENDER",Vector2(210,502),Vector2(540,28),13,HORIZONTAL_ALIGNMENT_CENTER,0.5,1.0)
 
-func add_action(name:String,caption:String,pos:Vector2,diameter:float,fs:int=11,secondary:String="") -> Control:
+func add_action(name:String,caption:String,pos:Vector2,diameter:float,fs:int=11,secondary:String="",anchor_y:float=1.0,utility:bool=false) -> Control:
 	var b:=Mobile.RoundAction.new()
 	b.key_name=name
 	b.caption=caption
 	b.secondary=secondary
 	b.font_size=fs
+	b.utility=utility
 	controls_layer.add_child(b)
-	place(b,pos,Vector2(diameter,diameter),1.0,1.0)
+	place(b,pos,Vector2(diameter,diameter),1.0,anchor_y)
 	action_buttons[name]=b
 	block_controls.append(b)
 	if name=="guard":
@@ -245,6 +249,13 @@ func add_action(name:String,caption:String,pos:Vector2,diameter:float,fs:int=11,
 				action.emit("aim_start")
 				if selected_class in ["swordsman","dwarf"]:action.emit("strike")
 			else:action.emit("aim_release")
+		)
+	elif name=="arm_menu":
+		b.activated.connect(toggle_arm_menu)
+	elif name in ["bolt","cannon"]:
+		b.activated.connect(func():
+			action.emit(name)
+			set_arm_menu(false)
 		)
 	else:
 		b.activated.connect(func():action.emit(name))
@@ -282,6 +293,13 @@ func make_play() -> void:
 	block_controls.append(map_button)
 	# The map itself is also a protected control region, not an orbit gesture.
 	block_controls.append(mini_map)
+	# A tap on the map itself is also a shortcut to the full kingdom map.
+	mini_map.mouse_filter=Control.MOUSE_FILTER_STOP
+	mini_map.gui_input.connect(func(event:InputEvent):
+		if (event is InputEventScreenTouch and event.pressed) or (event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT):
+			open_overlay("map")
+			mini_map.accept_event()
+	)
 	boss=label(play,"",Vector2(270,148),Vector2(420,22),13,HORIZONTAL_ALIGNMENT_CENTER,0.5,0.0)
 	boss_health=bar(play,Vector2(328,171),Vector2(304,7),Color("#b55d90"),0.5,0.0)
 	prompt=label(play,"",Vector2(198,322),Vector2(564,44),16,HORIZONTAL_ALIGNMENT_CENTER,0.5,1.0)
@@ -291,26 +309,61 @@ func make_play() -> void:
 	controls_layer.add_child(joystick)
 	place(joystick,Vector2(13,338),Vector2(178,186),0.0,1.0)
 	block_controls.append(joystick)
-	# Three skills above the main attack cluster, intentionally routed as
-	# separate gameplay action names for skill cooldown/runic unlock hooks.
-	add_action("skill1","ECLIPSE",Vector2(683,278),52,10,"SLASH")
-	add_action("skill2","SHADOW",Vector2(746,278),52,10,"DASH")
-	add_action("skill3","EMERALD",Vector2(809,278),52,9,"BURST")
-	add_action("guard","GUARD",Vector2(877,280),62,11)
-	add_action("bolt","BOLT",Vector2(650,350),53,11)
-	add_action("cannon","CANNON",Vector2(711,350),57,10)
-	add_action("heavy","HEAVY",Vector2(781,342),68,12)
-	add_action("strike","ATTACK",Vector2(857,349),91,14)
-	add_action("roll","DODGE",Vector2(786,415),64,12)
-	add_action("jump","JUMP",Vector2(881,450),65,13)
-	add_action("flask","FLASK",Vector2(565,483),47,10,"×3")
-	add_action("sheathe","SHEATHE",Vector2(618,483),47,9)
-	add_action("mount","MOUNT",Vector2(671,483),47,10)
-	add_action("talk","TALK",Vector2(724,483),47,10)
-	add_action("lock","LOCK",Vector2(777,483),47,10)
-	add_action("view","FPP",Vector2(830,483),47,10)
-	# No desktop keyboard banner on mobile; the unobstructed center belongs
-	# to the camera and player rather than redundant instructions.
+	# Compact upper utility rail, unobtrusive at the far edge. Keep camera drag
+	# available between this rail and the separated primary action cluster.
+	add_action("view","FPP",Vector2(605,59),44,10,"",0.0,true)
+	add_action("lock","LOCK",Vector2(654,59),44,10,"",0.0,true)
+	add_action("sheathe","STOW",Vector2(703,59),44,10,"",0.0,true)
+	add_action("flask","FLASK",Vector2(752,59),44,9,"×3",0.0,true)
+	# The iron-prosthetic secondary actions are intentionally collapsed until
+	# requested; choosing either action immediately closes the pop-out.
+	add_action("arm_menu","ARM",Vector2(896,226),48,11,"⋯",0.0,true)
+	add_action("bolt","BOLT",Vector2(782,225),51,11,"",0.0,true)
+	add_action("cannon","CANNON",Vector2(837,225),53,9,"",0.0,true)
+	# Main combat cluster: generous spacing, larger hit targets and enough
+	# empty central/right space to orbit the camera.
+	add_action("skill1","ECLIPSE",Vector2(666,290),58,10,"SLASH")
+	add_action("skill2","SHADOW",Vector2(733,290),58,10,"DASH")
+	add_action("skill3","EMERALD",Vector2(800,290),58,10,"BURST")
+	add_action("guard","GUARD",Vector2(878,286),61,11)
+	add_action("heavy","HEAVY",Vector2(778,361),68,12)
+	add_action("strike","ATTACK",Vector2(856,354),92,14)
+	add_action("roll","DODGE",Vector2(780,443),64,12)
+	add_action("jump","JUMP",Vector2(881,461),65,13)
+	# Contextual world actions appear only when meaningful.
+	var mount:=add_action("mount","MOUNT",Vector2(626,465),55,11)
+	var talk:=add_action("talk","TALK",Vector2(692,465),57,12)
+	talk.contextual=true
+	set_context_controls(false,false)
+	set_arm_menu(false)
+	# No desktop keyboard banner on mobile: the stage stays unobstructed.
+
+func set_context_controls(near_interaction_:bool,indoors:bool) -> void:
+	near_interaction=near_interaction_
+	indoors_context=indoors
+	if action_buttons.has("talk"):
+		var talk=action_buttons["talk"]
+		if talk.visible!=near_interaction:talk.visible=near_interaction
+		if not near_interaction and talk.pointer!=-1:talk.release()
+	if action_buttons.has("mount"):
+		var mount=action_buttons["mount"]
+		if mount.visible==indoors_context:mount.visible=not indoors_context
+		if indoors_context and mount.pointer!=-1:mount.release()
+
+func set_arm_menu(value:bool) -> void:
+	arm_open=value
+	if action_buttons.has("arm_menu"):
+		action_buttons["arm_menu"].set_selected(value)
+		action_buttons["arm_menu"].secondary="×" if value else "⋯"
+		action_buttons["arm_menu"].queue_redraw()
+	for name in ["bolt","cannon"]:
+		if action_buttons.has(name):
+			var b=action_buttons[name]
+			b.visible=value
+			if not value:b.release()
+
+func toggle_arm_menu() -> void:
+	set_arm_menu(not arm_open)
 
 func make_cinema() -> void:
 	cinema=container()
@@ -401,6 +454,7 @@ func open_overlay(kind:String) -> void:
 	settings_modal.visible=kind=="settings"
 	class_modal.visible=kind=="class"
 	controls_layer.hide()
+	set_arm_menu(false)
 	joystick.reset()
 	guard_held=false
 
@@ -409,7 +463,9 @@ func close_overlay() -> void:
 	if is_instance_valid(map_modal):map_modal.hide()
 	if is_instance_valid(settings_modal):settings_modal.hide()
 	if is_instance_valid(class_modal):class_modal.hide()
-	if is_instance_valid(controls_layer):controls_layer.visible=mode=="play"
+	if is_instance_valid(controls_layer):
+		controls_layer.visible=mode=="play"
+		set_context_controls(near_interaction,indoors_context)
 
 func overlay_open() -> bool:
 	return not modal.is_empty()
@@ -418,7 +474,10 @@ func ui_blocks_input(position:Vector2) -> bool:
 	if overlay_open():return true
 	if mode!="play":return true
 	for node in block_controls:
-		if is_instance_valid(node) and node.is_visible_in_tree() and node.get_global_rect().has_point(position):return true
+		if not is_instance_valid(node) or not node.is_visible_in_tree():continue
+		if node.has_method("local_hit"):
+			if node.local_hit(position):return true
+		elif node.get_global_rect().has_point(position):return true
 	return false
 
 func finish(dead:bool,choice:String="") -> void:
@@ -435,6 +494,7 @@ func switch(m:String) -> void:
 	cinema.visible=m=="intro"
 	ending_view.visible=m=="ending"
 	close_overlay()
+	set_arm_menu(false)
 	joystick.reset()
 	guard_held=false
 

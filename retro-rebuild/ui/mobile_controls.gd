@@ -106,14 +106,18 @@ class RoundAction extends Control:
 	var pointer:=-1
 	var cooldown:=0.0
 	var selected:=false
+	var utility:=false
+	var contextual:=false
 	var font_size:=11
 	var gold:=Color("#c7a36d")
 	func _ready() -> void:
 		mouse_filter=Control.MOUSE_FILTER_STOP
 		set_process_input(true)
+	func _has_point(point:Vector2) -> bool:
+		return point.distance_to(size*0.5)<=minf(size.x,size.y)*0.50
 	func local_hit(p:Vector2) -> bool:
 		var local:Vector2=get_global_transform_with_canvas().affine_inverse()*p
-		return local.distance_to(size*0.5)<=minf(size.x,size.y)*0.52
+		return _has_point(local)
 	func _notification(what:int) -> void:
 		if what==NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
 			release()
@@ -162,11 +166,11 @@ class RoundAction extends Control:
 		var c:=size*0.5
 		var r:float=minf(size.x,size.y)*0.5-2
 		if r<3:return
-		var border:=Color("#f5db98") if selected or held else gold
-		var bg:=Color(0.15,0.10,0.09,0.78) if selected or held else Color(0.018,0.016,0.035,0.58)
+		var border:=Color("#f5db98") if selected or held or contextual else gold
+		var bg:=Color(0.15,0.10,0.09,0.78) if selected or held else Color(0.018,0.016,0.035,0.40 if utility else (0.70 if contextual else 0.58))
 		draw_circle(c,r,bg)
-		draw_arc(c,r,0,TAU,64,Color(border,0.95),1.6,true)
-		draw_arc(c,r-4,0,TAU,48,Color(border,0.28),1,true)
+		draw_arc(c,r,0,TAU,64,Color(border,0.88 if utility else 0.95),1.1 if utility else 1.6,true)
+		if not utility:draw_arc(c,r-4,0,TAU,48,Color(border,0.28),1,true)
 		# A dark radial wedge drains clockwise; background stays transparent.
 		if cooldown>0.002:
 			var wedge:=PackedVector2Array([c])

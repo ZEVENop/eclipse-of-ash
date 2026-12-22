@@ -24,6 +24,8 @@ var detail_materials: Dictionary = {}
 var normal_map: ImageTexture
 var surface_amendments: Dictionary = {}
 var terrain_mesh: MeshInstance3D
+var terrain_fill:Node3D
+const OriginalTerrain=preload("res://world/original_terrain.gd")
 var ripple_shader: Shader
 var kingdom:Node3D
 var map_pins := [
@@ -57,30 +59,78 @@ func road_y(z: float) -> float:
 		return 0.3 + sin(z * 0.06) * 0.28
 	return 0.55 + minf(17.0, (-z - 105.0) * 0.174)
 
+func _cliff_weight(z:float) -> float:
+	# Preserve the deep bridge gorge and the ascent shelf, feather only the safe-side transition.
+	if z < -112.0 or (z < -48.0 and z > -74.0):return 1.0
+	if z < -106.0:return smoothstep(0.0,6.0,-z-106.0)
+	if z < -74.0 and z > -79.0:return 1.0-smoothstep(0.0,5.0,-z-74.0)
+	if z < -44.0 and z >= -48.0:return smoothstep(0.0,4.0,-z-44.0)
+	return 0.0
+
+func cave_shelf_width(z:float) -> float:
+	# Entrances and interior galleries are broad side pockets, but the outer ascent remains narrow.
+	var depth:float=-z
+	var envelope:float=smoothstep(113.0,118.0,depth)*(1.0-smoothstep(150.0,154.0,depth))
+	return 2.75+envelope*(4.35+0.45*sin((depth-118.0)*0.42))
+
+func original_height(x:float,z:float) -> float:
+	var d:float=absf(x-path_x(z))
+	var y:float=road_y(z)
+	if d < 2.75:return y
+	var f:float=smoothstep(2.75,8.0,d)
+	# The original road/shelf, village foundation heights and castle seam are retained.
+	var inherited:float=y+f*(0.3+sin(x*0.34+z*0.23)*0.67+cos(x*0.21-z*0.31)*0.56)
+	var cave_width:float=cave_shelf_width(z)
+	var cliff_d:float=maxf(0.0,d-(cave_width-2.75))
+	var cliff_f:float=smoothstep(2.75,8.0,cliff_d)
+	var shelf_wave:float=0.12*sin(x*0.35+z*0.29)*smoothstep(2.75,5.0,d)*smoothstep(2.75,4.6,cave_width)
+	var cliff:float=y+shelf_wave-cliff_f*(7.0+minf(cliff_d,22.0)*0.68)
+	var steep:float=_cliff_weight(z)
+	var first:float=lerpf(inherited,cliff,steep)
+	if d<10.75 or z<=-202.0:return first
+	# Broad, smoothly traversable hills and shallow mossy hollows beyond the old lane.
+	var meadow:float=1.6+2.1*sin(x*0.085+z*0.059)+1.9*cos(z*0.046-x*0.068)+0.52*sin(x*0.21+z*0.16)
+	var grass_h:float=first+smoothstep(10.75,30.0,d)*meadow
+	var ravine_bank:float=cliff+smoothstep(22.0,50.0,d)*(4.8+3.3*sin(x*0.094+z*0.048)+2.4*cos(z*0.084-x*0.059))
+	var broad:float=lerpf(grass_h,ravine_bank,steep)
+	# Shallow side stream bed on a distant valley edge, never intersects main road.
+	var side_center:float=path_x(z)+(30.5+2.0*sin(z*0.11))*(1.0 if z>-49.0 else -1.0)
+	var stream_f:float=exp(-pow(absf(x-side_center)/3.6,2.0))
+	broad-=stream_f*1.16*(1.0-steep)
+	# Layered rocky ridges beyond the walkable hills. Heights stay varied, not a uniform skirt.
+	var ridge:float=0.60*(1.0-absf(sin(z*0.061+d*0.041)))+0.27*(1.0-absf(sin(d*0.12-z*0.083)))+0.13*absf(sin(z*0.25+d*0.19))
+	var mountain_f:float=smoothstep(44.0,84.0,d)*(1.0-0.64*smoothstep(142.0,190.0,d))
+	var distant:float=mountain_f*(6.5+pow(ridge,1.4)*28.0+3.5*sin(x*0.043-z*0.03))
+	# Keep the exact inherited terrain at the existing -210 m streamed-kingdom seam.
+	var seam_f:float=1.0-smoothstep(188.0,202.0,-z)
+	return lerpf(first,broad+distant,seam_f)
+
 func height_at(x: float, z: float) -> float:
 	if is_instance_valid(kingdom) and z < -202.0:return kingdom.height_at(x,z)
-	var d := absf(x - path_x(z))
-	var y := road_y(z)
-	if d < 2.75:
-		return y
-	var f := smoothstep(2.75, 8.0, d)
-	if z < -112.0 or (z < -48.0 and z > -74.0):
-		return y - f * (7.0 + minf(d, 22.0) * 0.68)
-	return y + f * (0.3 + sin(x * 0.34 + z * 0.23) * 0.67 + cos(x * 0.21 - z * 0.31) * 0.56)
+	if is_instance_valid(terrain_fill) and is_instance_valid(terrain_mesh) and z>=-210.0 and z<=26.0 and absf(x-path_x(z))>2.75 and absf(x-path_x(z))<64.0:
+		return terrain_fill.mesh_height(x,z)+0.04
+	return original_height(x,z)
+
+func exploration_limit(z:float) -> float:
+	# Broad legal village/forest slopes only; no new lateral walkability across cliff/bridge.
+	if z < -112.0:return cave_shelf_width(z)-0.10
+	if z < -48.0 and z > -74.0:return 2.65
+	if z>=-48.0:
+		var near_gorge:float=1.0-smoothstep(40.0,48.0,-z)
+		return 2.65+25.35*near_gorge
+	if z<=-74.0 and z>=-112.0:
+		var start:float=smoothstep(74.0,79.0,-z)
+		var finish:float=1.0-smoothstep(105.0,112.0,-z)
+		return 2.65+22.85*start*finish
+	return 11.0
 
 func legal_position(p: Vector3) -> bool:
 	if is_instance_valid(kingdom) and p.z < -202.0:return kingdom.legal_position(p)
-	if p.z > 10.0 or p.z < -202.0:
-		return false
-	var d := absf(p.x - path_x(p.z))
-	var limit := 11.0
-	if p.z < -112.0 or (p.z < -48.0 and p.z > -74.0):
-		limit = 2.65
-	if d > limit:
-		return false
+	if p.z > 10.0 or p.z < -202.0:return false
+	var d:float=absf(p.x-path_x(p.z))
+	if d>exploration_limit(p.z):return false
 	for o in obstacles:
-		if Vector2(p.x-o.x,p.z-o.y).length() < o.z:
-			return false
+		if Vector2(p.x-o.x,p.z-o.y).length()<o.z:return false
 	return true
 
 func model(path: String, p: Vector3, size: Vector3 = Vector3.ONE, yaw: float = 0.0, is_scenery: bool = true) -> Node3D:
@@ -126,29 +176,10 @@ func _material(tex: String, color: Color, rough: float=0.85) -> StandardMaterial
 	return m
 
 func make_terrain() -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var sx:=2.0
-	var sz:=2.0
-	for iz in range(112):
-		for ix in range(38):
-			var x: float=-38.0+ix*sx
-			var z: float=14.0-iz*sz
-			var a:=Vector3(x,height_at(x,z)-0.04,z)
-			var b:=Vector3(x+sx,height_at(x+sx,z)-0.04,z)
-			var c:=Vector3(x+sx,height_at(x+sx,z-sz)-0.04,z-sz)
-			var d:=Vector3(x,height_at(x,z-sz)-0.04,z-sz)
-			for v in [a,c,b,a,d,c]:
-				st.set_uv(Vector2(v.x,v.z)*0.24)
-				st.add_vertex(v)
-	st.generate_normals()
-	var terrain:=MeshInstance3D.new()
-	terrain.mesh=st.commit()
-	var earth:=_material("res://assets/sky/earth.jpg",Color(0.66,0.76,0.75))
-	earth.metallic_specular=0.20
-	terrain.material_override=earth
-	terrain_mesh=terrain
-	add_child(terrain)
+	terrain_fill=OriginalTerrain.new()
+	add_child(terrain_fill)
+	terrain_fill.build_ground(self)
+	terrain_mesh=terrain_fill.terrain_mesh
 
 func make_environment() -> void:
 	var env := WorldEnvironment.new()
@@ -167,7 +198,7 @@ func make_environment() -> void:
 	atmosphere.tonemap_exposure=1.08
 	atmosphere.fog_enabled=true
 	atmosphere.fog_light_color=Color(0.085,0.060,0.27)
-	atmosphere.fog_density=0.01
+	atmosphere.fog_density=0.009
 	atmosphere.fog_sky_affect=0.0
 	env.environment=atmosphere
 	add_child(env)
@@ -454,15 +485,16 @@ func build_cave() -> void:
 	for i in range(8):
 		var z:float=-114.5-float(i)*5.3
 		for side in [-1.0,1.0]:
-			var x:float=path_x(z)+side*(7.8+0.28*sin(float(i)*1.1))
+			var x:float=path_x(z)+side*(12.1+0.38*sin(float(i)*1.1))
 			var side_wall:=model("res://assets/world/cliff.glb",Vector3(x,road_y(z)-4.2,z),Vector3(1.05,1.52,1.38),side*0.05)
 			stone_finish(side_wall)
-		if i==0 or i==3 or i==6:
-			var roof:=model("res://assets/world/cliff.glb",Vector3(path_x(z)+4.8,road_y(z)+8.5,z),Vector3(0.65,1.32,1.18),0)
+		if i<7:
+			# Overlap the original rock vault only inside the broadened cave. No collision in the walking pocket.
+			var roof:=model("res://assets/world/cliff.glb",Vector3(path_x(z)+7.8,road_y(z)+9.2,z),Vector3(0.65,1.97,1.18),0)
 			if roof:roof.rotation.z=PI/2.0
 		if i%2==0:
 			light_at(Vector3(path_x(z)+2.0,road_y(z)+2.4,z),Color(0.14,0.70,0.50),1.1,7)
-			land_model("mushroom",path_x(z)-4.5,z,1.3,0,1.5)
+			land_model("mushroom",path_x(z)-5.2,z,1.3,0,0.0)
 
 func make_motes() -> void:
 	motes=MultiMeshInstance3D.new()
@@ -501,6 +533,7 @@ func set_quality(level:String) -> void:
 		motes.multimesh.visible_instance_count=18 if quality=="low" else (36 if quality=="medium" else 64)
 	for material in surface_amendments.values():
 		if is_instance_valid(material):material.normal_enabled=quality!="low"
+	if is_instance_valid(terrain_fill):terrain_fill.set_quality(quality)
 
 func get_map_pins() -> Array:
 	var pins:Array=map_pins.duplicate(true)
@@ -521,9 +554,12 @@ func build() -> void:
 		if z < -48 and z > -74:
 			continue
 		var p:=Vector3(x,road_y(z)-0.08,z)
-		var road:=model("res://assets/world/cobble.glb",p,Vector3(1.36,0.75,1.07),yaw)
+		var segment_a:=Vector3(path_x(z+2),road_y(z+2),z+2)
+		var segment_b:=Vector3(path_x(z-2),road_y(z-2),z-2)
+		var segment_scale:float=segment_a.distance_to(segment_b)*1.035/4.0
+		var road:=model("res://assets/world/cobble.glb",p,Vector3(1.36,0.75,segment_scale),yaw)
 		if road:
-			road.rotation.x=atan2(road_y(z+2)-road_y(z-2),4.0)
+			road.rotation.x=atan2(road_y(z-2)-road_y(z+2),Vector2(segment_b.x-segment_a.x,segment_b.z-segment_a.z).length())
 			stone_finish(road,true)
 	for z in [-51.5,-60.5,-69.5]:
 		var bx:=path_x(z)
@@ -591,6 +627,7 @@ func build() -> void:
 		var z:float=-112-i*5.1
 		var side:float=-1 if i%2==0 else 1
 		var x:float=path_x(z)+side*rng.randf_range(8,13)
+		if z<-113.0 and z>-155.0:x=path_x(z)+side*maxf(14.4,absf(x-path_x(z)))
 		land_model("cliff",x,z,rng.randf_range(1.1,1.8),rng.randf_range(-PI,PI),-1.1)
 	for i in range(5):
 		var z:float=-198.0+(i%2)*4
@@ -621,9 +658,11 @@ func build() -> void:
 	var old_tree:=model("res://assets/cosmic/face_tree.glb",Vector3(-10.3,0.3,-26),Vector3.ONE*1.0,0.25)
 	if old_tree:landmarks.append(old_tree)
 	if moon: landmarks.append(moon)
+	if is_instance_valid(terrain_fill):terrain_fill.decorate()
 
 func update_realm(dt: float, camera_pos: Vector3) -> void:
 	time+=dt
+	if is_instance_valid(terrain_fill):terrain_fill.update_visibility(camera_pos)
 	var blink:=1.0-0.95*pow(maxf(0.0,sin(time*0.74)),50)
 	for m in landmarks:
 		if not is_instance_valid(m):continue

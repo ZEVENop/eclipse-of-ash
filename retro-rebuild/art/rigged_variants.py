@@ -129,17 +129,20 @@ def mounted(j,b):
     set_global_rotation(pose,'Body',np.eye(3))
     set_global_rotation(pose,'Hips',np.eye(3))
     set_global_pos(pose,'Hips',[0,.84,.015])
+    # Hips owns the upper torso; leg bones are Body siblings. Lean into reins
+    # without changing saddle seat or the planted stirrup positions.
+    set_global_rotation(pose,'Hips',R.from_euler('x',12,degrees=True).as_matrix())
     # Spread thigh knees outward and forward; knee bend puts boots down and back by stirrups.
     for side,sign in [('L',1),('R',-1)]:
-        aim(pose,'UpperLeg.'+side,'LowerLeg.'+side,[sign*.48,-.47,.73])
-        aim(pose,'LowerLeg.'+side,'LowerLeg.'+side+'_end',[-sign*.14,-.90,-.41])
+        aim(pose,'UpperLeg.'+side,'LowerLeg.'+side,[sign*.36,-.47,.77])
+        aim(pose,'LowerLeg.'+side,'LowerLeg.'+side+'_end',[-sign*.04,-.90,-.42])
         G,_=globals_(pose);ankle=G[names['LowerLeg.'+side+'_end']][:3,3]
         set_global_pos(pose,'Foot.'+side,ankle)
         # Toe direction forward: orient foot from current end direction into +Z.
         aim(pose,'Foot.'+side,'Foot.'+side+'_end',[0,-.12,1])
         # Upper arms relaxed in front, forearms reach reins at chest-abdomen level.
-        aim(pose,'UpperArm.'+side,'LowerArm.'+side,[sign*.13,-.85,.50])
-        aim(pose,'LowerArm.'+side,'Wrist.'+side,[-sign*.1,-.24,.97])
+        aim(pose,'UpperArm.'+side,'LowerArm.'+side,[sign*.10,-.90,.39])
+        aim(pose,'LowerArm.'+side,'Wrist.'+side,[-sign*.13,-.31,.94])
     # Add two identical keyframes for a stable loop, retaining all imported clips.
     t=acc(j,b,[0,1],'SCALAR')
     sm=[];ch=[];joints=set(i for sk in j['skins'] for i in sk['joints'])
@@ -276,8 +279,8 @@ def attach_hero_equipment(j,b,helmet=True,sword=True,falcon=False):
         sword_at('Sword','Wrist.R',wrist,[-.42,.9,-.12])
         # Back-facing offset is negative source Z; the GLTF align wrapper flips
         # to +Z (Godot rear). Blade points diagonally UP across opposite shoulder.
-        # ~35 degrees from vertical; lateral projection 1.23m, total 2.20m.
-        sword_at('SheathedSword','Chest',[-.48,.49,-.205],[.56,.828,0])
+        # ~45 degrees from vertical; closer centerline and rear torso mount.
+        sword_at('SheathedSword','Chest',[-.61,.48,-.19],[.707,.707,0])
 
 def add_cape_and_badges(j,b):
     G,_=globals_(j['nodes']); names={n.get('name'):i for i,n in enumerate(j['nodes'])}
@@ -290,9 +293,9 @@ def add_cape_and_badges(j,b):
             t=r/(rows-1)
             for c in range(cols):
                 u=(c/(cols-1)*2-1)
-                width=.29+.23*t
-                y=1.50-.92*t + (0.035*math.sin(c*4.1)*t**5)
-                zz=-.155-.14*t-.05*math.cos(c*2.1)*math.sin(t*2.5)-side*.035
+                width=.285-.025*t+.035*math.sin(t*math.pi)
+                y=1.50-.78*t + (0.045*math.sin(c*4.1)*t**5)
+                zz=-.15-.052*t-.036*math.cos(c*2.1)*math.sin(t*2.5)-side*.025
                 v.append((u*width,y,zz))
     layer=rows*cols
     for side in [0,1]:

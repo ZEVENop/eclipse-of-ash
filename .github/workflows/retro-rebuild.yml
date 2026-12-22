@@ -56,7 +56,9 @@ jobs:
           pip install numpy scipy Pillow
           bash art/build_assets.sh
           test -s assets/world/cathedral.glb
-          test -s assets/actors/hero.glb
+          test -s assets/actors/hero_rigged.glb
+          test -s assets/actors/horse_rigged.glb
+          test -s assets/actors/greatsword_fpp.glb
       - name: Prepare test signing (not production)
         run: |
           mkdir -p "$HOME/.android" "$HOME/.config/godot"

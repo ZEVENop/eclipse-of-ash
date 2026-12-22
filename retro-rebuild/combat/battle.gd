@@ -1,6 +1,7 @@
 extends Node3D
 const Actor=preload("res://combat/actor.gd")
 var enemies:Array[Node3D]=[]
+var spawned_bosses:Dictionary={}
 var shots:Array[Dictionary]=[]
 var effects:Array[Dictionary]=[]
 var coins:=0
@@ -40,19 +41,31 @@ func setup(w,s,c,h) -> void:
 		spawn("warrior",realm.path_x(z)-1.0,z,65.0,0.94)
 	spawn("shaman",realm.path_x(-104)+1.0,-104,65,0.91)
 	# Preserve the bridge Heliac miniboss at the edge of the valley.
-	spawn("fiend",realm.path_x(-68),-68,120,0.42)
 	for z in [-116.0,-123.0]:
 		spawn("undead",realm.path_x(z)+0.7,z,88.0,1.08)
 	spawn("elite",realm.path_x(-136)-0.6,-136,122,1.28)
 	spawn("necromancer",realm.path_x(-148),-148,126,1.15)
-	spawn("warden",realm.path_x(-183),-183,190,1.8)
-	spawn("regent",realm.path_x(-197),-197,260,1.4)
 	# Witch Citadel has only flying witches / warlocks, not armored knights.
-	spawn("marrow",realm.path_x(-1810),-1810,290,1.35)
-	spawn("kaelen",realm.path_x(-4130),-4130,330,1.4)
-	spawn("vespera",realm.path_x(-6080),-6080,360,1.5)
 	for z in [-5952.0,-5970.0,-6010.0,-6040.0]:
 		spawn("witch" if int(absf(z))%4==0 else "warlock",realm.path_x(z)+1.3,z,140,1.0)
+func _spawn_boss_once(kind:String,z:float,hp:float,s:float,defeated:bool=false)->void:
+	if defeated or spawned_bosses.has(kind):return
+	spawned_bosses[kind]=true
+	spawn(kind,realm.path_x(z),z,hp,s)
+
+func sync_encounters()->void:
+	if campaign.chill:return
+	if campaign.tavernkeeper and campaign.riel and campaign.scouts>=3 and campaign.warriors>=2:
+		_spawn_boss_once("fiend",-68,120,0.42,campaign.fiend)
+	# Castle stays explorable at all times; bosses arrive only with the matching objective.
+	if campaign.beacon and campaign.mission_step()>=4:
+		_spawn_boss_once("warden",-183,190,1.8,campaign.warden)
+		_spawn_boss_once("regent",-197,260,1.4,campaign.regent)
+	if campaign.beacon:
+		_spawn_boss_once("marrow",-1810,290,1.35)
+		_spawn_boss_once("kaelen",-4130,330,1.4)
+		_spawn_boss_once("vespera",-6080,360,1.5)
+
 func spawn(kind:String,x:float,z:float,hp:float,s:float) -> void:
 	var a:=Actor.new()
 	add_child(a)
@@ -138,7 +151,7 @@ func hurt(n:float) -> void:
 	feedback_time=0.65
 	invulnerability=0.24
 func damage_enemy(a:Node3D,n:float) -> void:
-	if a.dead:return
+	if a.dead or campaign.chill:return
 	n*=1.0+weapon_level*0.12
 	_damage_number(a.position+Vector3.UP*1.8,n)
 	flash(a.position+Vector3.UP*1.0,Color(1.0,0.55,0.22),0.16)
@@ -154,6 +167,7 @@ func damage_enemy(a:Node3D,n:float) -> void:
 		feedback="Ash reclaimed · Level %s" % a.get_meta("level",1)
 		feedback_time=1.0
 func nearest(max_distance:float=20.0) -> Node3D:
+	if campaign.chill:return null
 	var picked:Node3D
 	var md:=max_distance
 	for a in enemies:
@@ -225,6 +239,7 @@ func parry() -> bool:
 	return returned
 
 func update(dt:float) -> void:
+	sync_encounters()
 	cool=maxf(0,cool-dt)
 	arc_timer=maxf(0,arc_timer-dt)
 	stamina=minf(100,stamina+18*dt)

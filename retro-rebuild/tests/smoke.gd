@@ -38,6 +38,18 @@ func run()->void:
 		safe=safe and e.position.z<-43.0
 		lvls[e.get_meta("level",0)]=true
 	check(safe and lvls.size()>=5,"Safe Thornwick and 5 monster tiers")
+	var early_boss:=false
+	for e in game.battle.enemies:
+		if e.kind in ["fiend","warden","regent"]:early_boss=true
+	check(not early_boss,"Mission bosses absent during early forest objectives")
+	# Castle is accessible before its encounter triggers.
+	game._teleport(Vector3(game.realm.path_x(-183),game.realm.road_y(-183),-183))
+	await frames(3)
+	check(game.battle.nearest(10)==null,"No premature Hollow Sage at castle")
+	game._teleport(Vector3(game.realm.path_x(5),game.realm.road_y(5),5))
+	await frames(3)
+	check(not game.ui.action_buttons["talk"].visible and game.ui.action_buttons["mount"].visible,"Context buttons unobtrusive on open road")
+
 	game.hero.position=Vector3(game.realm.path_x(-41.95),game.realm.road_y(-41.95),-41.95)
 	game.velocity=Vector3(0,0,-1.85)
 	var ev:=InputEventKey.new()
@@ -114,6 +126,18 @@ func run()->void:
 	game._enter_interior("tavern")
 	await frames(6)
 	check(game.interior_kind=="tavern" and game.interiors.legal_position(game.hero.position),"Enterable Tavern with legal floor")
+	check(not game.ui.action_buttons["mount"].visible,"Mount hidden indoors")
+	var tavern_center:Vector3=game.interiors.ROOM_DEFS["tavern"].center
+	# Actual physics capsule traces into table, counter and side wall.
+	for probe in [
+		[Vector3(1.0,0.30,-2.65),Vector3(4.0,0,0),"table"],
+		[Vector3(-3.0,0.30,-4.1),Vector3(0,0,-3),"bar counter"],
+		[Vector3(0,0.30,1.0),Vector3(10.0,0,0),"walls/furniture"]]:
+		game._teleport(tavern_center+probe[0])
+		await frames(3)
+		var hit=game.player_body.move_and_collide(probe[1],true)
+		check(hit!=null and (hit.get_collider().collision_layer & 1)!=0,"Tavern physical collision: "+probe[2])
+
 	for pin in game.interiors.interaction_pins("tavern"):
 		if pin.id=="tavernkeep":
 			game._teleport(pin.position)
@@ -126,9 +150,30 @@ func run()->void:
 			await frames(3)
 			game._interact()
 			check(c.riel and game.battle.skills_unlocked,"RIEL unlocks magic")
+			check(game.ui.action_buttons["talk"].visible,"Talk visible near RIEL")
 	game._leave_interior()
 	await frames(4)
 	check(game.interior_kind.is_empty(),"Exit to village")
+	c.scouts=3
+	c.warriors=2
+	c.fiend=false
+	c.warden=false
+	c.regent=false
+	game.battle.sync_encounters()
+	var found_heliac:=false
+	for foe in game.battle.enemies:
+		if foe.kind=="fiend":found_heliac=true
+	check(found_heliac and not game.battle.spawned_bosses.has("warden"),"Heliac unlocks after scouts and warriors")
+	c.fiend=true
+	c.sigil=true
+	c.undead=2
+	c.elites=2
+	game.battle.sync_encounters()
+	check(not game.battle.spawned_bosses.has("warden"),"No castle boss until beacon is lit")
+	c.beacon=true
+	game.battle.sync_encounters()
+	check(game.battle.spawned_bosses.has("warden") and game.battle.spawned_bosses.has("regent"),"Castle bosses spawn after beacon and matching optional objective")
+
 	game.battle.mana=100
 	check(game.battle.skill(0) and game.battle.mana<100 and game.battle.skill_cd[0]>0,"Eclipse Slash mana and cooldown")
 	check(game.battle.skill(1),"Shadow Dash skill")
@@ -138,6 +183,13 @@ func run()->void:
 	game._teleport(far_pos)
 	await frames(4)
 	check(game.kingdom.active_chunks.size()<=3 and game.kingdom.active_chunks.size()>0,"Actual 500m chunk streaming")
+	var outside:Vector3=Vector3(game.realm.path_x(-1000)+65,0,-1000)
+	outside.y=game.realm.height_at(outside.x,outside.z)
+	check(game.realm.legal_position(outside),"Extended kingdom legal 65m off-road")
+	game._teleport(outside)
+	await frames(20)
+	check(game.player_body.is_on_floor(),"Physical off-road floor supports player")
+
 	check(game.realm.legal_position(Vector3(game.realm.path_x(-6000),game.realm.road_y(-6000),-6000)),"Witch Citadel road legal")
 	var shop=game.realm.find_child("SolidShopOrProp",true,false)
 	check(shop is StaticBody3D and (shop.collision_layer & 1)!=0,"Shop has real player-body collision")
