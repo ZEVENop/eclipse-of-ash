@@ -1,0 +1,80 @@
+name: Eclipse of Ash retro Android
+on:
+  push:
+    branches: [retro-rebuild]
+    paths: ['retro-rebuild/**', '.github/workflows/retro-rebuild.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      GODOT_VERSION: 4.8
+      BLENDER_VERSION: 4.3.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;36.1.0'
+      - name: Install Blender and Godot from official releases
+        run: |
+          mkdir -p "$RUNNER_TEMP/engines" "$HOME/.local/share/godot/export_templates/4.8.stable"
+          cd "$RUNNER_TEMP/engines"
+          curl --fail --location --retry 3 --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o blender.tar.xz
+          tar -xJf blender.tar.xz
+          echo "$RUNNER_TEMP/engines/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --silent --show-error https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o godot.zip
+          unzip -q godot.zip
+          mv Godot_v4.8-stable_linux.x86_64 godot
+          chmod +x godot
+          echo "$RUNNER_TEMP/engines" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --silent --show-error https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz -o templates.tpz
+          unzip -jo templates.tpz 'templates/android_debug.apk' 'templates/android_release.apk' 'templates/version.txt' -d "$HOME/.local/share/godot/export_templates/4.8.stable"
+      - name: Generate original Blender, texture, and audio assets
+        working-directory: retro-rebuild
+        run: |
+          python3 -m venv "$RUNNER_TEMP/retro-venv"
+          source "$RUNNER_TEMP/retro-venv/bin/activate"
+          pip install numpy Pillow
+          bash art/build_assets.sh
+          test -s assets/world/cathedral.glb
+          test -s assets/actors/hero.glb
+      - name: Prepare test signing (not production)
+        run: |
+          mkdir -p "$HOME/.android" "$HOME/.config/godot"
+          test -e "$HOME/.android/debug.keystore" || keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cat > "$HOME/.config/godot/editor_settings-4.8.tres" <<GODOT
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          GODOT
+      - name: Import and gameplay smoke test
+        working-directory: retro-rebuild
+        run: |
+          godot --headless --editor --import --quit
+          godot --headless --script tests/smoke.gd | tee smoke.log
+          grep 'SMOKE PASS' smoke.log
+      - name: Export native Android APK
+        working-directory: retro-rebuild
+        run: |
+          mkdir -p ../build
+          godot --headless --export-debug Android "$GITHUB_WORKSPACE/build/Eclipse-of-Ash-Retro.apk"
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose ../build/Eclipse-of-Ash-Retro.apk
+          sha256sum ../build/Eclipse-of-Ash-Retro.apk > ../build/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Eclipse-of-Ash-Retro-Android
+          path: |
+            build/Eclipse-of-Ash-Retro.apk
+            build/SHA256SUMS
+            retro-rebuild/smoke.log
