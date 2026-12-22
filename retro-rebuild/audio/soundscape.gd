@@ -36,3 +36,7 @@ func _exit_tree() -> void:
 		loops.stop()
 		loops.stream=null
 	files.clear()
+
+func toggle_music() -> void:
+	if is_instance_valid(loops):
+		loops.stream_paused=not loops.stream_paused

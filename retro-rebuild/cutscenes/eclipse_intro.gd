@@ -85,7 +85,7 @@ func update_intro(dt:float) -> bool:
 		hero.attack=0
 		camera.position=Vector3(2.0+u*2.7,2.3+u*2.3,5.0+u*4.0)
 		camera.look_at(Vector3(0,2.55,-8))
-		ui.cinematic("ECLIPSE OF ASH","Rise, Ironbound. The forgotten kingdom still dreams.",t)
+		ui.cinematic("ECLIPSE BLADE","Rise, Ironbound. The forgotten kingdom still dreams.",t)
 	return false
 func skip() -> void:done=true
 func finish() -> void:
