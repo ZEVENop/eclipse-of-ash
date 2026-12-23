@@ -572,14 +572,19 @@ func _build_river_and_bridge(world: Node3D) -> void:
 	var river := Node3D.new()
 	river.name = "NorthRiver"
 	world.add_child(river)
-	var water := PixelMaterials.named("water", Vector3(28, 2, 1),
-		Color(0.5, 0.72, 1.0), 0.0).duplicate()
-	art._box(river, "River", Vector3(0, 0.07, 58), Vector3(190, 0.12, 7.5),
+	var water := PixelMaterials.named("water", Vector3(36, 2, 1),
+		Color(0.26, 0.42, 0.46), 0.0).duplicate() as StandardMaterial3D
+	water.roughness = 0.26
+	water.metallic = 0.14
+	art._box(river, "River", Vector3(0, 0.07, 58), Vector3(260, 0.12, 9.0),
 		water, false, Vector3.ZERO, false)
-	for bank_z in [53.6, 62.4]:
-		art._box(river, "RiverBank", Vector3(0, 0.1, bank_z),
-			Vector3(190, 0.2, 1.4),
-			art._mat("dirt_road", Vector3(30, 1, 1), Color(0.94, 0.88, 0.72)),
+	art._box(river, "RiverBed", Vector3(0, -0.06, 58), Vector3(264, 0.16, 11.5),
+		art._mat("rock", Vector3(20, 2, 1), Color(0.26, 0.30, 0.32)),
+		false, Vector3.ZERO, false)
+	for bank_z in [53.1, 62.9]:
+		art._box(river, "RiverBank", Vector3(0, 0.12, bank_z),
+			Vector3(264, 0.26, 1.9),
+			art._mat("dirt_road", Vector3(36, 1, 1), Color(0.76, 0.72, 0.60)),
 			false, Vector3.ZERO, false)
 	# Arched plank bridge carrying the road over the river.
 	var bridge_wood := art._mat("wood_planks", Vector3(1, 2, 1))

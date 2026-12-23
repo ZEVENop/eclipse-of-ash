@@ -979,9 +979,11 @@ func _build_exterior(main: Node3D) -> void:
 		_clouds.append(cloud)
 
 	# Stream across the road + arched plank bridge.
-	_water_material = PixelMaterials.named("water", Vector3(16, 2, 1),
-		Color(0.5, 0.64, 0.84), 0.0).duplicate()
-	_box(world, "Stream", Vector3(0, 0.06, -34), Vector3(86, 0.1, 4.6),
+	_water_material = PixelMaterials.named("water", Vector3(20, 2, 1),
+		Color(0.26, 0.42, 0.46), 0.0).duplicate() as StandardMaterial3D
+	_water_material.roughness = 0.26
+	_water_material.metallic = 0.14
+	_box(world, "Stream", Vector3(0, 0.06, -34), Vector3(130, 0.1, 5.2),
 		_water_material, false, Vector3.ZERO, false)
 	var bridge_wood := _mat("wood_planks", Vector3(1, 2, 1))
 	for i in 9:

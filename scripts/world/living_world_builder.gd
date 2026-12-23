@@ -342,27 +342,38 @@ func _build_cavern() -> void:
 		Color(0.3, 0.31, 0.4))
 	# Cliff shell: back (east) + north + south walls and a roof
 	# slab; the west side is the open mouth. Foundations sunk
-	# 2 m so nothing floats or reads buried-to-the-roof.
-	art._box(cavern, "CavernBack", Vector3(17, 6, 0),
-		Vector3(8, 16, 44), rock, true)
-	art._box(cavern, "CavernNorth", Vector3(4, 6, -19),
-		Vector3(34, 16, 8), rock, true)
-	art._box(cavern, "CavernSouth", Vector3(4, 6, 19),
-		Vector3(34, 16, 8), rock, true)
-	var roof := art._box(cavern, "CavernRoof", Vector3(6, 14.5, 0),
-		Vector3(36, 5, 44), rock_dark, true)
+	# deep (-3.5 m) and overlapped so no seam clips the player.
+	art._box(cavern, "CavernBack", Vector3(17.5, 5.5, 0),
+		Vector3(10, 18, 48), rock, true)
+	art._box(cavern, "CavernNorth", Vector3(3.5, 5.5, -19.5),
+		Vector3(38, 18, 10), rock, true)
+	art._box(cavern, "CavernSouth", Vector3(3.5, 5.5, 19.5),
+		Vector3(38, 18, 10), rock, true)
+	var roof := art._box(cavern, "CavernRoof", Vector3(5.5, 14.2, 0),
+		Vector3(40, 6, 48), rock_dark, true)
 	roof.visibility_range_end = 260.0
+	# Sloped exterior cliff skirts blending cavern walls into terrain with solid collision.
+	for side in [-1.0, 1.0]:
+		art._box(cavern, "CavernSkirtSide", Vector3(4.0, 1.6, side * 24.0),
+			Vector3(38, 6.5, 7.5), rock_dark, true,
+			Vector3(side * 0.28, 0, 0), false)
+		art._box(cavern, "CavernMouthWing", Vector3(-13.5, 3.8, side * 14.2),
+			Vector3(7.5, 10.0, 9.0), rock, true,
+			Vector3(0, side * 0.18, 0), false)
+	art._box(cavern, "CavernSkirtBack", Vector3(22.5, 2.0, 0),
+		Vector3(8.5, 8.0, 48), rock_dark, true,
+		Vector3(0, 0, -0.28), false)
 	# Mouth pillars + lintel framing the entrance (x=-13 local).
 	for side in [-1.0, 1.0]:
 		art._cyl(cavern, "MouthPillar", Vector3(-13, 5, side * 9.5),
-			3.2, 14.0, rock, 2.2, Vector3.ZERO, 9, true)
+			3.4, 15.0, rock, 2.4, Vector3.ZERO, 9, true)
 		art._sphere(cavern, "MouthBoulder",
-			Vector3(-16, 1.2, side * 13.5), 2.6, rock_dark,
-			Vector3(1.2, 0.8, 1.0))
+			Vector3(-16, 1.2, side * 13.5), 2.8, rock_dark,
+			Vector3(1.25, 0.9, 1.1))
 		art._sphere_collision(cavern, "MouthBoulderBody",
-			Vector3(-16, 1.2, side * 13.5), 2.6, Vector3(1.2, 0.8, 1.0))
-	art._box(cavern, "MouthLintel", Vector3(-13, 12.6, 0),
-		Vector3(6, 4.5, 25), rock, true)
+			Vector3(-16, 1.2, side * 13.5), 2.8, Vector3(1.25, 0.9, 1.1))
+	art._box(cavern, "MouthLintel", Vector3(-13, 12.4, 0),
+		Vector3(7.5, 5.0, 27), rock, true)
 	# Stalactites + interior pillars.
 	for i in 9:
 		var sx := -6.0 + float(i % 3) * 8.0 + _rng.randf_range(-2, 2)
@@ -837,7 +848,7 @@ func _breath_damage(player: Node3D) -> void:
 		combat.take_damage(16.0)
 
 
-## Distant flying dragon silhouette crossing the Demon Moon.
+## Distant flying dragon silhouette crossing the sky on a wide elliptical path.
 func _build_flyer() -> void:
 	_flyer = Node3D.new()
 	_flyer.name = "MoonDragon"
@@ -848,16 +859,37 @@ func _build_flyer() -> void:
 	mat.disable_fog = true
 	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
-	capsule.radius = 1.1
-	capsule.height = 9.0
+	capsule.radius = 1.15
+	capsule.height = 9.5
 	capsule.material = mat
 	body.mesh = capsule
 	body.rotation.x = deg_to_rad(90)
 	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_flyer.add_child(body)
+	# Neck + head (-Z forward) and tail (+Z) so forward flight reads clearly.
+	var head := MeshInstance3D.new()
+	var head_mesh := CapsuleMesh.new()
+	head_mesh.radius = 0.65
+	head_mesh.height = 3.2
+	head_mesh.material = mat
+	head.mesh = head_mesh
+	head.position = Vector3(0, 0.45, -5.2)
+	head.rotation.x = deg_to_rad(75)
+	head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_flyer.add_child(head)
+	var tail := MeshInstance3D.new()
+	var tail_mesh := CapsuleMesh.new()
+	tail_mesh.radius = 0.42
+	tail_mesh.height = 6.5
+	tail_mesh.material = mat
+	tail.mesh = tail_mesh
+	tail.position = Vector3(0, -0.2, 6.2)
+	tail.rotation.x = deg_to_rad(92)
+	tail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_flyer.add_child(tail)
 	for side in [-1.0, 1.0]:
 		var wing := Node3D.new()
-		wing.position = Vector3(side * 0.8, 0.5, 0)
+		wing.position = Vector3(side * 0.85, 0.5, -0.4)
 		_flyer.add_child(wing)
 		if side < 0:
 			_flyer_wing_l = wing
@@ -865,27 +897,41 @@ func _build_flyer() -> void:
 			_flyer_wing_r = wing
 		var mem := MeshInstance3D.new()
 		var quad := BoxMesh.new()
-		quad.size = Vector3(11, 0.12, 3.6)
+		quad.size = Vector3(11.5, 0.12, 3.8)
 		quad.material = mat
 		mem.mesh = quad
-		mem.position = Vector3(side * 5.6, 0, 0.8)
+		mem.position = Vector3(side * 5.8, 0, 0.9)
 		mem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		wing.add_child(mem)
 	_flyer.visible = false
 
 
+func _flyer_orbit_pos(time_s: float) -> Vector3:
+	var a := time_s * 0.055
+	return Vector3(
+		cos(a) * 185.0,
+		92.0 + sin(time_s * 0.35) * 6.0,
+		-80.0 + sin(a) * 125.0
+	)
+
+
 func _update_flyer(_delta: float) -> void:
-	var night := _darkness > 0.4
+	var night := _darkness > 0.25
 	_flyer.visible = night
 	if not night:
 		return
-	var a := _time * 0.045
-	_flyer.global_position = Vector3(cos(a) * 150.0,
-		88.0 + sin(_time * 0.3) * 5.0, -70.0 + sin(a) * 130.0)
-	_flyer.rotation.y = -a - PI * 0.5
-	var flap := sin(_time * 2.1) * 0.42
-	_flyer_wing_l.rotation.z = -flap
-	_flyer_wing_r.rotation.z = flap
+	var pos := _flyer_orbit_pos(_time)
+	var next_pos := _flyer_orbit_pos(_time + 0.05)
+	var vel := next_pos - pos
+	_flyer.global_position = pos
+	if vel.length_squared() > 0.0001:
+		var fwd := vel.normalized()
+		_flyer.basis = Basis.looking_at(fwd, Vector3.UP)
+	# Continuous wing-flap with slight downstroke snap.
+	var phase := _time * 2.4
+	var flap := (sin(phase) + 0.18 * sin(phase * 2.0)) * 0.45
+	_flyer_wing_l.rotation.z = -flap - 0.08
+	_flyer_wing_r.rotation.z = flap + 0.08
 
 
 # ------------------------------------------------------------------

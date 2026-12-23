@@ -769,10 +769,11 @@ func _build_ravine_citadel() -> void:
 	var iron := art._mat("armor", Vector3.ONE, Color("594f49"))
 	var parapet_mat := art._mat("castle_stone", Vector3(3, 1, 1),
 		Color(0.45, 0.46, 0.5))
-	# Winding ascending slab path: solid ramp segments + irregular
-	# wet slabs + moss edges + segmented stone parapet (right,
-	# taller, as in reference; left low edge stones).
-	var segs := 30
+	var stone_paving := art._mat("castle_stone", Vector3(2.4, 2.4, 1),
+		Color(0.56, 0.58, 0.64))
+	# Wide continuous solid stone bridge & sloped road with full
+	# gapless stone parapets + iron railings on both sides.
+	var segs := 32
 	for i in segs:
 		var t0 := float(i) / segs
 		var t1 := float(i + 1) / segs
@@ -780,33 +781,44 @@ func _build_ravine_citadel() -> void:
 		var p1 := _cliff_path_point(t1)
 		var midp := (p0 + p1) * 0.5
 		var d := p1 - p0
-		var seg_len := d.length() + 0.7
+		var seg_len := d.length() + 1.1
 		var seg_yaw := atan2(-d.x, -d.z)
 		var pitch := asin(clampf(d.y / maxf(d.length(), 0.01), -1, 1))
 		var rot := Vector3(pitch, seg_yaw, 0)
 		var seg_side := Vector3(-d.z, 0, d.x).normalized()
 		var deck := art._box(root, "CliffSlabPath",
-			midp + Vector3(0, -0.28, 0), Vector3(3.1, 0.55, seg_len),
-			wet, true, rot, false)
-		deck.visibility_range_end = 260.0
-		# Irregular wet slabs on top (visual only, cheap).
+			midp + Vector3(0, -0.42, 0), Vector3(6.4, 0.85, seg_len),
+			stone_paving, true, rot, false)
+		deck.visibility_range_end = 280.0
+		# Textured cobble/stone pavers on top (visual only, flush).
 		for j in 3:
 			var st := t0 + (t1 - t0) * (0.2 + 0.3 * j)
 			var sp: Vector3 = _cliff_path_point(st)
-			sp += seg_side * _rng.randf_range(-1.1, 1.1)
+			sp += seg_side * _rng.randf_range(-2.1, 2.1)
 			var slab := art._box(root, "WetSlab",
-				sp + Vector3(0, 0.03, 0),
-				Vector3(_rng.randf_range(1.2, 1.9), 0.07,
+				sp + Vector3(0, 0.02, 0),
+				Vector3(_rng.randf_range(1.4, 2.2), 0.05,
 					_rng.randf_range(1.4, 2.2)),
 				wet, false,
-				Vector3(pitch, seg_yaw + _rng.randf_range(-0.09, 0.09), 0),
+				Vector3(pitch, seg_yaw + _rng.randf_range(-0.06, 0.06), 0),
 				false)
 			slab.visibility_range_end = 150.0
-		for sign_x in [-1,1]:
-			var edge_pos: Vector3 = midp + seg_side * sign_x * 1.64
-			art._ramp_collision(root,"IronBarrier",edge_pos+Vector3.UP*0.57,Vector3(0.14,1.25,seg_len),rot)
-			art._box(root,"IronRail",edge_pos+Vector3.UP,Vector3(0.075,0.09,seg_len),iron,false,rot,false)
-			art._cyl(root,"IronPost",edge_pos+Vector3.UP*0.52,0.08,1.12,iron)
+		for sign_x in [-1, 1]:
+			var edge_pos: Vector3 = midp + seg_side * sign_x * 3.25
+			# Solid stone parapet wall + tall invisible safety barrier.
+			var parapet := art._box(root, "RoadParapet",
+				edge_pos + Vector3.UP * 0.55,
+				Vector3(0.45, 1.25, seg_len),
+				parapet_mat, true, rot, false)
+			parapet.visibility_range_end = 240.0
+			art._ramp_collision(root, "IronBarrier",
+				edge_pos + Vector3.UP * 1.25,
+				Vector3(0.55, 2.6, seg_len), rot)
+			art._box(root, "IronRail",
+				edge_pos + Vector3.UP * 1.38,
+				Vector3(0.10, 0.11, seg_len), iron, false, rot, false)
+			art._cyl(root, "IronPost",
+				edge_pos + Vector3.UP * 0.95, 0.09, 1.0, iron)
 		# Tapered, faceted wall with a continuous shoulder under the road.
 		var wall := MeshInstance3D.new()
 		var geom := SurfaceTool.new()
@@ -872,23 +884,35 @@ func _build_ravine_citadel() -> void:
 		art._mat("cobble", Vector3(16, 16, 1), Color(0.42, 0.44, 0.48)),
 		true, Vector3(0, yaw, 0), false)
 	top.visibility_range_end = 300.0
-	# LEFT far below: dark river + waterfall into ravine.
+	# LEFT far below: matte-reflective emerald/indigo river + banks into ravine.
 	_river_mat = StandardMaterial3D.new()
-	_river_mat.albedo_color = Color(0.1, 0.28, 0.55, 0.9)
+	_river_mat.albedo_color = Color(0.06, 0.16, 0.20, 0.94)
 	_river_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_river_mat.roughness = 0.12
-	_river_mat.metallic = 0.15
-	_river_mat.emission_enabled = true
-	_river_mat.emission = Color(0.08, 0.22, 0.55)
-	_river_mat.emission_energy_multiplier = 0.4
+	_river_mat.roughness = 0.24
+	_river_mat.metallic = 0.18
+	_river_mat.emission_enabled = false
 	var mid := (approach_from + gate) * 0.5
 	var length := approach_from.distance_to(gate)
+	var river_len := length + 140.0
 	var river_mid: Vector3 = mid + side * 20.0
 	var river := art._box(root, "RavineRiver",
 		Vector3(river_mid.x, -6.0, river_mid.z),
-		Vector3(11.0, 0.3, length + 60.0), _river_mat,
+		Vector3(24.0, 0.3, river_len), _river_mat,
 		false, Vector3(0, yaw, 0), false)
 	river.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Dark riverbed + sloped rocky banks so water never floats over empty space.
+	var bed := art._box(root, "RavineRiverBed",
+		Vector3(river_mid.x, -6.45, river_mid.z),
+		Vector3(34.0, 0.6, river_len + 16.0), rock_dark,
+		false, Vector3(0, yaw, 0), false)
+	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for bank_side in [-1.0, 1.0]:
+		var bank_pos := river_mid + side * bank_side * 14.0
+		var bank := art._box(root, "RavineRiverBank",
+			Vector3(bank_pos.x, -5.2, bank_pos.z),
+			Vector3(8.0, 3.2, river_len + 16.0), rock_dark,
+			false, Vector3(0, yaw, bank_side * 0.22), false)
+		bank.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_waterfall_mat = StandardMaterial3D.new()
 	_waterfall_mat.albedo_color = Color(0.55, 0.75, 0.95, 0.55)
 	_waterfall_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -1271,8 +1295,11 @@ func _build_witch_coven(root: Node3D) -> void:
 		mist.position = Vector3(0, 0.2, 1.4)
 		witch.add_child(mist)
 		_witches.append({"node": witch,
+			"idx": i,
 			"phase": TAU * float(i) / 3.0,
-			"radius": 30.0 + i * 6.0, "height": 56.0 + i * 3.0,
+			"rx": 36.0 + i * 9.0, "rz": 24.0 + i * 7.0,
+			"height": 58.0 + i * 5.0,
+			"speed": 0.28 + i * 0.03,
 			"elite": false, "bolt": flyers[i][1]})
 	var elites := [
 		["warlock__lich-undead-sorcerer.glb", Color(0.4, 0.9, 1.0)],
@@ -1286,8 +1313,11 @@ func _build_witch_coven(root: Node3D) -> void:
 		root.add_child(elite)
 		_coven(elite, elites[i][0], Vector3.ZERO, 3.4, 0.0)
 		_witches.append({"node": elite,
-			"phase": TAU * float(i) / 3.0 + 1.1,
-			"radius": 46.0 + i * 7.0, "height": 74.0 + i * 4.0,
+			"idx": i + 3,
+			"phase": TAU * float(i) / 3.0 + 1.05,
+			"rx": 62.0 + i * 12.0, "rz": 42.0 + i * 9.0,
+			"height": 78.0 + i * 7.0,
+			"speed": 0.22 - i * 0.02,
 			"elite": true, "bolt": elites[i][1]})
 	# Courtyard (grounded, plateau y=26): plague doctor,
 	# skeleton mage, bubbling cauldron, spell book, staff, hat.
@@ -1424,20 +1454,36 @@ func _animate_surreal() -> void:
 			Vector3(1719, 26, -1669)) < 170.0
 	for entry in _witches:
 		var witch: Node3D = entry["node"]
-		var a: float = t * (0.42 if aggro else 0.3) \
-			+ float(entry["phase"])
-		var r: float = entry["radius"]
-		var h: float = entry["height"]
+		var idx: int = int(entry.get("idx", 0))
+		var spd: float = float(entry.get("speed", 0.28))
+		var phase: float = float(entry["phase"])
+		var rx: float = float(entry.get("rx", 40.0))
+		var rz: float = float(entry.get("rz", 28.0))
+		var h: float = float(entry["height"])
+		var a: float = t * (spd * 1.35 if aggro else spd) + phase
+		var a_next: float = a + 0.04
 		if aggro and not bool(entry["elite"]):
-			var swoop := 0.5 + 0.5 * sin(t * 0.9
-				+ float(entry["phase"]) * 2.0)
-			r = lerpf(r, 15.0, swoop * 0.75)
-			h = lerpf(h, player.global_position.y + 7.0,
-				swoop * 0.8)
-		witch.position = Vector3(1719 + cos(a) * r,
-			h + sin(t * 1.7 + float(entry["phase"])) * 2.0,
-			-1669 + sin(a) * r)
-		witch.rotation = Vector3(0.22, -a - PI * 0.5, 0.3)
+			var swoop := 0.5 + 0.5 * sin(t * 0.9 + phase * 2.0)
+			rx = lerpf(rx, 20.0 + idx * 5.0, swoop * 0.7)
+			rz = lerpf(rz, 14.0 + idx * 4.0, swoop * 0.7)
+			h = lerpf(h, player.global_position.y + 8.0 + idx * 2.5, swoop * 0.75)
+		var pos := Vector3(
+			1719.0 + cos(a) * rx,
+			h + sin(t * 1.7 + phase) * 2.2,
+			-1669.0 + sin(a) * rz
+		)
+		var next_pos := Vector3(
+			1719.0 + cos(a_next) * rx,
+			h + sin((t + 0.04) * 1.7 + phase) * 2.2,
+			-1669.0 + sin(a_next) * rz
+		)
+		witch.position = pos
+		var vel := next_pos - pos
+		if vel.length_squared() > 0.0001:
+			witch.basis = Basis.looking_at(vel.normalized(), Vector3.UP)
+			# Subtle wing-flap / hover cadence + inward bank.
+			var wing_beat := sin(_time * 4.8 + phase) * 0.10
+			witch.rotate_object_local(Vector3.FORWARD, 0.22 + wing_beat)
 	if aggro:
 		_bolt_timer -= 0.016
 		if _bolt_timer <= 0.0:
