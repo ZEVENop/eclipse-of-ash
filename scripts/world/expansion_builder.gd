@@ -769,8 +769,8 @@ func _build_ravine_citadel() -> void:
 	var iron := art._mat("armor", Vector3.ONE, Color("594f49"))
 	var parapet_mat := art._mat("castle_stone", Vector3(3, 1, 1),
 		Color(0.45, 0.46, 0.5))
-	var stone_paving := art._mat("castle_stone", Vector3(2.4, 2.4, 1),
-		Color(0.56, 0.58, 0.64))
+	var stone_paving := art._mat("galaxy_stone", Vector3(2.4, 2.4, 1),
+		Color(0.86, 0.90, 1.0))
 	# Wide continuous solid stone bridge & sloped road with full
 	# gapless stone parapets + iron railings on both sides.
 	var segs := 32
@@ -977,12 +977,30 @@ func _build_ravine_citadel() -> void:
 	art._cyl(keep, "CentralSpireRoof", Vector3(0, 53, 0),
 		3.2, 8.0, roof, 0.1, Vector3.ZERO, 10)
 	for i in 7:
+		var win_col := Color(0.95, 0.24, 0.16) if i % 2 == 0 else Color(0.32, 0.60, 1.0)
+		var win_em := 2.1 if i % 2 == 0 else 1.85
 		art._box(keep, "CitadelWindow",
 			Vector3(-9.0 + i * 3.0, 16.0, -10.56),
 			Vector3(1.2, 3.0, 0.12),
-			art._mat("stained_glass", Vector3.ONE,
-				Color(0.85, 0.7, 0.45), 1.2),
+			art._mat("stained_glass", Vector3.ONE, win_col, win_em),
 			false, Vector3.ZERO, false)
+		# Front-facing keep windows too so the approach sees the gothic glow.
+		art._box(keep, "CitadelWindowFront",
+			Vector3(-9.0 + i * 3.0, 18.0, 10.56),
+			Vector3(1.1, 2.8, 0.12),
+			art._mat("stained_glass", Vector3.ONE, win_col, win_em),
+			false, Vector3.ZERO, false)
+	# Violet blossom trees along the lower ravine riverbank (retro dark-fantasy ref).
+	var blossom_mat := art._flat(Color(0.58, 0.30, 0.78), 0.18)
+	var bark_mat := art._mat("bark")
+	for b_idx in 4:
+		var bt := 0.18 + float(b_idx) * 0.20
+		var bp: Vector3 = _cliff_path_point(bt) + side * 11.5
+		bp.y = -4.2
+		art._cyl(root, "BlossomTrunk", bp + Vector3(0, 2.2, 0),
+			0.35, 4.4, bark_mat, 0.22, Vector3.ZERO, 7, false, false)
+		art._sphere(root, "BlossomCanopy", bp + Vector3(0, 4.8, 0),
+			2.8, blossom_mat, Vector3(1.25, 0.75, 1.25), false)
 	_fog_wisps_at(root, citadel + Vector3(0, 30, 0), 9, 30.0)
 	_fog_wisps_at(root, gate + Vector3(0, 10, 0), 6, 18.0)
 	art._label(root, "Cliffside Castle",

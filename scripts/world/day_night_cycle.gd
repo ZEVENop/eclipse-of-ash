@@ -160,9 +160,9 @@ void sky() {
 		* smoothstep(0.03, 0.35, h) * (1.0 - smoothstep(0.55, 0.95, h));
 	col = mix(col, vec3(0.92, 0.90, 0.88), cloud * 0.16 * daylight);
 	col += vec3(0.95, 0.45, 0.22) * cloud * 0.14 * dusk;
-	col += (vec3(0.10, 0.13, 0.30) * neb * 0.045
-		+ vec3(0.30, 0.10, 0.10) * pow(neb, 3.0) * 0.04) * darkness
-		* (1.0 - hdri_amount * 0.7);
+	col += (vec3(0.11, 0.16, 0.42) * neb * 0.085
+		+ vec3(0.24, 0.12, 0.34) * pow(neb, 3.0) * 0.065) * darkness
+		* (1.0 - hdri_amount * 0.65);
 	// Crimson glow in the north where the Demon Moon looms.
 	vec2 flat_dir = normalize(dir.xz + vec2(0.0001));
 	float north = pow(clamp(dot(flat_dir, vec2(-0.18, -0.98)),

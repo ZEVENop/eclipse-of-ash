@@ -139,6 +139,10 @@ static func named(tex_name: String, uv: Vector3 = Vector3.ONE,
 			material.roughness = 0.42
 			material.metallic = 0.08
 			material.metallic_specular = 0.65
+		"galaxy_stone":
+			material.roughness = 0.34
+			material.metallic = 0.14
+			material.metallic_specular = 0.72
 		"armor", "gold":
 			# PBR armor keeps its map-driven metallic/roughness.
 			if pbr.is_empty():
@@ -513,6 +517,7 @@ static func _texture(tex_name: String) -> ImageTexture:
 		"window_glow": image = _paint_window()
 		"awning": image = _paint_awning()
 		"cobble": image = _paint_cobble()
+		"galaxy_stone": image = _paint_galaxy_stone()
 		"shield_face": image = _paint_shield()
 		# PBR-name aliases, painted only if the CC0 files are
 		# missing (fallback keeps a text-only clone playable).
@@ -1052,25 +1057,48 @@ static func _paint_bark() -> Image:
 
 
 static func _paint_water(falling: bool) -> Image:
-	var image := _img(96, 96, Color(0.08, 0.18, 0.24))
+	var image := _img(96, 96, Color(0.06, 0.14, 0.22))
 	var rng := _rng("waterfall" if falling else "water")
 	if falling:
 		for x in 96:
 			var shade := 0.75 + 0.45 * absf(sin(float(x) * 0.7))
-			_rect(image, x, 0, 1, 96, Color(0.20, 0.34, 0.42) * shade)
+			_rect(image, x, 0, 1, 96, Color(0.20, 0.34, 0.46) * shade)
 		for streak in 70:
 			var x := rng.randi_range(0, 95)
 			var y := rng.randi_range(0, 60)
 			for step in rng.randi_range(14, 36):
-				_px(image, x, y + step, Color(0.82, 0.88, 0.92))
+				_px(image, x, y + step, Color(0.82, 0.90, 0.96))
 	else:
-		for wave in 42:
+		for wave in 56:
 			var y := rng.randi_range(0, 95)
-			var x := rng.randi_range(0, 70)
-			for step in rng.randi_range(10, 26):
-				_px(image, x + step, y, Color(0.28, 0.42, 0.48))
-				_px(image, x + step, y + 1, Color(0.16, 0.4, 0.58))
-		_speckle(image, rng, 200, Color(0.07, 0.22, 0.36), Color(0.62, 0.78, 0.86))
+			var x := rng.randi_range(0, 66)
+			var glint := Color(0.32, 0.48, 0.62) if wave % 3 != 0 else Color(0.22, 0.44, 0.48)
+			for step in rng.randi_range(10, 28):
+				_px(image, x + step, y, glint)
+				_px(image, x + step, y + 1, Color(0.12, 0.30, 0.48))
+		_speckle(image, rng, 260, Color(0.05, 0.16, 0.30), Color(0.68, 0.82, 0.94))
+	return image
+
+
+static func _paint_galaxy_stone() -> Image:
+	var image := _img(96, 96, Color(0.14, 0.15, 0.22))
+	var rng := _rng("galaxy_stone")
+	for row in 6:
+		var y := row * 16
+		var offset := 8 if row % 2 == 1 else 0
+		for col in 6:
+			var x := (col * 16 + offset) % 96
+			var tone := rng.randf_range(-0.04, 0.05)
+			_rect(image, x + 1, y + 1, 14, 14,
+				Color(0.20 + tone, 0.22 + tone, 0.32 + tone))
+			# Subtle bevel highlight
+			_rect(image, x + 1, y + 1, 14, 1, Color(0.30, 0.33, 0.46))
+	# Cosmic starry specks & arcane cobalt dust
+	_speckle(image, rng, 180, Color(0.09, 0.10, 0.16), Color(0.55, 0.68, 0.95))
+	for star in 24:
+		var sx := rng.randi_range(2, 93)
+		var sy := rng.randi_range(2, 93)
+		_px(image, sx, sy, Color(0.72, 0.82, 1.0))
 	return image
 
 
