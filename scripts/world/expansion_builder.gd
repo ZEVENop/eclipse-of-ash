@@ -906,8 +906,8 @@ func _build_ravine_citadel() -> void:
 		Vector3(34.0, 0.6, river_len + 16.0), rock_dark,
 		false, Vector3(0, yaw, 0), false)
 	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for bank_side in [-1.0, 1.0]:
-		var bank_pos := river_mid + side * bank_side * 14.0
+	for bank_side: float in [-1.0, 1.0]:
+		var bank_pos: Vector3 = river_mid + side * bank_side * 14.0
 		var bank := art._box(root, "RavineRiverBank",
 			Vector3(bank_pos.x, -5.2, bank_pos.z),
 			Vector3(8.0, 3.2, river_len + 16.0), rock_dark,
