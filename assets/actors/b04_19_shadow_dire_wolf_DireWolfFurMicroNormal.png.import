@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://f3b8exafkyko"
+path="res://.godot/imported/b04_19_shadow_dire_wolf_DireWolfFurMicroNormal.png-e219a94c8bb5ec89406e70dec4b0e374.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "7d8e2c7bdbbe5e990decbb9bdd867416"
+}
+
+[deps]
+
+source_file="res://assets/actors/b04_19_shadow_dire_wolf_DireWolfFurMicroNormal.png"
+dest_files=["res://.godot/imported/b04_19_shadow_dire_wolf_DireWolfFurMicroNormal.png-e219a94c8bb5ec89406e70dec4b0e374.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://b24wkd2hv85lo"
+path="res://.godot/imported/hero_rigged_CobaltKnight_BH_Knight_Forged_Longsword_Bevel_Albedo.png-9a8f78fb5ed930ec7c1dc75b64459f57.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "0a3ce13e2e1ba60b9fcb214c1f1e8d57"
+}
+
+[deps]
+
+source_file="res://assets/actors/player_v22/previews/hero_rigged_CobaltKnight_BH_Knight_Forged_Longsword_Bevel_Albedo.png"
+dest_files=["res://.godot/imported/hero_rigged_CobaltKnight_BH_Knight_Forged_Longsword_Bevel_Albedo.png-9a8f78fb5ed930ec7c1dc75b64459f57.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

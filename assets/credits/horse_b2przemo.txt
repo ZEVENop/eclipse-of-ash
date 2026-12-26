@@ -1,0 +1,6 @@
+Horse by b2przemo, BlendSwap asset 76528.
+Source: https://www.blendswap.com/blends/view/76528
+License: Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Archival converted FBX: https://github.com/nrz/ylikuutio/tree/46229ae44a4339311d01602c5b9a111f530b7322/res/objects/www.blendswap.com/76528_horse
+Modified for Eclipse Blade: decimation, anatomical alignment, original source rig skin-weight transfer and animation-aware optimization, original authored coat palette and tack; the shared CC0 Quaternius rig and authored animations remain preserved.

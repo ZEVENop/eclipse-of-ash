@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://v00pgi0taj8t"
+path="res://.godot/imported/sera_sera hand stitched trim_albedo.png-06ad3cdef7b9b3db72fe3fb3d1364110.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "a7e000eb119018fd3021c44536ef4822"
+}
+
+[deps]
+
+source_file="res://assets/actors/story_npc_v22/sera_sera hand stitched trim_albedo.png"
+dest_files=["res://.godot/imported/sera_sera hand stitched trim_albedo.png-06ad3cdef7b9b3db72fe3fb3d1364110.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

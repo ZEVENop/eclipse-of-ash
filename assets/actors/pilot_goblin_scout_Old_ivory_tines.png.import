@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://u0nqgcyny586"
+path="res://.godot/imported/pilot_goblin_scout_Old_ivory_tines.png-5a7ff4acd7c113d3038eb8dc098f8e48.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "a9575afd4ba8f83980f8f3cba03c9f4f"
+}
+
+[deps]
+
+source_file="res://assets/actors/pilot_goblin_scout_Old_ivory_tines.png"
+dest_files=["res://.godot/imported/pilot_goblin_scout_Old_ivory_tines.png-5a7ff4acd7c113d3038eb8dc098f8e48.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

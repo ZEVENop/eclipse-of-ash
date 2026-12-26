@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://du3neexmak43c"
+path="res://.godot/imported/royal_sentinel_royal_sentinel_hair_white_grain.png-f83eeffdfb6797f6928ba52f87034178.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "777ecb29eb37945a8f578134aee56333"
+}
+
+[deps]
+
+source_file="res://assets/actors/royal_sentinel_royal_sentinel_hair_white_grain.png"
+dest_files=["res://.godot/imported/royal_sentinel_royal_sentinel_hair_white_grain.png-f83eeffdfb6797f6928ba52f87034178.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

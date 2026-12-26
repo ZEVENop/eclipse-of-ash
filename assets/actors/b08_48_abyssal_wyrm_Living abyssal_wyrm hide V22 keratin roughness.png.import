@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://cxod0ty1goq5t"
+path="res://.godot/imported/b08_48_abyssal_wyrm_Living abyssal_wyrm hide V22 keratin roughness.png-c34d20cf263269443f8c7f931765c745.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "7a66c0bdc000b08716a68733fb270515"
+}
+
+[deps]
+
+source_file="res://assets/actors/b08_48_abyssal_wyrm_Living abyssal_wyrm hide V22 keratin roughness.png"
+dest_files=["res://.godot/imported/b08_48_abyssal_wyrm_Living abyssal_wyrm hide V22 keratin roughness.png-c34d20cf263269443f8c7f931765c745.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

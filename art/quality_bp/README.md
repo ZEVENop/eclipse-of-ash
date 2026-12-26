@@ -1,0 +1,2 @@
+# Original roadside fungal cluster
+Reuses the game's existing original authored mushroom.glb (see WORLD_ASSET_ATTRIBUTION.md) and existing organic v22 cap/stem textures. The source Blender collapse LOD retains the three irregular silhouettes, real gills and natural stems for mobile. Geometry is scaled to the old roadside height/width envelope and uses the original deterministic ground-root positions, without new lights, added material slots or changed roads. Original project geometry only.

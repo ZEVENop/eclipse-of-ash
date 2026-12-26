@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://csna82flya4e4"
+path="res://.godot/imported/b08_44_eclipse_general_malakor_malakor_worn_leather_under-armor.png-6fe7f5edfe48d94fe921a9b25d3a1048.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "111f63e06d5a40e4f21f7cc4707a62bd"
+}
+
+[deps]
+
+source_file="res://assets/actors/b08_44_eclipse_general_malakor_malakor_worn_leather_under-armor.png"
+dest_files=["res://.godot/imported/b08_44_eclipse_general_malakor_malakor_worn_leather_under-armor.png-6fe7f5edfe48d94fe921a9b25d3a1048.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

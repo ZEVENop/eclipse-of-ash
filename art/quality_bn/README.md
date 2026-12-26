@@ -1,0 +1,5 @@
+# BN provisional scout asset
+Daniel Gruginski, Goblins, CC0 1.0 Universal, exact public commit
+080a8e45e0fda8f1cbb269463bd9bd9b6e658b20, https://github.com/danielgruginski/Goblins.
+Source archive includes original FBX mesh and weighted skeleton, original texture atlas and warpaint, sword and leather cap with source exact SHA256. No commercial or external motion-capture clips are used. The seven actual existing Eclipse Blade Quaternius CC0 scaffold-derived scout animations are retargeted by source bone world-rest rotation deltas; Blender offline ground correction, closed right-hand grip fitting, source authored Brawny and EarsDroop morphology, subdued warpaint, and 1024px gear atlas. The resulting source rig has 66 skin joints (including authored sockets), 7 clips, ~7k triangles, 2 actual material surfaces. All original behavior/HP/ATK/role/loot/campaign placement remains unchanged pending native validation. Rebuild using Blender 4.3 with original preceding baseline scout GLB and extracted vendored source directory:
+`blender -b -P retarget_scout.py -- <original_scout.glb> <source-dir> <new_scout.glb>`.

@@ -1,0 +1,9 @@
+# Story NPC v22 anatomy and art provenance
+
+The adult head bases are derived from **Blender Studio Human Base Meshes v1.4.1**, CC0.
+Source: https://mirror.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip
+Official license listing: https://www.blender.org/download/demo-files/
+Official CC0 attribution confirmation: https://projects.blender.org/blender/blender/commit/4c4293010c2e21122b54681cd22556b727efbb11
+Downloaded ZIP SHA-256: `811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515`. Extracted only the relevant adult head and eye geometry; female full-body asset cropped to neck/head, male bust cropped below neck in generator. The original Blender sculpture is not distributed in the game.
+
+The original body/rig/skin animations are the project's existing Quaternius CC0 Farmer, Hooded Adventurer and King derivatives, see ../rigged_sources.json. New silhouettes, hair, skin color/shading, garment textures, brows, beards, leather aprons, pouches and medallions are original generated variants specific to this game. No reference-game mesh, texture or character likeness is used.

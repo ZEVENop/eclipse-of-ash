@@ -1,0 +1,12 @@
+{
+  "commit": "080a8e45e0fda8f1cbb269463bd9bd9b6e658b20",
+  "source": "https://github.com/danielgruginski/Goblins",
+  "files": {
+    "export/Goblin.fbx": "53286e87a2aae19a94bcc36deffd7932cde52a38890b718e529d050af38f8657",
+    "export/Props/Prop_Sword.fbx": "f0e8153794d85b10b1a5efd45cf7875defe16745b2d5cee8a0c0364256ff9e4e",
+    "export/Props/Prop_LeatherCap.fbx": "2c2a7c67f9803108b193e9cfc5e1f456cc1408ac07351ca8aa56c5ec48850124",
+    "textures/T_Goblin_Skin_Warpaint.png": "d3ad05480a383a757f85f7192cd9d240457739b71f8c5dd5696f5f0050ab90fb",
+    "textures/T_Goblin_Gear.png": "aac819b1f05e5e147c9f0dcd10b1fa1fa6359cef65aa071d94bc35f5ab863cd5",
+    "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  }
+}

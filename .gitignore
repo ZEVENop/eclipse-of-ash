@@ -1,0 +1,11 @@
+.godot/
+*.apk
+*.avi
+*.mp4
+*.jks
+*.keystore
+*.import
+art/reference_sheet.jpg
+art/video_sheet.jpg
+art/DOT_INSTRUCTIONS.txt
+audio/bgm_golden_brown.ogg

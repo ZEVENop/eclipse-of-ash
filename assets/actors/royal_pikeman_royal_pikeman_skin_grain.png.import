@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dxfkdlw524pw3"
+path="res://.godot/imported/royal_pikeman_royal_pikeman_skin_grain.png-93a86bea176ac688b715072a42776a1f.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "6e880d218c1062ad2770e1acf3f3e574"
+}
+
+[deps]
+
+source_file="res://assets/actors/royal_pikeman_royal_pikeman_skin_grain.png"
+dest_files=["res://.godot/imported/royal_pikeman_royal_pikeman_skin_grain.png-93a86bea176ac688b715072a42776a1f.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

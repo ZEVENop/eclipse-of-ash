@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://t2f5tt1sccu4"
+path="res://.godot/imported/b08_50_demon_king_demon_king baked detail normal.png-97ffc60009039e1387b6d157ff013536.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "3f4dcc6cbee146957d19f779656bf1ae"
+}
+
+[deps]
+
+source_file="res://assets/actors/b08_50_demon_king_demon_king baked detail normal.png"
+dest_files=["res://.godot/imported/b08_50_demon_king_demon_king baked detail normal.png-97ffc60009039e1387b6d157ff013536.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

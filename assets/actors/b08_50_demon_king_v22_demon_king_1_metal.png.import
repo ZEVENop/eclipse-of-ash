@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bm8cri867udts"
+path="res://.godot/imported/b08_50_demon_king_v22_demon_king_1_metal.png-daa16bd31d52f66053576d69c25a4d5a.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "9806949fce29b4ca0ec6025353a4688a"
+}
+
+[deps]
+
+source_file="res://assets/actors/b08_50_demon_king_v22_demon_king_1_metal.png"
+dest_files=["res://.godot/imported/b08_50_demon_king_v22_demon_king_1_metal.png-daa16bd31d52f66053576d69c25a4d5a.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

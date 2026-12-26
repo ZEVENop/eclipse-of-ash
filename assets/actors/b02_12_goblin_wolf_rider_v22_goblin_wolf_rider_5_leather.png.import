@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://pkv7kbn6mixv"
+path="res://.godot/imported/b02_12_goblin_wolf_rider_v22_goblin_wolf_rider_5_leather.png-74ba45768ad8fa8a4442cc5e6899b8fd.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "2f6d1dbd04043cb96504c6b9657675a3"
+}
+
+[deps]
+
+source_file="res://assets/actors/b02_12_goblin_wolf_rider_v22_goblin_wolf_rider_5_leather.png"
+dest_files=["res://.godot/imported/b02_12_goblin_wolf_rider_v22_goblin_wolf_rider_5_leather.png-74ba45768ad8fa8a4442cc5e6899b8fd.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

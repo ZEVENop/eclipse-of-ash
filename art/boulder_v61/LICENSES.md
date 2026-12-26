@@ -1,0 +1,2 @@
+Boulder 01 — Rico Cilliers, Poly Haven, CC0. https://polyhaven.com/a/boulder_01 | https://polyhaven.com/license
+Original 1K glTF and original maps fetched from official API and original file MD5s verified against API JSON. Native Blender 4.3.2 mobile adaptation: corner UVs kept while welding coincident vertices, collapse to 320 triangles, watertight mesh (zero nonmanifold edges), normalized to legacy 2 x 1.49 x 2 m footprint. Original PBR scan material retained with normal and roughness. Source art excluded from Android export; only optimized GLB is runtime.

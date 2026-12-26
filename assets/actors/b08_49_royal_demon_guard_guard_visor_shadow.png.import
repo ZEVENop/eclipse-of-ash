@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://daq0btq2sgvp3"
+path="res://.godot/imported/b08_49_royal_demon_guard_guard_visor_shadow.png-ed710c8aef87058658275dd2acf26934.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "39b24ad48c642c12062a655195f7355b"
+}
+
+[deps]
+
+source_file="res://assets/actors/b08_49_royal_demon_guard_guard_visor_shadow.png"
+dest_files=["res://.godot/imported/b08_49_royal_demon_guard_guard_visor_shadow.png-ed710c8aef87058658275dd2acf26934.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

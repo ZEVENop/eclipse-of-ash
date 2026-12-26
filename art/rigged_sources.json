@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Orc.glb",
+    "source_page": "https://poly.pizza/m/5vO2YJsPEf",
+    "asset_url": "https://static.poly.pizza/52a479b3-a635-4a23-92cb-6697eaa5eed5.glb",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "fb5d9da18e16fd3bd6f066692576845d411acf19536d46c7598f5d701b6db19f",
+    "bytes": 512984
+  },
+  {
+    "name": "King.glb",
+    "source_page": "https://poly.pizza/m/I1gTjmuK2m",
+    "asset_url": "https://static.poly.pizza/29a3436b-3b06-4dbf-a236-bcec18f3351a.glb",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "0f20861fbc1670b8cc87b2dbbe7dbe8d9fc6f0f794703b6bfee8431f3de8c5cf",
+    "bytes": 2004432
+  },
+  {
+    "name": "Farmer.glb",
+    "source_page": "https://poly.pizza/m/7pn3R6hPvE",
+    "asset_url": "https://static.poly.pizza/81f2f0cf-6f53-4b57-92ea-dba0928620f2.glb",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "f7ae6e2596c6521d296fa5948783f1dac717807456ce5355e48719e81d15e9a6",
+    "bytes": 1370524
+  },
+  {
+    "name": "Hooded_Adventurer.glb",
+    "source_page": "https://poly.pizza/m/y9KWOVG21R",
+    "asset_url": "https://static.poly.pizza/3186b8e9-afd5-4d48-846c-b2b530cd23e2.glb",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "703d20f529f7bc46763c4abc59db7df636d1a018e74e348c53341b4a1083608b",
+    "bytes": 1598564
+  },
+  {
+    "name": "Horse_Organic.glb",
+    "source_page": "https://poly.pizza/m/qvTrSG9pZF",
+    "asset_url": "https://static.poly.pizza/d37dbc87-ca61-4b2c-a2da-d2f0c4240bef.glb",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "fae7a7ec91e0d6a33554efb896fac9c4e8c632644183bcb8cc962f673d3ce609",
+    "bytes": 1108124
+  },
+  {
+    "name": "Wizard.glb",
+    "source_page": "https://poly.pizza/m/o87Upt5uHX",
+    "asset_url": "https://static.poly.pizza/d206c071-7934-40eb-9091-35ebdf93c317.glb",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "fb577146c7624e001222f0efaed6fb553b2fadff181f1a8d2585c3940a5d1a25",
+    "bytes": 89464
+  },
+  {
+    "name": "Skeleton.glb",
+    "source_page": "https://poly.pizza/m/wODZYCgX5Z",
+    "asset_url": "https://static.poly.pizza/b1ea7fcc-7d7f-4e93-aac5-507358399a7b.glb",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "ccdc14bb5ebe996fff407081af7f13466e874c14498a6281a775382c5e55cc59",
+    "bytes": 178460
+  },
+  {
+    "name": "Dragon.glb",
+    "source_page": "https://poly.pizza/m/VBvzjFIYws",
+    "asset_url": "https://static.poly.pizza/9714f533-5d2d-4cfd-b8f1-c8dfff64a672.glb",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "983f28d4864199f45e1ca67005466d35f2381f08ecf2e234735bf65ecd7be252",
+    "bytes": 268896
+  },
+  {
+    "name": "Dragon_Evolved.glb",
+    "source_page": "https://poly.pizza/m/LlwD0QNUPj",
+    "asset_url": "https://static.poly.pizza/90ed3740-d8c4-4910-88ce-ac2ed426022d.glb",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "f660d8f48be4ea3f39639f6206a0181127e7fe7503cb4bad8d07d27d80528f3a",
+    "bytes": 436000
+  },
+  {
+    "name": "Cethiel_Dragon.glb",
+    "source_page": "https://blendswap.com/blend/22805",
+    "asset_url": "https://raw.githubusercontent.com/Argorlant/forever-practice-yard/main/public/models/onyxia.glb",
+    "creator": "Drummyfish / Cethiel; CC0 source glTF conversion by Argorlant",
+    "license": "CC0-1.0",
+    "sha256": "a80b1783ecdc97f40ec584cfb71027faa297d347530ed99c72f208e148ead56c",
+    "bytes": 500540
+  }
+]

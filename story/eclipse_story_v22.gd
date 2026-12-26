@@ -1,0 +1,193 @@
+extends RefCounted
+## The Ledger of Night. Original Eclipse Blade campaign writing and persistent
+## character choices. No dependence on Creator, difficulty, economy, or scene
+## nodes: Game performs the explicit rewards and checkpoints returned here.
+const VERSION:int=1
+const OATHS:Array[String]=["protect","expose"]
+const WITNESSES:Dictionary={
+ "keeper":"Mara · the burned muster-roll",
+ "riel":"Riel · the erased card",
+ "gnome":"Ivo · the midnight bells",
+ "forge":"Brann · the unmarked iron",
+ "king":"Aurelian · the royal confession"
+}
+var oath:String=""
+var witnesses:Dictionary={}
+
+func enabled(c)->bool:
+ return not c.chill and not c.survival
+
+func reset()->void:
+ oath=""
+ witnesses.clear()
+
+func save_state()->Dictionary:
+ return {"version":VERSION,"oath":oath,"witnesses":witnesses.duplicate(true)}
+
+func load_state(data)->void:
+ reset()
+ if not data is Dictionary:return
+ var saved_oath:String=str(data.get("oath",""))
+ if saved_oath in OATHS:oath=saved_oath
+ var found=data.get("witnesses",{})
+ if found is Dictionary:
+  for key in WITNESSES:
+   if found.get(key,false)==true:witnesses[key]=true
+
+func witness_count()->int:return witnesses.size()
+
+func can_covenant(c)->bool:
+ return enabled(c) and c.all_lords_defeated() and witness_count()>=3
+
+func origin(class_id:String)->String:
+ match class_id:
+  "mage":return "The court struck your name from its college."
+  "elf":return "Your bow guarded the road the court abandoned."
+  "dwarf":return "Your forge refused the crown's cursed iron."
+  _:return "Your shield bore a crown that abandoned its own."
+
+func lesson(class_id:String)->String:
+ match class_id:
+  "mage":return "Your staff carries Eclipse magic. Cast with space, watch your mana, and dodge before an enemy closes."
+  "elf":return "Your bow is your strength. Aim from range, keep moving, and release an arrow before claws reach you."
+  "dwarf":return "Your axe hits hard, but its recovery leaves you exposed. Strike when an enemy misses; keep stamina to roll."
+  _:return "Your shield must face the blow. Use the sword when a foe is open, and save stamina for a well-timed roll."
+
+func _key(id:String,merchant:Dictionary)->String:
+ if id=="merchant":return str(merchant.get("type","merchant"))
+ if id in ["alchemy_vendor","cauldron","outdoor_alchemist"]:return "alchemy"
+ return id
+
+func _witness_for(key:String)->String:
+ return str({"tavernkeep":"keeper","riel":"riel","gnome":"gnome","upgrade_forge":"forge","king":"king"}.get(key,""))
+
+func _eligible(c,key:String)->bool:
+ if not c.ending.is_empty():return false
+ match key:
+  "tavernkeep":return c.tavernkeeper
+  "riel":return c.riel and not oath.is_empty()
+  "gnome":return c.fiend
+  "upgrade_forge":return c.sigil
+  "king":return c.beacon
+ return false
+
+func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
+ if not enabled(c):return {}
+ var key:=_key(id,merchant)
+ var line:String=""
+ var who:String=""
+ var role:String=""
+ var options:Array=[]
+ match key:
+  "tavernkeep":
+   who="Barkeeper";role="Mara · The Embered Flagon, former quartermaster"
+   if c.ending=="covenant":line="At last I remember every name on my muster-roll. I made up the beds anyway. Tonight, we tell their stories."
+   elif c.ending=="freedom":line="The shutters are open at dawn. I cannot remember all the faces I lost, but no other mother will pay that debt."
+   elif c.ending=="throne":line="Your seal rules the moon now. Keep your word. There is no feast worth another missing child."
+   elif c.all_lords_defeated():line="There are beds made up for the missing. I never stopped making them. Finish this, and let their families sleep."
+   elif c.beacon:line="Your keep's beacon burns again. Travelers say the moon flinched. At least someone has dared to answer it."
+   elif c.tavernkeeper:line="Riel keeps the names the crown tried to erase. Ask her about the iron seal. I will keep the door open."
+   else:line=origin(class_id)+" I fed soldiers like you. The court says they deserted. I saw the orders. Sit."
+  "riel":
+   who="Riel";role="Archivist of the Eclipse Cards"
+   if c.ending=="covenant":line="My brother's card is no longer blank. His name is Ciran. I had forgotten the sound of it. Thank you."
+   elif c.ending=="freedom":line="The cards are silent. My brother is gone, yet no other name will disappear. I will learn how to live with that."
+   elif c.ending=="throne":line="The cards answer your seal. Remember that every line was a person, and that power is not permission."
+   elif c.all_lords_defeated():line="The moon's keeper is gone. With three living testimonies, the beacon can return the stolen names. You have %d."%witness_count()
+   elif c.beacon:line="The seal answered your beacon. The Hollow Winged Knight guards the breach. He was the first to sign the king's bargain."
+   elif c.sigil:line="That is not a demon mark. It bears Aurelian's seal. The dead in the cave guard the second half of his bargain."
+   elif c.riel:line="The road patrols carry orders in royal ink. Break their line and face the watcher. Its seal will tell us what the crown hid."
+   else:line="I turned a card for my brother and found no name at all. The moon took it. Let me teach you to fight what erased him."
+   if c.riel and oath.is_empty() and c.ending.is_empty():
+    options.append(["story_oath_protect","Protect the living · healing gift"])
+    options.append(["story_oath_expose","Expose the crown · 15 gold"])
+  "gnome":
+   who="Bell-Tower Gnome";role="Ivo · Bell keeper of the old bridge"
+   line="My bells once guided the king's soldiers home. Now the watching stone hears my bell and the dead answer."
+   if c.fiend:line="The watcher has fallen, but the bells still toll. I counted the soldiers when they crossed. None were deserters."
+  "upgrade_forge":
+   who="Brann";role="Smith of Thornwick"
+   line="I used to stamp each shield with its owner's name. The palace ordered the names filed away. I kept one shield."
+   if c.sigil:line="That seal is Aurelian's. I know the stamp: it arrived with a warrant for nameless armour. I can tell you who signed it."
+  "alchemy":
+   who="Sera";role="Herbalist of the old roads"
+   line="The curse steals memory long before it steals breath. Keep a remedy, and use the old fires to rest. Do not follow every shadow."
+  "king":
+   who="King Aurelian";role="The crown of the silent kingdom"
+   if c.ending=="covenant":line="They speak the names in the streets. I will hear every one. Let the court record what I did."
+   elif c.ending=="freedom":line="I have lost my seal and the names it carried. I cannot undo what I signed. The next dawn is not mine."
+   elif c.ending=="throne":line="You take the mantle I could not bear. I will kneel to your seal, as I once knelt to the moon."
+   elif c.all_lords_defeated():line="I believed I could trade a few names for peace. I built a kingdom that forgets its dead. The choice is yours, not mine."
+   elif c.beacon:line="The beacon still knows you. Yes, I signed the bargain. A war was ending; a worse one began. Ask what the price was."
+   else:line="You stand in the hall I swore to preserve. The soldiers were lost to the war. Let their names rest."
+  "guard":
+   line="Our king orders us not to read the old muster-rolls. I saw my own brother's name vanish. Keep to the marked roads."
+  "potion":
+   line="Remedies help the flesh, not the name. There are old fires where the moon's reach grows weaker. Rest there."
+  "forge":
+   line="Royal iron carries a stamp no one dares speak of. I make honest steel for travelers, for a price."
+  "tavern":
+   line="When the bells ring, we put out another bowl. Someone might yet find the road home."
+  "skills":
+   line="Eyes on your enemy, hands steady. Power is not what you carry but what you can use when frightened."
+  "general":
+   line="Supply roads open while someone tends the fires. Traders keep the kingdom alive, not its crown."
+ if line.is_empty():return {}
+ var witness:=_witness_for(key)
+ if not witness.is_empty() and not witnesses.has(witness) and _eligible(c,key):
+  options.append(["story_witness","Record sworn testimony"])
+ return {"line":line,"who":who,"role":role,"options":options}
+
+func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
+ if not enabled(c):return {}
+ var key:=_key(id,merchant)
+ if choice=="story_oath_protect" or choice=="story_oath_expose":
+  if key!="riel" or not c.riel or not oath.is_empty() or not c.ending.is_empty():return {}
+  oath="protect" if choice=="story_oath_protect" else "expose"
+  if oath=="protect":return {"line":"Then we save what is left, not simply punish what was lost. Take this crimson potion. Remember the living.","changed":true,"potion":1}
+  return {"line":"Then let the seal condemn its maker. Take these 15 coins for the road. Names are stronger than swords, when people speak them.","changed":true,"gold":15}
+ if choice=="story_witness":
+  var witness:=_witness_for(key)
+  if witness.is_empty() or witnesses.has(witness) or not _eligible(c,key):return {}
+  witnesses[witness]=true
+  var proof:String=""
+  match witness:
+   "keeper":proof="I delivered bread to the army. The crown's clerk burned their muster-roll. I saved a page."
+   "riel":proof="My brother's card turned blank before he died. The moon collected living names, not only the dead."
+   "gnome":proof="The last army crossed at midnight. The bells rang without hands. The king's seal opened the road below."
+   "forge":proof="The palace ordered every shield scraped clean. This iron still bears the private stamp of Aurelian."
+   "king":proof="I signed the pact. I traded names for victory. The moon made me forget those I chose. Bear witness to that."
+  return {"line":"%s  ·  Witness %d/3 recorded."%[proof,mini(witness_count(),3)],"changed":true}
+ if choice!="talk":return {}
+ var lore:String=""
+ match key:
+  "tavernkeep":
+   lore="Riel is here in the tavern. The old road leads to the valley, then into the forest. Rest at the fires; the moon cannot steal their warmth."
+  "riel":
+   if c.side_defeats.get("dragon",false) or c.side_defeats.get("dragon_frost",false) or c.side_defeats.get("dragon_onyx",false):
+    lore="The dragons refused Aurelian's oath. He named them enemies. Their scales remember a kingdom older than his crown."
+   else:lore="Every stolen name is held under the moon. The iron seal opens its first lock. Three sworn voices can restore those names, if the last keeper falls."
+  "gnome":
+   lore="Past the watching stone, find the iron seal and the cave. Beyond the cave, ride the storm road to your ancestral keep. Light the beacon."
+  "upgrade_forge":
+   lore="The grove's goblins wear scavenged royal badges. Their captains hold the supply road. Defeat them, then recover the seal."
+  "alchemy":
+   lore="The caves are home to the king's nameless dead. Their attacks are slow but cruel. Heal before the storm ascent."
+  "king":
+   lore="The Demon King demands a witness for every vow. The moon made the bargain binding. The old beacon is the only seal strong enough to undo it." if c.beacon else "The soldiers died in the war. What else can a ruler say of the war? Go, and leave an old king his silence."
+  "guard","forge","potion","general","tavern","skills":
+   lore="Keep a fire between journeys. The road remembers those the palace has forgotten."
+  _:return {}
+ return {"line":lore,"changed":false}
+
+func ending_text(c,choice:String)->Dictionary:
+ if choice.is_empty():
+  var ready:=can_covenant(c)
+  return {"title":"THE LEDGER OF NIGHT","body":"The Demon King is gone. At your beacon, the moon awaits one final oath. "+("Three sworn voices can return the stolen names." if ready else "Gather three sworn voices to reclaim the lost names, or choose the kingdom's fate now."),"covenant":ready}
+ if choice=="freedom":
+  return {"title":"A DAWN WITHOUT NAMES","body":"The moon’s pact shatters, leaving a scar in the sky. The living are free, but the forgotten dead lose their last witness. "+("Your oath saved a future; mourn what it cost." if oath=="protect" else "The crown's lie dies with the proof."),"covenant":false}
+ if choice=="throne":
+  return {"title":"THE IRON WITNESS","body":"You inherit the watchful moon and command its legions to stand down. The kingdom is safe tonight; every future vow will require your mercy.","covenant":false}
+ if choice=="covenant":
+  return {"title":"THE NAMES RETURN","body":"Three living voices speak the lost names. The pact unravels; dawn returns without a crown to own it. The old fires burn for those who never came home.","covenant":false}
+ return {}

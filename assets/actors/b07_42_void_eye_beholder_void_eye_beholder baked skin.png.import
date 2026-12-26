@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://m35joe13nob0"
+path="res://.godot/imported/b07_42_void_eye_beholder_void_eye_beholder baked skin.png-5c1286027c43b8f8bae7f90684d93ece.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "276c579973f5a18ad4ab90476725cba3"
+}
+
+[deps]
+
+source_file="res://assets/actors/b07_42_void_eye_beholder_void_eye_beholder baked skin.png"
+dest_files=["res://.godot/imported/b07_42_void_eye_beholder_void_eye_beholder baked skin.png-5c1286027c43b8f8bae7f90684d93ece.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
