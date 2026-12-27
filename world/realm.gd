@@ -47,6 +47,7 @@ var puddles: Array[MeshInstance3D] = []
 var grounded_materials: Dictionary = {}
 var guided_ashlar_enabled:=false
 var guided_ashlar_originals:Dictionary={}
+var story_gate_detail:Node3D
 var motes: MultiMeshInstance3D
 var mote_offsets: Array[Vector3] = []
 var mote_phase: Array[float] = []
@@ -739,6 +740,13 @@ func set_guided_ashlar(enabled:bool)->void:
 				m.albedo_texture=entry.tex;m.albedo_color=entry.tint;m.normal_texture=entry.normtex;m.normal_scale=entry.scale;m.normal_enabled=entry.normal
 			surface_amendments.erase("guided_ashlar_"+key)
 		guided_ashlar_originals.clear()
+
+# Guided presentation only, original first open arch and all its colliders
+# remain. Build lazily so legacy never allocates the decorative iron mesh.
+func set_story_gate_detail(enabled:bool)->void:
+	if enabled and not is_instance_valid(story_gate_detail) and not gate_nodes.is_empty():
+		story_gate_detail=preload("res://world/story_gate_detail_v116.gd").build(gate_nodes[0])
+	if is_instance_valid(story_gate_detail):story_gate_detail.visible=enabled
 
 func land_model(name: String, x: float, z: float, s: float = 1.0, yaw: float = 0.0, offset: float = 0.0) -> Node3D:
 	return model("res://assets/world/" + name + ".glb", Vector3(x, height_at(x, z) + offset, z), Vector3.ONE * s, yaw)

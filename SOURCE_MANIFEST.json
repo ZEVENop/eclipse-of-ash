@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C63-Guided-Forged-Plate-And-Oxblood",
-  "native_regressions": "119/119 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C64-Original-Raised-Iron-Gate",
+  "native_regressions": "120/120 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 11414,
-      "sha256": "adaa3b087664d98235c1fcba1293db64b2b2b43aae02c3b5596106aa0e2edd40"
+      "size": 11686,
+      "sha256": "e81189ddc9ac729fd52c7e15b47e165a9b50578cf348cf64e043dea95d29cacf"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 135260,
-      "sha256": "8ad8e923b381bf0adb32159abcc6c445d74c82438ac85ac72d41639b3a23a237"
+      "sha256": "2be409f016479d5cc2c624095e88862627c09c1c73f46f5893482e5b74ec421c",
+      "size": 135459
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 94111,
-      "sha256": "fa0b91f3b378a2aa6a2917f2ffa03af54ed462648107b1ff33cf3ca2df2591fe"
+      "sha256": "ea32a5c68efcfccff64d72a9baccf64d0d268e23e98bb8d0dcfeff647b246257",
+      "size": 94592
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -19693,6 +19693,14 @@
     "assets/actors/player_v22/fallen_forged_trim_rough.png.import": {
       "sha256": "7d3a24c405e31aabbaa7a68506f50b9196302523fbc5f16f5b1b642486b7e709",
       "size": 830
+    },
+    "world/story_gate_detail_v116.gd": {
+      "sha256": "828ff46aa0eae7b425c156ce1f2f943529a09bcf973945373664aa1337244513",
+      "size": 2596
+    },
+    "tests/story_raised_gate_v116.gd": {
+      "sha256": "aecabe8b20729a46ff2298606026e7bfc7d39a26afa342ce5fd0e34fccccfaf0",
+      "size": 3323
     }
   }
 }
