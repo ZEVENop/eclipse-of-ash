@@ -17,6 +17,9 @@ var trail_cells: Dictionary = {}
 var outer_trail_meshes: Array[MeshInstance3D] = []
 var prepared_outer_paths: Array[PackedVector2Array] = []
 var grade_cells: Dictionary = {}
+var west_road_grade_points:=PackedVector2Array()
+var west_road_grade_heights:=PackedFloat32Array()
+var west_road_grade_cells:Dictionary={}
 var grade_active: bool = false
 var terrain_mesh: MeshInstance3D
 var terrain_render_sectors:Node3D
@@ -769,7 +772,13 @@ func _compact_controls() -> Array:
 	for side in [-1.0, 1.0]:
 		defs.append([Vector2(realm.path_x(-10) + side * 19, -10), Vector2(side * 49, 3), Vector2(side * 96, 18), Vector2(side * 166, -1), Vector2(side * 267, -12)])
 
-		defs.append([Vector2(realm.path_x(-96) + side * 22, -96), Vector2(side * 48, -94), Vector2(side * 91, -86), Vector2(side * 136, -96), Vector2(side * 181, -139), Vector2(side * 289, -128)])
+		if side<0.:
+			# The former west centerline intersected the Goblin Den's real
+			# SolidLairRock near (-146,-109). The cave remains solid and
+			# accessible via its existing spur; make a north-side bend.
+			defs.append([Vector2(realm.path_x(-96)-22.,-96.),Vector2(-48,-94),Vector2(-91,-86),Vector2(-136,-96),Vector2(-150,-97),Vector2(-162,-102),Vector2(-172,-119),Vector2(-181,-139),Vector2(-289,-128)])
+		else:
+			defs.append([Vector2(realm.path_x(-96) + side * 22, -96), Vector2(side * 48, -94), Vector2(side * 91, -86), Vector2(side * 136, -96), Vector2(side * 181, -139), Vector2(side * 289, -128)])
 		defs.append([Vector2(side * 23, 52), Vector2(side * 86, 92), Vector2(side * 155, 140), Vector2(side * 247, 230)])
 
 	defs.append([Vector2(295, 154), Vector2(306, 150), Vector2(310, 145), Vector2(303, 145)])
@@ -790,6 +799,7 @@ func _prepare_outer_grade() -> void :
 
 
 	grade_active = false;grade_cells.clear();prepared_outer_paths.clear()
+	west_road_grade_points.clear();west_road_grade_heights.clear();west_road_grade_cells.clear()
 	for control in _compact_controls():
 		var typed: Array[Vector2] = []
 		for p in control: typed.append(p)
@@ -809,6 +819,21 @@ func _prepare_outer_grade() -> void :
 		for i in range(path.size() - 2, -1, -1):
 			var rise: float = path[i].distance_to(path[i + 1]) * 0.45
 			target[i] = clampf(target[i], target[i + 1] - rise, target[i + 1] + rise)
+		# The western Deep Forest branch is the actual Warden access.
+		# Retain its authored centerline and bounded grade profile rather
+		# than averaging neighboring height deltas across this steep hillside.
+		if path[0].distance_to(Vector2(realm.path_x(-96.)-22.,-96.))<.1:
+			west_road_grade_points=path
+			west_road_grade_heights=target
+			for i in range(path.size()-1):
+				var pa:Vector2=path[i];var pb:Vector2=path[i+1]
+				var lo:=Vector2i(floori(minf(pa.x,pb.x)/10.),floori(minf(pa.y,pb.y)/10.))
+				var hi:=Vector2i(floori(maxf(pa.x,pb.x)/10.),floori(maxf(pa.y,pb.y)/10.))
+				for ix in range(lo.x,hi.x+1):
+					for iz in range(lo.y,hi.y+1):
+						var key:=Vector2i(ix,iz)
+						if not west_road_grade_cells.has(key):west_road_grade_cells[key]=[]
+						west_road_grade_cells[key].append(i)
 		for i in range(path.size()):
 			var p: Vector2 = path[i]
 			var fade: float = smoothstep(0.0, 4.0, float(i)) * smoothstep(0.0, 4.0, float(path.size() - 1 - i))
@@ -852,7 +877,38 @@ func adjust_outer_height(x: float, z: float, base: float) -> float:
 				var w: float = pow(1.0 - dist / 16.0, 3.0) * float(g.fade)
 				weighted += float(g.dy) * w;amount += w
 				strength = maxf(strength, (1.0 - smoothstep(5.0, 16.0, dist)) * float(g.fade))
-	return base + weighted / amount * strength if amount > 0.0001 else base
+	return base+weighted/amount*strength if amount>.0001 else base
+
+# Apply the exact west profile after the base ravine/arena grading so a
+# dry riverbank does not recreate the steep wall across the existing road.
+# Restrict it to the actual road corridor, and never alter the river bed.
+func finalize_west_road_grade(x:float,z:float,base:float)->float:
+	if not grade_active or west_road_grade_cells.is_empty() or x>=-15. or x<-312. or z<-185. or z>-65.:return base
+	# Preserve water bed itself, including shallow banks below river level.
+	# Dry raised bank may lie inside the broad ravine ratio without being
+	# submerged; retaining its old steep step makes the road one-way.
+	var dry:float=smoothstep(realm.HELIAC_RIVER_LEVEL+.15,realm.HELIAC_RIVER_LEVEL+1.8,base)
+	if dry<=.0:return base
+	var pos:=Vector2(x,z);var cell:=Vector2i(floori(x/10.),floori(z/10.))
+	var best:float=INF;var best_height:float=base;var best_index:float=0.
+	for dx in range(-3,4):
+		for dz in range(-3,4):
+			for i in west_road_grade_cells.get(cell+Vector2i(dx,dz),[]):
+				var a:Vector2=west_road_grade_points[i]
+				var b:Vector2=west_road_grade_points[i+1]
+				var ab:Vector2=b-a
+				var t:float=clampf((pos-a).dot(ab)/maxf(.0001,ab.length_squared()),0.,1.)
+				var dd:float=pos.distance_to(a+ab*t)
+				if dd<best:
+					best=dd;best_height=lerpf(west_road_grade_heights[i],west_road_grade_heights[i+1],t);best_index=float(i)+t
+	if best>=20.:return base
+	var fade:float=smoothstep(0.,4.,best_index)*smoothstep(0.,4.,float(west_road_grade_points.size()-1)-best_index)
+	# Preserve the inner dragon lair pads away from the branch.
+	var protection:float=1.
+	for center in realm.LAIR_PADS:
+		protection=minf(protection,smoothstep(25.,34.,pos.distance_to(center)))
+	return lerpf(base,maxf(best_height,realm.HELIAC_RIVER_LEVEL+.35),(1.-smoothstep(9.,20.,best))*fade*dry*protection)
+
 
 func _build_compact_paths() -> void :
 
@@ -861,6 +917,17 @@ func _build_compact_paths() -> void :
 	_record_path(main)
 	for i in range(prepared_outer_paths.size()):
 		_poly_trail(prepared_outer_paths[i], 2.15 if i == 1 else (2.0 if i == 0 else 1.75))
+	# Both Deep Forest side roads historically started 22m away from the
+	# main bridge road. The real terrain at z=-96 is dry and walkable
+	# (native ray/grade and physical route checks), but their map components
+	# were disconnected. Drape two actual entrance tracks over the existing
+	# ground: no new collider, embankment, cliff cut or terrain deformation.
+	for side in [-1.0,1.0]:
+		var link:=PackedVector2Array()
+		for i in range(45):
+			link.append(Vector2(realm.path_x(-96.)+side*22.*float(i)/44.,-96.))
+		_poly_trail(link,1.75)
+
 
 
 func _outer_grove(center: Vector2, size: Vector2, count: int) -> void :

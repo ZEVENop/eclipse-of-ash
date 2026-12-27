@@ -472,6 +472,7 @@ func original_height(x: float, z: float) -> float:
 		var so: float = (1.0 - smoothstep(-92.0, -85.0, z)) * smoothstep(-99.0, -95.0, z)
 		y = lerpf(y, road_y(z), landing_weight * maxf(an, so))
 	y = _bypass_grade(x, z, y)
+	if is_instance_valid(terrain_fill):y=terrain_fill.finalize_west_road_grade(x,z,y)
 	return y
 
 func lake_basin_radius(x: float, z: float, basin: Vector4) -> float:

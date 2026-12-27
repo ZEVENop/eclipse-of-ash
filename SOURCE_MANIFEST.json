@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C42-Royal-Iron-Sigil",
-  "native_regressions": "97/97 native; separate actual guided physical seal pickup and native GL art; prior real scout/warrior/watcher/undead/guardian tests, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C43-Warden-Connected-Physical-Road",
+  "native_regressions": "98/98 native; separate actual continuous mounted Warden route and real boss defeat; prior physical campaign milestones, handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 5244,
-      "sha256": "feb474f02aba98d625014ba4baab23937119d982389704c636b07ce37406cb77"
+      "size": 5567,
+      "sha256": "d2245f230093c07105b84fd80adcb07cc147e77e54f981ccc454f52a3e67d48b"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19119,8 +19119,8 @@
       "sha256": "1ff0ed8d7bbf55f9dbcaa77b0294f90282cfd3c4d06b6d52549484c74e7b3d16"
     },
     "world/eclipse_arenas.gd": {
-      "size": 17370,
-      "sha256": "3c9c8e89eebb80d5f55c0fa441f1285889ead041350ba9aafd8a648a1bdfa47d"
+      "size": 17757,
+      "sha256": "157fdb3a7c7ba9ff33195344f5c108c83a8fc7ed12b9e6880d109e2032f80515"
     },
     "world/eclipse_arenas.gd.uid": {
       "size": 20,
@@ -19259,8 +19259,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 52881,
-      "sha256": "b16c7f5e06ded3d8557f3eca09b3106b23a45a201db75d1af21fe738f3ce0db4"
+      "size": 56640,
+      "sha256": "8de724c1a01ff9af7eac014fc76afbef9a1a8576604f0ea42cf69988f468840e"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 92219,
-      "sha256": "e579769884285860757e3fc0030fa14329353c0ba0da935aa6bc67697e11cfc7"
+      "size": 92302,
+      "sha256": "5cc2bdb6ec38384dbe26e354b35701c4c97c110d3bceecdcb928dbd43ef48eac"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -19477,6 +19477,10 @@
     "assets/world/royal_iron_sigil_v91_roster_eclipse_crown_Demon royal blackened gold texture.png.import": {
       "size": 1041,
       "sha256": "a6a02033c95ba3efb5e315b427e5ae8d59caa22680f72ed86c1f074f2220c559"
+    },
+    "tests/story_boss_road_connectivity_v93.gd": {
+      "size": 4761,
+      "sha256": "554d8f73a3cfc81378d78d2b5721a044e47e2f4a3bced9946d92144e6e78d7da"
     }
   }
 }

@@ -33,6 +33,13 @@ func build(owner:Node3D)->void:
 		centers.append(_ground_pos(base))
 	for i in range(3):
 		_build_arena(i)
+	# These are the actual visible lair access tracks. Register their exact
+	# centerlines only after all original arena placements have completed,
+	# so the map can guide players through the real open approaches.
+	for arena in arenas:
+		var line:=PackedVector2Array()
+		for point in arena.approach:line.append(Vector2(point.x,point.z))
+		if line.size()>1:realm.district_paths.append(line)
 	set_process(true)
 
 func boss_points()->Array[Vector3]:
