@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C46-Ashen-Refuge",
-  "native_regressions": "102/102 native; actual physical refuge route and rest, persisted Continue and real Soul Reaper defeat; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C47-South-Landing-Endgame",
+  "native_regressions": "103/103 native; actual physical forward and reverse route, real Demon King all phases and final Freedom ending; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 6457,
-      "sha256": "eb2f8a784527b7987e91b36f23139629594457c55796df65f70c99194c233c21"
+      "size": 6715,
+      "sha256": "36835337cead4bc667bb6ee848d100e72036db20176eb5b2d941c296b6e6fef7"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -18983,8 +18983,8 @@
       "sha256": "5c71537f5ef5cc78a8dfe6c0611248b915b79748107c55fe0501a0f87c91fecb"
     },
     "world/bridge_water_v14.gd": {
-      "size": 14172,
-      "sha256": "930d91ccbc5be3f36c1a1a27578bcd87fbdd50b0ca4041c6e3e95448773ffb8d"
+      "size": 16042,
+      "sha256": "070424685e4cf5aa201cd18fdb05d80ed0d8b56f7622cc8379f736b359a33fbd"
     },
     "world/broom_pose.gd": {
       "size": 2805,
@@ -19497,6 +19497,10 @@
     "tests/story_demon_refuge_v97.gd": {
       "size": 3525,
       "sha256": "a5d67511e4164d0a1d74c9dc4295fb556bad9d7588a314b9580e10d1722cdad0"
+    },
+    "tests/story_south_landing_v98.gd": {
+      "size": 2425,
+      "sha256": "5bbc86b9485cb32f075914863073bbe700a87c58e3a2417a26887d154321e3cb"
     }
   }
 }

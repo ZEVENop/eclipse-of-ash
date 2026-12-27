@@ -215,6 +215,45 @@ func _make_road(title: String, route: Array[Vector3], half: float, start_open: i
 	_batch(group, posts, masonry, "MasonryRailPosts")
 	_batch(group, piers, masonry, "GroundAnchoredSupportingPiers")
 	bridge_stats[title] = {"segments": route.size() - 1, "rail_segments": rail_count, "piers": pier_count, "slabs": tile_count}
+	if title=="CastleColossiDescent":_build_southern_landing(group,route,half)
+
+func _build_southern_landing(group:Node3D,route:Array[Vector3],half:float)->void:
+	# The old deck ended with a 30cm step up when approached from the
+	# southern earth trail. Build a real continuous stone apron, matching
+	# its exact last cross section and conforming to underlying terrain
+	# at its far lip. The original parapets, piers and route are unchanged.
+	var end:int=route.size()-1
+	var forward:Vector3=route[end]-route[end-1]
+	forward.y=0.;forward=forward.normalized()
+	var axis:Vector3=_side(route,end)
+	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var length:float=4.0
+	var cols:int=8
+	var rows:int=8
+	var grid:Array[PackedVector3Array]=[]
+	for i in range(rows+1):
+		var t:float=float(i)/rows
+		var line:=PackedVector3Array()
+		for j in range(cols+1):
+			var u:float=lerpf(-half,half,float(j)/cols)
+			var start:Vector3=_road_point(route,end,u,.022)
+			var p:Vector3=start+forward*length*t
+			var finish:Vector3=start+forward*length
+			var floor:float=realm.terrain_fill.mesh_height(finish.x,finish.z)+.012
+			p.y=lerpf(start.y,floor,t)
+			# Keep the whole apron above the real floor without creating a
+			# second abrupt lip; the last row exactly meets the earth.
+			p.y=maxf(p.y,realm.terrain_fill.mesh_height(p.x,p.z)+.012) if i>0 else start.y
+			line.append(p)
+		grid.append(line)
+	for i in range(rows):
+		for j in range(cols):
+			_quad(st,grid[i][j],grid[i][j+1],grid[i+1][j+1],grid[i+1][j])
+	var render:=_mesh_instance(st,mortar,"SouthLandingStoneApron",group)
+	var body:=StaticBody3D.new();body.name="SouthLandingApronCollision";body.collision_layer=7;body.collision_mask=0;group.add_child(body)
+	var shape:ConcavePolygonShape3D=render.mesh.create_trimesh_shape();shape.backface_collision=true
+	var c:=CollisionShape3D.new();c.shape=shape;body.add_child(c)
+
 
 func _box_collider(parent: StaticBody3D, dims: Vector3, at: Vector3, yaw: float) -> void :
 	var c: = CollisionShape3D.new()
