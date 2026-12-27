@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C58-Guided-Rune-Ribbon",
-  "native_regressions": "114/114 exact native; actual original skill HP/mana, bridge-constrained visual proof; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C59-Weathered-Story-Scout",
+  "native_regressions": "115/115 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 10012,
-      "sha256": "11bafe3b1e9733ee4fb8e67d7882a065eeb267426510bad04fac8ce87e39a0ff"
+      "size": 10275,
+      "sha256": "22b0b8e08596220a1d52afebf2feae8a0bf3e43520e4007268ffcb6fae83197e"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16939,8 +16939,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 134635,
-      "sha256": "800f1976d3bf6523b59a27d35f6517b82830ead2bd66d6e6448dd1608002a636"
+      "size": 134705,
+      "sha256": "4cd331e50a99fd7e098c45dbef751ea8ea995de7bda342384a62aac17088383f"
     },
     "combat/battle.gd.uid": {
       "size": 19,
@@ -19577,6 +19577,34 @@
     "tests/story_rune_ribbon_v110.gd": {
       "size": 2945,
       "sha256": "72c82e1a669c19899e84e580d55dcb9492d5349422d653f5a65cb25d649a1417"
+    },
+    "combat/story_scout_finish_v111.gd": {
+      "size": 1640,
+      "sha256": "e939cfb276a500663acac2728481bee8f4bf04c87ea869be90f80c08e52b0f26"
+    },
+    "tests/story_scout_finish_v111.gd": {
+      "size": 3272,
+      "sha256": "7faf2eaf5ad1769ea183fc968807856f6feea2e9e3acf15c2bb3d859fed002ba"
+    },
+    "art/scout_weathered_skin_v111.py": {
+      "size": 1823,
+      "sha256": "679e6a9a4faef3bd2f2eb9142716468ea602a22c5ec572476f52bc2657db74fa"
+    },
+    "assets/actors/scout_weathered_skin_v111.png": {
+      "size": 1310245,
+      "sha256": "4c748fc3495a6e66e47e489441d2279433fea53f68f0c1c0c8f10b0da09f80de"
+    },
+    "assets/actors/scout_weathered_skin_v111.png.import": {
+      "size": 822,
+      "sha256": "a421116bfea1bbc0160f9c9552c50cd93c9636dbf69d62210b9dad06f1109ce8"
+    },
+    "assets/actors/scout_skin_pores_v111.png": {
+      "size": 202681,
+      "sha256": "7982ca59bbd2f180f7674c9f1a00058def4ba7c51ecad404e064114c0ec20075"
+    },
+    "assets/actors/scout_skin_pores_v111.png.import": {
+      "size": 810,
+      "sha256": "153e07fd0b6384bff82ed5af384ec657d4c5395041c0900ed36e69f35fd49b7e"
     }
   }
 }

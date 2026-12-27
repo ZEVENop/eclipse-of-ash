@@ -207,6 +207,7 @@ func configure_story_patrol_approach(enabled:bool)->void:
 			if not _legal(candidate) or _safe(candidate):continue
 			home=candidate
 		a.set_meta("guided_scout_route",enabled)
+		preload("res://combat/story_scout_finish_v111.gd").apply(a,enabled)
 		a.home=home;a.position=home;a.base_y=home.y
 	ai_selection_dirty=true
 
