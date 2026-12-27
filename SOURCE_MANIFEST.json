@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C32-Story-Journal",
-  "native_regressions": "88/88 native; actual native GL guided map journal, duels and NPC conversations checked, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C33b-Ivo-Returned-Soldier-and-Physical-Rest-QA",
+  "native_regressions": "89/89 native; actual native GL guided Ivo outfit, map journal, duels and NPC conversations checked, handset not tested",
   "published_files": {
     ".gitignore": {
-      "size": 357,
-      "sha256": "1c7b082c846197cc2674b5ba9dcc54972f98f1f0391f76f3cf05f9df59b10dfd"
+      "size": 348,
+      "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 3665,
-      "sha256": "7c248309e70830efb0bb85006b7b147c209ae334ef15dd92c96622397561392c"
+      "size": 3898,
+      "sha256": "33786bf26ae00b098e1bc435ac589b1052ca1e0bb476c8a6c52264f789689b81"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -1175,12 +1175,12 @@
       "sha256": "680f8db74d04e3782772c5ddb0b9fabef4d6e546f891455c6ba91c9bf4e11a3d"
     },
     "art/story_npc_v22/LICENSE.md": {
-      "size": 1133,
-      "sha256": "501b235c9eefbb4f4b00b4d271987e03bb4c653764ba4ef8890e92c233c06cd0"
+      "size": 1718,
+      "sha256": "530ee7a3a66f576a73f372c6fa88dffd72f7ea35adeccb6d03a11635e0f8ceb1"
     },
     "art/story_npc_v22/build_story_npcs.py": {
-      "size": 23832,
-      "sha256": "d772798e12ec052beafdae63d42f42e703a48587a066299e98276b82cf2ae638"
+      "size": 28470,
+      "sha256": "4875c9c9734c7f5e437756edd4cf7605c9fb87c31b75641af318d8b6390409aa"
     },
     "art/story_npc_v22/female_head.json.gz": {
       "size": 176261,
@@ -13270,6 +13270,14 @@
       "size": 906,
       "sha256": "7a85aa2ec3c4c99389e03501500fe1f8682927446a306da077205e7a7dc215fb"
     },
+    "assets/actors/story_npc_v22/ivo_story.glb": {
+      "size": 2564128,
+      "sha256": "feed1e37e34728f45b9c1951a46b6f97171e9d90c7c3a883ed8d12f4c35cfaee"
+    },
+    "assets/actors/story_npc_v22/ivo_story.glb.import": {
+      "size": 902,
+      "sha256": "dc62ed02ab5b629c531383b352d0811ef51c9da8fdc19ea9198ccc3f31b6722a"
+    },
     "assets/actors/story_npc_v22/mara.glb": {
       "size": 2476284,
       "sha256": "ce88bd6e8455b4846e48ae84a71b536f0417645a62fe91c66f589b1b9df8f849"
@@ -16999,8 +17007,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 127649,
-      "sha256": "78ba61c6554cc2ec6417d4a5c9fdbfeab23c4e1b6c888545bb6b8355f3e8db87"
+      "size": 128888,
+      "sha256": "b9b3b91a0c90090e9b6288b46039cec0231b6b27efc7a77d81d731562da64d9c"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -17698,6 +17706,10 @@
       "size": 1863,
       "sha256": "f56263bd2d8748b526cb0886caaf02e4e9a32188f212ae1bea272291770c2f10"
     },
+    "tests/ivo_soldier_appearance_v82.gd": {
+      "size": 3282,
+      "sha256": "f6a968711c17573291e01f08046e871c3125be2f29bc50d6cc44a057c913d2d3"
+    },
     "tests/kingdom_regression.gd": {
       "size": 3564,
       "sha256": "57e168dd3b27abc8ccb3b74033ccd38dab6eceb380c5008fdb343a4415f34860"
@@ -17975,8 +17987,8 @@
       "sha256": "c296ff0b06b57301dbe6bc5e951384058981061903341d146504d9ff66386960"
     },
     "tests/movement_audio_v09.gd": {
-      "size": 4931,
-      "sha256": "eef433acfa4ead6d959acc4c661f8810e92b79a378210f55ea835897cd2d1289"
+      "size": 5812,
+      "sha256": "86e19fcd21973e80109e718295531534c63f9d0ab8ca5a86ff6b203dfc1ec548"
     },
     "tests/movement_audio_v09.gd.uid": {
       "size": 20,

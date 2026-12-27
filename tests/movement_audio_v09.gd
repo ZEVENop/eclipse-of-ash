@@ -13,6 +13,22 @@ var captured_peak:=0.0
 func _initialize()->void:call_deferred("run")
 func frames(n:int)->void:
 	for i in range(n):await physics_frame
+# A rider at cruise 8.8 m/s takes about 30 physics ticks to coast
+# to rest at 18 m/s². A fixed 20-frame wait can still be moving
+# (the actual body displacement was 2.8 m/s at that checkpoint).
+# Wait for measured physical rest, then test the original silence condition.
+func wait_for_physical_stop(max_frames:int=90)->bool:
+	var settled:=0
+	for i in range(max_frames):
+		await physics_frame
+		var delta:Vector3=game.player_body.get_position_delta()
+		var actual_speed:float=Vector2(delta.x,delta.z).length()*float(Engine.physics_ticks_per_second)
+		if game.grounded and actual_speed<.10 and game.velocity.length()<.10:
+			settled+=1
+		else:settled=0
+		if settled>=6:return true
+	return false
+
 func check(ok:bool,label:String)->void:
 	print(("MOVE_AUDIO_PASS " if ok else "MOVE_AUDIO_FAIL ")+label)
 	if not ok:failures+=1
@@ -80,6 +96,7 @@ func run()->void:
 	await frames(15)
 	check(counts.footstep>feet_before and counts.hoof==hooves_before,"Real walk emits footstep, never hoof")
 	check(foot_peak>.01,"Footstep PCM actually reaches audio mixer, peak %.4f"%foot_peak)
+	check(await wait_for_physical_stop(),"Player physically reaches stable rest after release")
 	var at_rest:int=counts.footstep
 	await frames(35)
 	check(counts.footstep==at_rest,"Stationary player emits no footsteps")
@@ -117,6 +134,7 @@ func run()->void:
 	await frames(20)
 	check(saw_air and counts.hoof>hooves_before,"Mounted jump/landing retains grounded hoof rhythm")
 	check(contact_violations==0,"Every emitted movement cue is grounded and playing")
+	check(await wait_for_physical_stop(),"Horse physically reaches stable rest after release")
 	hooves_before=counts.hoof
 	await frames(35)
 	check(counts.hoof==hooves_before,"Stationary horse emits no hoofbeats")

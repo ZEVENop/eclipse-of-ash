@@ -411,6 +411,7 @@ func start_game(chill: bool, with_intro: bool) -> void :
 	campaign.chill = chill
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not chill and not campaign.survival)
 	if is_instance_valid(realm.terrain_fill):realm.terrain_fill.set_story_stone_realism(campaign.story.guided_start and not chill and not campaign.survival)
+	_set_ivo_story_appearance(campaign.story.guided_start and not chill and not campaign.survival)
 	if chill:
 		ui.boss.hide()
 		ui.boss_health.hide()
@@ -1676,6 +1677,24 @@ func _build_interior_npcs() -> void :
 		NPCPresentation.configure(gnome,"ivo",.82)
 		NPCPresentation.make_label(gnome,"Ivo · Returned soldier",float(gnome.get_meta("npc_portrait_height",.95)))
 
+# The guided narrative uses the same bell keeper, face, stature, quest,
+# location and voice, with the retained worn soldier's coat. Existing
+# Open World/Chill and saves keep the original Ivo outfit.
+func _set_ivo_story_appearance(enabled:bool)->void:
+	if not is_instance_valid(gnome) or not is_instance_valid(gnome.visual):return
+	var path:String=NPCPresentation.model("ivo")
+	if enabled and ResourceLoader.exists("res://assets/actors/story_npc_v22/ivo_story.glb"):
+		path="res://assets/actors/story_npc_v22/ivo_story.glb"
+	if gnome.visual.scene_file_path==path:return
+	var at:Vector3=gnome.position
+	var yaw:float=gnome.rotation.y
+	gnome.remove_child(gnome.visual)
+	gnome.visual.queue_free()
+	gnome.pivots.clear();gnome.base.clear()
+	gnome.configure(path,"npc",100,at,.82)
+	gnome.rotation.y=yaw
+	NPCPresentation.configure(gnome,"ivo",.82)
+
 func _near_door() -> Dictionary:
 	if is_instance_valid(survival) and survival.active: return {}
 	if not interior_kind.is_empty(): return {}
@@ -2255,7 +2274,8 @@ func _npc_focus_camera(id:String,at:Vector3)->void:
 	var selected:=center
 	# Frame a waist/chest-up portrait. Test from the NPC's own eye/chest
 	# level so bars, forge benches and tavern walls don't intercept the shot.
-	var wanted_dist:float=maxf(1.28,height*1.18)
+	var story_ivo:bool=id=="gnome" and campaign.story.guided_start and not campaign.chill and not campaign.survival
+	var wanted_dist:float=maxf(1.06,height*1.15) if story_ivo else maxf(1.28,height*1.18)
 	for angle in [.28,-.28,.58,-.58,1.04,-1.04,1.56,-1.56,PI]:
 		var dir:Vector3=forward.rotated(Vector3.UP,angle)
 		var wanted:=foot+dir*wanted_dist+Vector3.UP*height*.95
@@ -2275,14 +2295,14 @@ func _npc_focus_camera(id:String,at:Vector3)->void:
 		npc_portrait_key.shadow_enabled=false
 		npc_portrait_key.position=Vector3(-.45,.25,.1)
 		npc_camera.add_child(npc_portrait_key)
-	npc_camera.fov=52.0
+	npc_camera.fov=50.0 if story_ivo else 52.0
 	npc_camera.near=.045
 	npc_camera.far=camera.far
 	npc_camera.environment=camera.environment
 	npc_camera.attributes=camera.attributes
 	npc_camera.cull_mask=camera.cull_mask
 	npc_camera.global_position=selected
-	npc_camera.look_at(foot+Vector3.UP*height*.66)
+	npc_camera.look_at(foot+Vector3.UP*height*(.72 if story_ivo else .66))
 	npc_focused_actor=subject
 	npc_actor_yaw=subject.rotation.y
 	var toward:=selected-foot
@@ -2578,6 +2598,7 @@ func _load_checkpoint(in_survival: bool = false) -> void :
 	campaign.load_story(d.get("story", {}) if not in_survival else {})
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not campaign.chill and not in_survival)
 	if is_instance_valid(realm.terrain_fill):realm.terrain_fill.set_story_stone_realism(campaign.story.guided_start and not campaign.chill and not in_survival)
+	_set_ivo_story_appearance(campaign.story.guided_start and not campaign.chill and not in_survival)
 	if not in_survival:battle.restore_story_patrols()
 	for field in ["demon_ignis", "demon_king", "roster_defeats"]:
 		if d.has(field) and field in campaign: campaign.set(field, d[field])

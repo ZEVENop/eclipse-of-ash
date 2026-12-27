@@ -242,7 +242,7 @@ def apron_grid(cx,y0,y1,z0,z1,w0,w1,mat,rows=12,cols=16):
         for i in range(cols):
             k=j*(cols+1)+i;f.append((k,k+1,k+cols+2,k+cols+1))
     return meshpart(v,f,mat)
-def decorate(j,b,role,head):
+def decorate(j,b,role,head,returned_soldier=False):
     r=ROLES[role];G,_=globals_(j['nodes']);names={n.get('name'):i for i,n in enumerate(j['nodes'])}
     chest=G[names['Chest']][:3,3];hip=G[names['Hips']][:3,3]
     _,_,scale=head
@@ -306,6 +306,57 @@ def decorate(j,b,role,head):
                 c=(pos[0]+off*scale,pos[1]+.05*scale,pos[2]-.023*scale)
                 parts.append(ellipsoid(c,(.018*scale,.035*scale,.019*scale),glass,12,10))
         append_skinned(j,b,'StoryNPC_RolePouch','Hips',parts)
+    if role=='ivo' and returned_soldier:
+        # The same elder bell keeper has retained the worn remnants of his
+        # soldier's coat in the guided story. Preserve his original head,
+        # faded blue felt hat, stature, skinning and existing speech clips.
+        cx,cy,cz=chest; hx,hy,hz=hip
+        mantle=tex_role(j,b,'Ivo weathered midnight wool',(.050,.076,.096),'cloth',0,.94)
+        lining=tex_role(j,b,'Ivo old russet leather',(.108,.066,.038),'leather',0,.93)
+        brass_dark=tex_role(j,b,'Ivo tarnished bell bronze',(.25,.16,.070),'metal',.47,.64)
+        seam=tex_role(j,b,'Ivo missing patch red stitches',(.29,.047,.033),'cloth',0,.95)
+        for m in [mantle,lining,seam]:j['materials'][m]['doubleSided']=True
+        # Layered short wool cape curved around the actual chest skeleton.
+        # Irregular scallops and folded hem give it a physical silhouette.
+        v=[];f=[];rings=[(.082,.071,.137),(.14,.120,.103),(.195,.158,.050),(.224,.180,-.020),(.205,.174,-.095)]
+        for k,(rx,rz,yy) in enumerate(rings):
+            for i in range(48):
+                a=2*math.pi*i/48
+                front=max(0,-math.sin(a))
+                fold=(.005+.006*k)*math.sin(a*7+.4*k)+.005*math.sin(a*11-.8*k)
+                drop=(.009*math.sin(a*5+.9)+.008*math.sin(a*9))*k/4
+                v.append((cx+(rx+fold)*scale*math.cos(a),cy+scale*(yy-.025*front+drop),cz+(rz+fold)*scale*math.sin(a)))
+        for k in range(len(rings)-1):
+            for i in range(48):f.append((k*48+i,k*48+(i+1)%48,(k+1)*48+(i+1)%48,(k+1)*48+i))
+        parts=[meshpart(v,f,mantle)]
+        edge=[]
+        for a in np.linspace(math.pi,2*math.pi,37):
+            edge.append((cx+.206*scale*math.cos(a),cy+scale*(-.095-.025*max(0,-math.sin(a))),cz+.176*scale*math.sin(a)-.001*scale))
+        parts.append(strip(edge,.012*scale,lining))
+        # Chest diagonal remnant of a leather carrying harness, not an
+        # ornamental superhero costume. Worn clasp and small stitching.
+        z=cz-.190*scale
+        strap=[(cx-.118*scale,cy+.06*scale,z+.015*scale),(cx-.03*scale,cy-.070*scale,z),(cx+.110*scale,cy-.206*scale,z+.010*scale)]
+        parts.append(strip(strap,.043*scale,lining))
+        parts.append(disk((cx-.061*scale,cy-.027*scale,z-.005*scale),.025*scale,.0024*scale,brass_dark))
+        # The coat patch is missing, but three original red thread ends
+        # remain at the seam. They connect the visible NPC to Mara's clue.
+        for k in range(3):
+            px=cx+.081*scale+k*.013*scale;py=cy-.133*scale+(k%2)*.007*scale
+            parts.append(strip([(px-.005*scale,py-.009*scale,z+.002*scale),(px+.005*scale,py+.007*scale,z+.003*scale)],.0045*scale,seam))
+        append_skinned(j,b,'StoryNPC_Ivo_ReturnedSoldierCoat','Chest',parts)
+        # Worn belt, small pouch, and a physically shaped hand bell. They
+        # move with Hips and do not alter the old animation or ground rig.
+        belt_v,belt_f=loft_equipment(hx,hy,hz,[(.12*scale,.183*scale,.145*scale),(.147*scale,.183*scale,.145*scale)],32)
+        belt_parts=[meshpart(belt_v,belt_f,lining),
+            disk((hx,hy+.133*scale,hz-.148*scale),.028*scale,.003*scale,brass_dark)]
+        pos=(hx+.121*scale,hy+.055*scale,hz-.10*scale)
+        belt_parts.append(ellipsoid(pos,(.060*scale,.077*scale,.042*scale),leather,18,12,.025))
+        bell=(hx-.159*scale,hy+.007*scale,hz-.066*scale)
+        bell_v,bell_f=loft_equipment(bell[0],bell[1],bell[2],[(-.025*scale,.045*scale,.045*scale),(-.012*scale,.038*scale,.038*scale),(.028*scale,.024*scale,.024*scale),(.044*scale,.012*scale,.012*scale)],24)
+        belt_parts.append(meshpart(bell_v,bell_f,brass_dark))
+        belt_parts.append(ellipsoid((bell[0],bell[1]-.027*scale,bell[2]),(.010*scale,.015*scale,.010*scale),brass_dark,12,10))
+        append_skinned(j,b,'StoryNPC_Ivo_BellAndTravelBelt','Hips',belt_parts)
 def add_talk(j,b,role):
     src=next(a for a in j['animations'] if 'idle_neutral' in a['name'].lower())
     # A gentle true skeletal loop based on source breathing/standing motion.
@@ -367,7 +418,18 @@ def compact(j,b):
         align(dst);v['byteOffset']=len(dst);dst.extend(b[start:start+ln]);vv.append(v)
     for v in views:v['bufferView']=mp[v['bufferView']]
     j['bufferViews']=vv;return j,dst
-def build(role):
+def build(role,returned_soldier=False):
+    if returned_soldier:
+        # The guided variant extends the actual shipped (including its
+        # refined normal data) Ivo asset instead of regenerating his body.
+        j,b=glb_read(DEST/'ivo.glb')
+        G,_=globals_(j['nodes']);names={n.get('name'):i for i,n in enumerate(j['nodes'])}
+        h=G[names['Head']][:3,3];end=G[names['Head_end']][:3,3]
+        decorate(j,b,'ivo',(h,end,(end[1]-h[1])/.246),True)
+        j,b=compact(j,b)
+        output=DEST/'ivo_story.glb';glb_write(output,j,b)
+        print(output.name,round(output.stat().st_size/1e6,2),'MB',len(j['animations']),'clips',flush=True)
+        return
     r=ROLES[role];j,b=glb_read(SOURCES/(r['base']+'.glb'))
     root=j['nodes'][j['scenes'][j.get('scene',0)]['nodes'][0]]
     root['scale'][0]*=r['width']
@@ -376,10 +438,11 @@ def build(role):
         if n.get('name','') in ['Sword','SheathedSword','MageStaff','Bow','Shield']:
             n.pop('mesh',None);n.pop('skin',None)
     mat_recolor(j,b,role)
-    head=add_head(j,b,role);decorate(j,b,role,head);add_talk(j,b,role)
+    head=add_head(j,b,role);decorate(j,b,role,head,returned_soldier);add_talk(j,b,role)
     j,b=compact(j,b)
-    glb_write(DEST/(role+'.glb'),j,b)
-    print(role,round((DEST/(role+'.glb')).stat().st_size/1e6,2),'MB',len(j['animations']),'clips',flush=True)
+    output=DEST/(('ivo_story' if returned_soldier else role)+'.glb')
+    glb_write(output,j,b)
+    print(output.name,round(output.stat().st_size/1e6,2),'MB',len(j['animations']),'clips',flush=True)
 if __name__=='__main__':
     DEST.mkdir(exist_ok=True)
-    for role in (sys.argv[1:] or ROLES.keys()):build(role)
+    for role in (sys.argv[1:] or ROLES.keys()):build("ivo",True) if role=="ivo_story" else build(role)

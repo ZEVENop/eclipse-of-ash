@@ -7,3 +7,6 @@ Official CC0 attribution confirmation: https://projects.blender.org/blender/blen
 Downloaded ZIP SHA-256: `811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515`. Extracted only the relevant adult head and eye geometry; female full-body asset cropped to neck/head, male bust cropped below neck in generator. The original Blender sculpture is not distributed in the game.
 
 The original body/rig/skin animations are the project's existing Quaternius CC0 Farmer, Hooded Adventurer and King derivatives, see ../rigged_sources.json. New silhouettes, hair, skin color/shading, garment textures, brows, beards, leather aprons, pouches and medallions are original generated variants specific to this game. No reference-game mesh, texture or character likeness is used.
+
+## Guided-story returned soldier variation
+`ivo_story.glb` extends the actual existing `ivo.glb`: the original head, felt hat, body, skinning, UVs, indices, refined normals and all eight animation clips are unchanged. Two original skinned meshes add a folded midnight-wool remnant coat, leather strap, worn stitches, tarnished belt and a small bell, built by `python art/story_npc_v22/build_story_npcs.py ivo_story` from the project's CC0-derived Ivo model. The unmodified Ivo outfit remains the default for legacy modes. No new third-party art or reference-game content is included.
