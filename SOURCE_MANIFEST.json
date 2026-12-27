@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C49-Bridge-Traffic-Covenant",
-  "native_regressions": "105/105 native; actual both-way bridge traffic and native rail clearance; real NPC testimonies and Covenant epilogue; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C50-Fallen-Ash-Finish",
+  "native_regressions": "106/106 native; actual guided player and menu material finish, original GLB and rig unchanged; native GL day/dusk/night; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 7296,
-      "sha256": "f8b3b58b31e6c5d0e8d868da7eff4e6fc40e63ef7ef2ba61c4dd9918a7e5c71f"
+      "size": 7572,
+      "sha256": "7dd14484e84a769308f3ab419254661e158f0c8bf99728e423386211cf512354"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -31,8 +31,8 @@
       "sha256": "bec7f1fe046e8c7a128744cae27d09a46b3d8349a7e3ecbca7148e81055a2a3a"
     },
     "art/FALLEN_KNIGHT_PROVENANCE.md": {
-      "size": 1159,
-      "sha256": "ebdb0a63d3e3dc85ac032554df8302143fd4eee2f979f0e5d6df94762c478a61"
+      "size": 1876,
+      "sha256": "cbeba9b8207c589a16be73ed692366c8644044c5149dae7716ccf90d3aad2caf"
     },
     "art/HERO_FACE_V22_LICENSE.md": {
       "size": 1114,
@@ -16931,8 +16931,8 @@
       "sha256": "b7091acc2e8e14f31e54bb245bac3e93af8d3ad33242b8cf7d91d6b54eeca9bb"
     },
     "combat/actor.gd": {
-      "size": 11615,
-      "sha256": "d85c03e2f116b8c2d535df6a7fc285b37647c574cbf1e25285296d3603dcf1a5"
+      "size": 11914,
+      "sha256": "40ca1a8044a196050961f35e1635641753665b748878f72a9e67f267f64226c4"
     },
     "combat/actor.gd.uid": {
       "size": 19,
@@ -18495,8 +18495,8 @@
       "sha256": "219c5bcdec88ff323f65efac4ae361f9972a485d285a1bd10eaeb0f8e2bcb1cd"
     },
     "ui/class_preview.gd": {
-      "size": 14475,
-      "sha256": "bfd2ad3d6e17fb346ba57f62816b39e343fdd7999717fd9e9f928635d2472d68"
+      "size": 14569,
+      "sha256": "c14db0ce76bc6bb0221dda11cfb80c8ee70ffe8b4a043f47f70501864bcdc3d9"
     },
     "ui/class_preview.gd.uid": {
       "size": 19,
@@ -19509,6 +19509,22 @@
     "tests/story_bridge_traffic_v100.gd": {
       "size": 3494,
       "sha256": "7fad52c9173d93370929823ea83d4f865f7bfd6ccce4cadb88489c6852196770"
+    },
+    "combat/fallen_finish_v101.gd": {
+      "size": 2120,
+      "sha256": "6cc2c5be2b207ec369d80e28e13ba1bfdd100c4415c4b329ac7e2f9a6157d3c4"
+    },
+    "assets/actors/player_v22/fallen_ash_wool.png": {
+      "size": 312124,
+      "sha256": "53c2121749158ed9cd2ca28b3eb90c484d5cf43e1818ce0d9b5db34c806d5d44"
+    },
+    "assets/actors/player_v22/fallen_ash_wool.png.import": {
+      "size": 803,
+      "sha256": "f43b01684fa9809c4d75e656f95b7cb45011ecadfb64fa73a620583cdddac3cf"
+    },
+    "tests/story_fallen_ash_finish_v101.gd": {
+      "size": 2977,
+      "sha256": "22412307d11e74b1f78d1013e1ab20fae53f2b0379131462dff0ff8a90b2ac3e"
     }
   }
 }

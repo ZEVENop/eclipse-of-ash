@@ -172,7 +172,10 @@ func set_seated_wardrobe(seated: bool) -> void :
 	_update_weapon_visibility(false)
 
 func _apply_appearance(path: String, variant: int) -> void :
-	if path.ends_with("companion_bram.glb"):
+	if has_meta("fallen_ash_finish_materials"):remove_meta("fallen_ash_finish_materials")
+	if path.ends_with("/fallen_knight.glb"):
+		_apply_fallen_materials()
+	elif path.ends_with("companion_bram.glb"):
 
 
 		visual.scale.x *= 1.16
@@ -190,6 +193,9 @@ func _apply_appearance(path: String, variant: int) -> void :
 		visual.scale.x *= [1.05, 0.88, 1.14][variant]
 		_tint_surfaces(Color(0.83, 0.82, 0.95), cloth, hair, false)
 		set_meta("appearance_profile", ["Moon coven elder", "Crimson coven adept", "Forest coven witch"][variant])
+
+func _apply_fallen_materials()->void:
+	set_meta("fallen_ash_finish_materials",preload("res://combat/fallen_finish_v101.gd").apply(visual))
 
 func _tint_surfaces(metal: Color, cloth: Color, hair: Color, bronze: bool) -> void :
 

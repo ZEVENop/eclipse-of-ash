@@ -10,6 +10,7 @@ class PreviewActor extends Node3D:
 	func configure(scene:PackedScene,_body_class:String)->void:
 		visual=scene.instantiate() as Node3D
 		add_child(visual)
+		if _body_class=="fallen_knight":preload("res://combat/fallen_finish_v101.gd").apply(visual)
 		var animations:=visual.find_children("*","AnimationPlayer",true,false)
 		var skeletons:=visual.find_children("*","Skeleton3D",true,false)
 		if not animations.is_empty():animation=animations[0] as AnimationPlayer
