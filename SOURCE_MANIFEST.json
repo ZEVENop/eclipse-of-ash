@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C57-Woven-Interior-Runners",
-  "native_regressions": "113/113 clean exact native repeat; first native engine SIG11 retained; actual woven surfaces and original physical interiors, independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C58-Guided-Rune-Ribbon",
+  "native_regressions": "114/114 exact native; actual original skill HP/mana, bridge-constrained visual proof; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 9673,
-      "sha256": "bd8bab49f53c2b76977f31c40f49596461126ba45c9fa5b3ed96b909794fe5b1"
+      "size": 10012,
+      "sha256": "11bafe3b1e9733ee4fb8e67d7882a065eeb267426510bad04fac8ce87e39a0ff"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16939,8 +16939,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 134218,
-      "sha256": "cb287137dc97aea91eb0738db96299a83e05c1a301035710cec07139ce133c35"
+      "size": 134635,
+      "sha256": "800f1976d3bf6523b59a27d35f6517b82830ead2bd66d6e6448dd1608002a636"
     },
     "combat/battle.gd.uid": {
       "size": 19,
@@ -19569,6 +19569,14 @@
     "art/tavern_woven_runner_v109.py": {
       "size": 2314,
       "sha256": "0cad144a2de4c3cf5d3ae57855407e9f1b956f446e27e77e31ccbd7219cafd53"
+    },
+    "combat/story_rune_fx_v110.gd": {
+      "size": 3458,
+      "sha256": "93ed3c8095259d2dfdc508f488677aba2369dcccc0be8f95575d8c92eeb36489"
+    },
+    "tests/story_rune_ribbon_v110.gd": {
+      "size": 2945,
+      "sha256": "72c82e1a669c19899e84e580d55dcb9492d5349422d653f5a65cb25d649a1417"
     }
   }
 }

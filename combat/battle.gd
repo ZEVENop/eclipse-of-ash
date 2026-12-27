@@ -1613,7 +1613,10 @@ func update(dt: float) -> void :
 func _tick_transient_fx(dt:float)->void:
 	for fx in effects:
 		fx.time-=dt
-		if fx.get("glow",false):
+		if fx.get("guided_rune",false):
+			preload("res://combat/story_rune_fx_v110.gd").animate(fx.node,fx.time)
+			if fx.time<=0.:fx.node.queue_free()
+		elif fx.get("glow",false):
 			var f:float=clampf(fx.time/.18,0.,1.)
 			var c:Color=fx.color;c.a*=pow(f,1.5)*.63
 			fx.node.material_override.albedo_color=c
@@ -1751,7 +1754,10 @@ func skill(index: int) -> bool:
 					damage_enemy(enemy, 58)
 					var drive: Vector3 = enemy.position + delta.normalized() * 1.8
 					if realm.legal_position(drive): enemy.position = drive
-			_ring(pos - Vector3.UP * 0.68, Color(0.15, 1, 0.55))
+			if campaign.story.guided_start and not campaign.chill and not survival_mode:
+				var rune:=preload("res://combat/story_rune_fx_v110.gd").spawn(self,hero.position+Vector3.UP*.075,realm)
+				effects.append({"node":rune,"time":.48,"size":1.0,"guided_rune":true})
+			else:_ring(pos - Vector3.UP * 0.68, Color(0.15, 1, 0.55))
 			hitstop = 0.05
 	return true
 
