@@ -147,6 +147,7 @@ var camera_avoid_choice:=Vector2.ZERO
 var combat_camera_blend:=0.
 var party_camera_blend:=0.
 var beast_camera_blend:=0.
+var story_duel_camera_blend:=0.
 var dodge: = 0.0
 var dodge_direction:=Vector3.FORWARD
 var walk_clock: = 0.0
@@ -1366,7 +1367,7 @@ func _update_camera(dt: float) -> void :
 			if view_weapon.visible:fpp_melee.tick(battle.melee_phase(),battle.melee_mode,riding,velocity.length(),elapsed,battle.guard,battle.ranged_phase(),dt)
 
 	if first_person:
-		party_camera_blend=0.;beast_camera_blend=0.;camera.fov=68.
+		party_camera_blend=0.;beast_camera_blend=0.;story_duel_camera_blend=0.;camera.fov=68.
 		camera_avoid_offset=Vector2.ZERO
 		camera_avoid_choice=Vector2.ZERO
 		if riding:
@@ -1406,15 +1407,22 @@ func _update_camera(dt: float) -> void :
 			beast_view=not target_dir.is_zero_approx() and target_dir.normalized().dot(view_forward)>.12
 	beast_camera_blend=lerpf(beast_camera_blend,1.0 if beast_view else 0.0,1.-exp(-dt*5.2))
 	if riding or swimming or resting or aiming:beast_camera_blend=0.
+	# Close guided-story humanoid duels should show both bodies instead of
+	# burying the opponent directly behind the player's back and cloak.
+	# This does not change input, auto-aim, lock direction or original modes.
+	var story_duel:bool=campaign.story.guided_start and not campaign.chill and not campaign.survival and close_combat and not aiming and not party_view and not beast_view and is_instance_valid(lock_target) and not lock_target.dead and hero.position.distance_to(lock_target.position)<4.6 and not battle._long_ground_beast(lock_target) and not battle._is_dragon(lock_target)
+	story_duel_camera_blend=lerpf(story_duel_camera_blend,1.0 if story_duel else 0.0,1.-exp(-dt*5.2))
+	if riding or swimming or resting or aiming:story_duel_camera_blend=0.
 	var distance:float=4.6 if riding else (2.3 if aiming else lerpf(3.15,2.68,combat_camera_blend))
+	distance=lerpf(distance,2.95,story_duel_camera_blend)
 	distance=lerpf(distance,3.52,beast_camera_blend)
 	distance=lerpf(distance,7.3,party_camera_blend)
-	camera.fov=lerpf(lerpf(68.,70.,beast_camera_blend),74.,party_camera_blend)
-	var shoulder:float=lerpf(lerpf(lerpf(.48,.37,combat_camera_blend),1.18,beast_camera_blend),.20,party_camera_blend)
-	var arm_pivot: = pivot + right * (0.12 if swimming else (0.3 if resting else shoulder)) + Vector3.UP * ((0.58 if resting else 0.12)+.28*beast_camera_blend+.72*party_camera_blend)
+	camera.fov=lerpf(lerpf(lerpf(68.,70.,story_duel_camera_blend),70.,beast_camera_blend),74.,party_camera_blend)
+	var shoulder:float=lerpf(lerpf(lerpf(lerpf(.48,.37,combat_camera_blend),1.30,story_duel_camera_blend),1.18,beast_camera_blend),.20,party_camera_blend)
+	var arm_pivot: = pivot + right * (0.12 if swimming else (0.3 if resting else shoulder)) + Vector3.UP * ((0.58 if resting else 0.12)+.14*story_duel_camera_blend+.28*beast_camera_blend+.72*party_camera_blend)
 	# Clip the new lateral pivot itself before sweeping the boom. The
 	# sphere cast already includes radius; leave clear lateral travel intact.
-	if beast_camera_blend>.02:arm_pivot=_clip_combat_shoulder(pivot,arm_pivot)
+	if beast_camera_blend>.02 or story_duel_camera_blend>.02:arm_pivot=_clip_combat_shoulder(pivot,arm_pivot)
 	arm_pivot += right * sin(elapsed * 38) * battle.shake * 0.07
 	if grounded and velocity.length() > 0.1: arm_pivot.y += sin(elapsed * (11.0 if riding else 7.0)) * 0.022
 	camera_arm.global_position = arm_pivot

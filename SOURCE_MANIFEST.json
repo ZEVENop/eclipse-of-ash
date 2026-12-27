@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C30-Galaxy-Stone",
-  "native_regressions": "86/86 native; actual native GL day/night material and NPC conversations checked, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C31-Duel-Camera",
+  "native_regressions": "87/87 native; actual native GL guided duels and NPC conversations checked, handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 357,
       "sha256": "1c7b082c846197cc2674b5ba9dcc54972f98f1f0391f76f3cf05f9df59b10dfd"
     },
     "README.md": {
-      "size": 3260,
-      "sha256": "02d4a3ee0263ea6428ccab80a63262395b7e7e9f0559432b69ecf97878bd00a2"
+      "size": 3443,
+      "sha256": "c58a641bb7dd096cdd5a8abb736cfb00c873118380ba2600461d5c9c5c0da441"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16999,8 +16999,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 126458,
-      "sha256": "74d0babd1d876f3619d0ad3f48edf5e17631742b8c4afe9352879b25b5216271"
+      "size": 127458,
+      "sha256": "8c7648e99e32c476382e571c26f8ecbf6b6be32bed389e2d19f0a77a5acae3ab"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -18173,6 +18173,10 @@
     "tests/story_campaign_v22.gd": {
       "size": 8762,
       "sha256": "42eb771b3d14ec32ee9c8f4d10f07d59cd44f4f0d0b70a338ff4d13f2d0f058e"
+    },
+    "tests/story_duel_camera_v80.gd": {
+      "size": 4030,
+      "sha256": "c07dc0898d61164916d8215e43a3c43de0c17c87955f07c47d2cdadf42850205"
     },
     "tests/story_intro_v22.gd": {
       "size": 1338,
