@@ -7,6 +7,7 @@ const HALF:=70.0
 const GAPS:=[22.0,-15.0]
 const BRIDGES:=[-35.0,0.0,35.0]
 var active:=false
+var guided_camp_enabled:=false
 var region_name:="Demon Realm"
 var realm:Node3D
 var gate_surface:Node3D
@@ -62,7 +63,10 @@ func legal_position(p:Vector3)->bool:
   if absf(q.y-float(z))<2.8 and not _bridge(q.x):return false
  return true
 func safe_zone(p:Vector3)->bool:
- return contains(p) and Vector2(p.x-entry_point().x,p.z-entry_point().z).length()<11.8
+ if not contains(p):return false
+ if Vector2(p.x-entry_point().x,p.z-entry_point().z).length()<11.8:return true
+ return guided_camp_enabled and Vector2(p.x-camp_point().x,p.z-camp_point().z).length()<4.8
+func camp_point()->Vector3:return _p(-5,15)
 func entry_point()->Vector3:return _p(0,59)
 func return_point()->Vector3:return _p(0,63)
 func boss_point()->Vector3:return _p(0,-48)
@@ -77,13 +81,16 @@ func spawn_points()->Array[Vector3]:
   if enemy_walkable(p) and not safe_zone(p):result.append(p)
  return result
 func get_map_pins()->Array:
- return [{"name":"Return Portal","x":return_point().x,"z":return_point().z,"poi":"portal"},{"name":"Demon King Arena","x":boss_point().x,"z":boss_point().z,"poi":"boss"},{"name":"Ashen Fields","x":CENTER.x-35,"z":CENTER.y+8,"poi":"monster"},{"name":"Obsidian Spires","x":CENTER.x+35,"z":CENTER.y-28,"poi":"monster"},{"name":"Demon Royal City","x":CENTER.x,"z":CENTER.y-35,"poi":"castle"},{"name":"Demon Army Plaza","x":CENTER.x+11,"z":CENTER.y-39,"poi":"city"}]
+ var pins:Array=[{"name":"Return Portal","x":return_point().x,"z":return_point().z,"poi":"portal"},{"name":"Demon King Arena","x":boss_point().x,"z":boss_point().z,"poi":"boss"},{"name":"Ashen Fields","x":CENTER.x-35,"z":CENTER.y+8,"poi":"monster"},{"name":"Obsidian Spires","x":CENTER.x+35,"z":CENTER.y-28,"poi":"monster"},{"name":"Demon Royal City","x":CENTER.x,"z":CENTER.y-35,"poi":"castle"},{"name":"Demon Army Plaza","x":CENTER.x+11,"z":CENTER.y-39,"poi":"city"}]
+ if guided_camp_enabled:pins.append({"name":"Ashen Refuge · Bonfire","x":camp_point().x,"z":camp_point().z,"poi":"shrine"})
+ return pins
 func map_paths()->Array:
  var paths:Array=[]
  for x in BRIDGES:
   paths.append(PackedVector2Array([CENTER+Vector2(x,63),CENTER+Vector2(x,40),CENTER+Vector2(x,8),CENTER+Vector2(x,-29),CENTER+Vector2(x,-48)]))
  for z in [63,40,8,-29]:
   paths.append(PackedVector2Array([CENTER+Vector2(-35,z),CENTER+Vector2(0,z),CENTER+Vector2(35,z)]))
+ if guided_camp_enabled:paths.append(PackedVector2Array([CENTER+Vector2(0,15),CENTER+Vector2(-5,15)]))
  return paths
 func surface_pin()->Dictionary:
  return {"name":"Demon Portal · Demon Realm","x":entry_world.x,"z":entry_world.z,"poi":"portal"}

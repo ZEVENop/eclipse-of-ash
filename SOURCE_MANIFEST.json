@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C45-Demon-Checkpoint-Death",
-  "native_regressions": "101/101 native; actual portal route and persisted Continue, real Banshee defeat and authored death animation; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C46-Ashen-Refuge",
+  "native_regressions": "102/102 native; actual physical refuge route and rest, persisted Continue and real Soul Reaper defeat; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 6214,
-      "sha256": "44ba0f1b36bc0c2a27be43aa605cf4f8f799524c650f0c3af78aa69ee35b8dfc"
+      "size": 6457,
+      "sha256": "eb2f8a784527b7987e91b36f23139629594457c55796df65f70c99194c233c21"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 133563,
-      "sha256": "acf087c27d20ef2b97e51d0b4f484b4f00b166ab3a02412afba50d2a485b0f43"
+      "size": 135069,
+      "sha256": "679e13bcc7d0acb92dbd3864e1731d90cd74d87746e534cda2670831ac29637a"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19091,8 +19091,8 @@
       "sha256": "d14c4882f34675fa45f494f7ed53b106cf7f4ce0f26b9271f8075523b0351d09"
     },
     "world/demon_realm_v13.gd": {
-      "size": 25845,
-      "sha256": "261ce50c4c01f97e7f24bd776392b8d694f24f346784e38c823e251f21eb3a48"
+      "size": 26286,
+      "sha256": "039df423dae0f586f4a7ef5c055d1317389327d3f6799b5356c8c355994b0c80"
     },
     "world/dragon_breath.gd": {
       "size": 9619,
@@ -19493,6 +19493,10 @@
     "tests/story_demon_death_pacing_v96.gd": {
       "size": 2488,
       "sha256": "312e4154fc0a9fd0d35a738ded9cc9411935b4f014ae5679f82e783e6a6886a7"
+    },
+    "tests/story_demon_refuge_v97.gd": {
+      "size": 3525,
+      "sha256": "a5d67511e4164d0a1d74c9dc4295fb556bad9d7588a314b9580e10d1722cdad0"
     }
   }
 }

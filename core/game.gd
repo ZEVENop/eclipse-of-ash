@@ -35,6 +35,8 @@ var dark_fortress: Node3D
 var demon_realm: Node3D
 var previous_portal_environment: Environment
 var saved_surface_checkpoint: = Vector3.ZERO
+var saved_demon_checkpoint:=Vector3.INF
+var demon_bonfire:Node3D
 var lairs: Node3D
 var cursed_colossi: Node3D
 var curse_last_stage: = -1
@@ -1195,8 +1197,13 @@ func _physics_process(dt: float) -> void :
 	var merchant: = _nearest_merchant()
 	var near_interaction: = false
 	if _in_demon_realm():
-		near_interaction = demon_realm.near_return(hero.position)
-		hint = "TALK · RETURN TO OBSIDIAN CASTLE" if near_interaction else ("RETURN PORTAL · SAFE" if demon_realm.safe_zone(hero.position) else "DEMON REALM · DANGER")
+		if resting:
+			near_interaction=true;hint="TALK · STAND UP"
+		elif is_instance_valid(_near_bonfire()):
+			near_interaction=true;hint="TALK · REST AT ASHEN REFUGE"
+		else:
+			near_interaction=demon_realm.near_return(hero.position)
+			hint="TALK · RETURN TO OBSIDIAN CASTLE" if near_interaction else ("DEMON REALM · SAFE REFUGE" if demon_realm.safe_zone(hero.position) else "DEMON REALM · DANGER")
 	elif _near_demon_portal():
 		near_interaction = true
 		hint = "TALK · ENTER DEMON REALM"
@@ -1887,12 +1894,18 @@ func _activate_demon_realm(restore_position: Vector3 = Vector3.INF) -> void :
 	var members: int = companions.active_count() if is_instance_valid(companions) else 0
 	var heroes:bool=is_instance_valid(companions) and companions.hero_party
 	if members > 0: companions.dismiss()
+	demon_realm.guided_camp_enabled=campaign.story.guided_start and not campaign.chill and not campaign.survival
 	demon_realm.set_active(true)
+	if demon_realm.guided_camp_enabled and not is_instance_valid(demon_bonfire):
+		demon_bonfire=Bonfire.new()
+		add_child(demon_bonfire)
+		demon_bonfire.build(demon_realm.camp_point(),"ASHEN REFUGE · BONFIRE",demon_realm)
 	previous_portal_environment = camera.environment
 	camera.environment = demon_realm.environment
 	if battle.has_method("enter_demon_realm"): battle.enter_demon_realm(demon_realm)
 	if ui.has_waypoint(): ui.clear_waypoint()
 	var dest: Vector3 = restore_position if restore_position.is_finite() and demon_realm.legal_position(restore_position) else demon_realm.entry_point()
+	saved_demon_checkpoint=dest if demon_realm.guided_camp_enabled and (dest.distance_to(demon_realm.entry_point())<3.5 or dest.distance_to(demon_realm.camp_point())<3.5) else demon_realm.entry_point()
 	_teleport(dest)
 	if members > 0: companions.summon(members,heroes)
 	camera_yaw = 0;smooth_yaw = 0
@@ -1913,6 +1926,11 @@ func _leave_demon_realm() -> void :
 	if members > 0: companions.dismiss()
 	if battle.has_method("leave_demon_realm"): battle.leave_demon_realm()
 	demon_realm.set_active(false)
+	demon_realm.guided_camp_enabled=false
+	if is_instance_valid(demon_bonfire):
+		demon_bonfire.queue_free()
+		demon_bonfire=null
+	saved_demon_checkpoint=Vector3.INF
 	camera.environment = previous_portal_environment
 	lock_target = null;fall_death_timer = 0.0
 	if ui.has_waypoint(): ui.clear_waypoint()
@@ -2044,7 +2062,9 @@ func _respawn_after_fall() -> void :
 		interior_kind = ""
 		interiors.set_active("")
 		for npc in npc_actors: npc.hide()
-	var p: Vector3 = demon_realm.entry_point() if _in_demon_realm() else saved_checkpoint
+	var p:Vector3=saved_checkpoint
+	if _in_demon_realm():
+		p=saved_demon_checkpoint if demon_realm.guided_camp_enabled and saved_demon_checkpoint.is_finite() else demon_realm.entry_point()
 	if p == Vector3.ZERO or not _legal_position(p):
 		p = Vector3(realm.path_x(6), realm.road_y(6), 6)
 	battle.health = battle.max_health
@@ -2062,7 +2082,10 @@ func _respawn_after_fall() -> void :
 	message_timer = 2
 
 func _near_bonfire() -> Node3D:
-	if _in_demon_realm() or not interior_kind.is_empty(): return null
+	if _in_demon_realm():
+		if is_instance_valid(demon_bonfire) and demon_realm.guided_camp_enabled and player_body.position.distance_to(demon_bonfire.position)<3.25:return demon_bonfire
+		return null
+	if not interior_kind.is_empty():return null
 	var near: Node3D
 	var dist: = 3.25
 	for fire in bonfires:
@@ -2182,8 +2205,10 @@ func _debt_navigation()->Dictionary:
 func _interact() -> void :
 	if ui.overlay_open() or (is_instance_valid(npc_dialogue) and npc_dialogue.is_open()): return
 	if _in_demon_realm():
-		if demon_realm.near_return(hero.position): _leave_demon_realm()
-		else: message = "Find the Return Portal to leave the Demon Realm.";message_timer = 2.0
+		if resting:_end_rest()
+		elif is_instance_valid(_near_bonfire()):_rest_at(_near_bonfire())
+		elif demon_realm.near_return(hero.position):_leave_demon_realm()
+		else:message="Find the Return Portal to leave the Demon Realm.";message_timer=2.0
 		return
 	if _near_demon_portal(): _activate_demon_realm();return
 	if resting:
@@ -2616,9 +2641,11 @@ func _save_checkpoint(keep_position:bool=false) -> void :
 	if is_instance_valid(sky_waygates) and sky_waygates.is_visiting():keep_position=true
 	var p: Vector3 = interiors.exit_spawn(interior_kind) if not interior_kind.is_empty() else (saved_checkpoint if swimming else hero.position)
 	if keep_position:
-		p=demon_realm.entry_point() if _in_demon_realm() else saved_checkpoint
+		if _in_demon_realm():p=saved_demon_checkpoint if demon_realm.guided_camp_enabled and saved_demon_checkpoint.is_finite() else demon_realm.entry_point()
+		else:p=saved_checkpoint
 	else:
 		saved_checkpoint = Vector3(p.x, _floor_y(p), p.z)
+		if _in_demon_realm() and demon_realm.guided_camp_enabled:saved_demon_checkpoint=saved_checkpoint
 	var in_survival: bool = is_instance_valid(survival) and survival.active
 	var f: = FileAccess.open("user://eclipse_survival.save" if in_survival else "user://eclipse_blade.save", FileAccess.WRITE)
 	if not f: return
