@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C35-Story-NPC-Voice-Jaw",
-  "native_regressions": "91/91 native; actual native GL voice-driven four NPC jaw response and prior guided gameplay checked, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C38-Campfire-Portrait-Walkthrough",
+  "native_regressions": "93/93 native; separate actual physical opening walkthrough and native GL campfire, portraits and prior gameplay checked, handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 4230,
-      "sha256": "330b25e48fb0e05bc922dee56c0fadf84a4a4699ef882a7bf8a6c3b1df260ed4"
+      "size": 4563,
+      "sha256": "5f1e1df3265b7eaa4a4e333a6819f6031d810b445e99268adda9911abea354bf"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 129033,
-      "sha256": "3543bd0eb56bb60b15cb62d287ffc30649bcfbb9cc20e9d89291ebb2674f2227"
+      "size": 130474,
+      "sha256": "642bc89639cf4d290d0b2496f9cef46f89f78ed7c9ea6619a6917857c09b0ddb"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -17241,6 +17241,10 @@
     "tests/camera_quadruped_v23.gd": {
       "size": 1995,
       "sha256": "1ccc5df74e497daea8d54e407ac4af0dea2f54f8c5eee5a5994fac321b7a892d"
+    },
+    "tests/campfire_flame_v86.gd": {
+      "size": 2842,
+      "sha256": "ec2081c13b929a68a4f04a7ad8e189afc2cd4d799ee39065b0ba03305345e09f"
     },
     "tests/capture_native_flight_v51.gd": {
       "size": 1874,
@@ -17641,6 +17645,10 @@
     "tests/guard_models_visual_v08.gd.uid": {
       "size": 20,
       "sha256": "7168471243c456afa5bda82bb62cf32383940459fe625e96c02b5fceb596309f"
+    },
+    "tests/guided_mission_walkthrough_v85.gd": {
+      "size": 6615,
+      "sha256": "417f9fab9e874b384dcce329a66532b55f8530caee74a82022d6a334ffc65950"
     },
     "tests/guided_story_lighting_v77.gd": {
       "size": 1864,
@@ -18217,6 +18225,10 @@
     "tests/story_journal_v81.gd": {
       "size": 2982,
       "sha256": "e56c755e3021ae121176b5e6f445cdf47a60e91fe08eb484e48e16cc7d2cf38e"
+    },
+    "tests/story_portrait_lighting_v87.gd": {
+      "size": 3497,
+      "sha256": "f3226b5c09786ba63cc8e8fffd386f5a34737c1a405a2eeb7d4066e8bd4c1a84"
     },
     "tests/story_road_profile_v79.gd": {
       "size": 2551,
@@ -18963,8 +18975,8 @@
       "sha256": "da3f5e7e3aa519aef1b6de75072b28b15403bbbe6294befe04069fea8059d421"
     },
     "world/bonfire.gd": {
-      "size": 7133,
-      "sha256": "62b2b2c95c3100f608a2070abea9d95d1caf078d099dbe52d2f3e3d2db561489"
+      "size": 10269,
+      "sha256": "c0c15b122c2aa52c281bbe115a6bf22483a7340177c9028ddff11ba4ce818363"
     },
     "world/bonfire.gd.uid": {
       "size": 19,

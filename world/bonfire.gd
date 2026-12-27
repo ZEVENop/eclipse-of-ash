@@ -27,6 +27,61 @@ void fragment(){
  ALPHA=clamp((flicker-0.19)*1.4,0.12,0.94)*(1.0-smoothstep(0.62,1.0,h));
 }
 """
+# Crossed, feathered flame ribbons: the original seven existing draw
+# submissions, no screen-space textures, and two procedural noise reads.
+# Unlike a uniformly glowing cone, the silhouette dissolves into air.
+const LIVING_FLAME_SHADER="""shader_type spatial;
+render_mode unshaded,cull_disabled,blend_mix,depth_draw_never;
+uniform float seed=0.0;
+float hash(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
+float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+void fragment(){
+ float h=1.0-UV.y;
+ float n=noise2(vec2(UV.x*6.0+seed,h*4.8-TIME*3.0));
+ float m=noise2(vec2(UV.x*13.0-seed,h*9.2-TIME*5.2));
+ float sway=(n-.5)*.19*h+sin(TIME*2.0+seed+h*6.0)*.065*h;
+ float width=(.43-.37*pow(h,.78))*(.72+.35*n);
+ float edge=abs(UV.x-.5-sway);
+ float silhouette=1.0-smoothstep(width*.60,width,edge);
+ float broken_tip=1.0-smoothstep(.64,.99,h+(n-.5)*.24);
+ float body=silhouette*broken_tip*smoothstep(0.,.10,h);
+ float energy=smoothstep(.22,.78,n*.68+m*.32);
+ float heat=(1.0-smoothstep(.0,.46,h))*0.62+(1.0-smoothstep(width*.18,width*.72,edge))*.38;
+ vec3 ember=vec3(.97,.075,.007);
+ vec3 orange=vec3(1.0,.36,.025);
+ vec3 gold=vec3(1.0,.81,.26);
+ vec3 pale=vec3(1.0,.96,.66);
+ vec3 clr=mix(ember,orange,energy);
+ clr=mix(clr,gold,clamp(heat,0.,1.));
+ clr=mix(clr,pale,smoothstep(.66,1.0,heat)*energy*.62);
+ ALBEDO=clr;EMISSION=clr*.42;
+ ALPHA=body*(.50+.43*energy);
+}
+"""
+var flame_profiles:Array[Dictionary]=[]
+var living_flame_enabled:=true
+
+func _ribbon_mesh(width:float,height:float)->ArrayMesh:
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for angle:float in [0.,PI*.5]:
+		var axis:=Vector3(cos(angle),0.,sin(angle))*width*.5
+		var floor:=Vector3.DOWN*height*.5
+		var roof:=Vector3.UP*height*.5
+		var points:Array[Vector3]=[floor-axis,floor+axis,roof+axis,roof-axis]
+		var tex:Array[Vector2]=[Vector2(0,1),Vector2(1,1),Vector2(1,0),Vector2(0,0)]
+		for i:int in [0,1,2,0,2,3]:
+			st.set_uv(tex[i]);st.add_vertex(points[i])
+	st.generate_normals()
+	return st.commit()
+
+func set_living_flame(enabled:bool)->void:
+	living_flame_enabled=enabled
+	for rec:Dictionary in flame_profiles:
+		var node:MeshInstance3D=rec.node
+		node.mesh=rec.ribbon if enabled else rec.cone
+		node.material_override=rec.living if enabled else rec.original
+
 func build(at:Vector3,title:String,realm:Node3D=null)->void:
 	position=at
 	var rocks:=StandardMaterial3D.new()
@@ -34,8 +89,15 @@ func build(at:Vector3,title:String,realm:Node3D=null)->void:
 	rocks.roughness=.95
 	if ResourceLoader.exists("res://assets/sky/rock.jpg"):rocks.albedo_texture=load("res://assets/sky/rock.jpg")
 	var wood:=StandardMaterial3D.new()
-	wood.albedo_color=Color(.19,.11,.07)
-	wood.roughness=.92
+	wood.albedo_color=Color(.48,.34,.23)
+	wood.albedo_texture=preload("res://assets/world/forest_bark_v31.jpg")
+	wood.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	wood.roughness=.94
+	# Reuse the exact licensed forest bark rather than smooth brown
+	# toy cylinders. The stacked fuel is charred, the seats remain timber.
+	var charred:StandardMaterial3D=wood.duplicate()
+	charred.albedo_color=Color(.16,.12,.095)
+	charred.roughness=.97
 	var iron:=StandardMaterial3D.new()
 	iron.albedo_color=Color(.28,.31,.35)
 	iron.metallic=.83
@@ -84,10 +146,12 @@ func build(at:Vector3,title:String,realm:Node3D=null)->void:
 		log.bottom_radius=.13
 		log.height=.91
 		log.radial_segments=8
-		var r:=_mesh(log,wood,Vector3(0,.16+float(i%2)*.12,0))
+		var r:=_mesh(log,charred,Vector3(0,.16+float(i%2)*.12,0))
 		r.rotation=Vector3(PI/2,a,.07)
 	var fire_shader:=Shader.new()
 	fire_shader.code=FLAME_SHADER
+	var living_shader:=Shader.new()
+	living_shader.code=LIVING_FLAME_SHADER
 	for i in range(7):
 		var a:=float(i)*2.4
 		var g:=CylinderMesh.new()
@@ -100,6 +164,11 @@ func build(at:Vector3,title:String,realm:Node3D=null)->void:
 		m.set_shader_parameter("seed",float(i)*2.72)
 		var f:=_mesh(g,m,Vector3(cos(a)*.2,.44+g.height*.24,sin(a)*.2))
 		flame_nodes.append(f)
+		var living:=ShaderMaterial.new();living.shader=living_shader
+		living.set_shader_parameter("seed",float(i)*2.72)
+		var ribbon:=_ribbon_mesh(.36+.035*float(i%3),g.height*1.12)
+		flame_profiles.append({"node":f,"cone":g,"original":m,"ribbon":ribbon,"living":living})
+	set_living_flame(true)
 	var blade:=BoxMesh.new()
 	blade.size=Vector3(.10,1.03,.04)
 	var sword:=_mesh(blade,iron,Vector3(.10,.83,.04))

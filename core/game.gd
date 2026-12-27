@@ -57,6 +57,7 @@ var npc_previous_weapon:bool=false
 var npc_previous_fpp:bool=false
 var npc_previous_horse:bool=false
 var npc_portrait_key:OmniLight3D
+var npc_portrait_rim:OmniLight3D
 var creator_build: = false
 var creator_editor: Node3D
 var hoof_dust: GPUParticles3D
@@ -2276,8 +2277,9 @@ func _npc_focus_camera(id:String,at:Vector3)->void:
 	var selected:=center
 	# Frame a waist/chest-up portrait. Test from the NPC's own eye/chest
 	# level so bars, forge benches and tavern walls don't intercept the shot.
-	var story_ivo:bool=id=="gnome" and campaign.story.guided_start and not campaign.chill and not campaign.survival
-	var wanted_dist:float=maxf(1.06,height*1.15) if story_ivo else maxf(1.28,height*1.18)
+	var story_portrait:bool=campaign.story.guided_start and not campaign.chill and not campaign.survival
+	var story_ivo:bool=id=="gnome" and story_portrait
+	var wanted_dist:float=maxf(1.06,height*1.15) if story_ivo else (maxf(1.20,height*1.08) if story_portrait else maxf(1.28,height*1.18))
 	for angle in [.28,-.28,.58,-.58,1.04,-1.04,1.56,-1.56,PI]:
 		var dir:Vector3=forward.rotated(Vector3.UP,angle)
 		var wanted:=foot+dir*wanted_dist+Vector3.UP*height*.95
@@ -2297,14 +2299,20 @@ func _npc_focus_camera(id:String,at:Vector3)->void:
 		npc_portrait_key.shadow_enabled=false
 		npc_portrait_key.position=Vector3(-.45,.25,.1)
 		npc_camera.add_child(npc_portrait_key)
-	npc_camera.fov=50.0 if story_ivo else 52.0
+		npc_portrait_rim=OmniLight3D.new()
+		npc_portrait_rim.name="StoryPortraitRim"
+		npc_portrait_rim.shadow_enabled=false
+		npc_camera.add_child(npc_portrait_rim)
+		npc_portrait_rim.hide()
+	npc_camera.fov=50.0 if story_ivo else (48.0 if story_portrait else 52.0)
 	npc_camera.near=.045
 	npc_camera.far=camera.far
 	npc_camera.environment=camera.environment
 	npc_camera.attributes=camera.attributes
 	npc_camera.cull_mask=camera.cull_mask
 	npc_camera.global_position=selected
-	npc_camera.look_at(foot+Vector3.UP*height*(.72 if story_ivo else .66))
+	npc_camera.look_at(foot+Vector3.UP*height*(.72 if story_portrait else .66))
+	_set_story_portrait_lighting(campaign.story.guided_start and not campaign.chill and not campaign.survival,selected.distance_to(foot+Vector3.UP*height*.72))
 	npc_focused_actor=subject
 	npc_actor_yaw=subject.rotation.y
 	var toward:=selected-foot
@@ -2327,6 +2335,22 @@ func _npc_focus_camera(id:String,at:Vector3)->void:
 	if is_instance_valid(npc_portrait_key):npc_portrait_key.show()
 	npc_camera.make_current()
 
+# Portrait-only local lighting; no world/time/sky or gameplay change.
+# The warm side key and restrained neutral-cool backlight give the
+# existing faces and woven clothes a clearer three-dimensional outline.
+func _set_story_portrait_lighting(active:bool,distance:float)->void:
+	if not is_instance_valid(npc_portrait_key):return
+	npc_portrait_key.light_color=Color(1.0,.91,.82) if active else Color(1.0,.86,.74)
+	npc_portrait_key.light_energy=.65 if active else .48
+	npc_portrait_key.omni_range=maxf(2.8,distance+1.0) if active else 4.6
+	npc_portrait_key.position=Vector3(-.70,.42,.10) if active else Vector3(-.45,.25,.1)
+	if is_instance_valid(npc_portrait_rim):
+		npc_portrait_rim.visible=active
+		npc_portrait_rim.light_color=Color(.75,.83,1.0)
+		npc_portrait_rim.light_energy=.23
+		npc_portrait_rim.omni_range=2.5
+		npc_portrait_rim.position=Vector3(.58,.35,-distance-.22)
+
 func _restore_npc_camera()->void:
 	if is_instance_valid(npc_focused_actor):
 		npc_focused_actor.rotation.y=npc_actor_yaw
@@ -2341,6 +2365,7 @@ func _restore_npc_camera()->void:
 		if is_instance_valid(ui.play):ui.play.visible=npc_previous_hud
 	npc_hud_hidden=false
 	if is_instance_valid(npc_portrait_key):npc_portrait_key.hide()
+	if is_instance_valid(npc_portrait_rim):npc_portrait_rim.hide()
 	if is_instance_valid(npc_camera) and npc_camera.current and is_instance_valid(camera):camera.make_current()
 
 func _npc_page(response:String="",voice_id:String="") -> void:
