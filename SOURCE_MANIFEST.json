@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C54-Companion-Skin-Cache-LOD",
-  "native_regressions": "110/110 clean repeated exact native run with no material surface index errors, first exit crash retained; actual four companion mounts and sky/cavalry native GL exact A/B; cache bounded; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C55-Hamlet-Leafy-Ground",
+  "native_regressions": "111/111 exact native; original 35 heights/mesh resources, sky, legacy; actual main GL equal draw/primitives; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 8663,
-      "sha256": "bc550b74c701aa92b0af6aac373577175370cd577b90fb1b38b4dadc328e011a"
+      "size": 9034,
+      "sha256": "348f897e1e3b17f4db341dfd46178f41c95f5729d7bae9a426aa1cfe99e28512"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19259,8 +19259,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 59999,
-      "sha256": "0206b3ec4dd351a4950e4758a246cf570d37032ba080c07ca81ec796437aa819"
+      "size": 60397,
+      "sha256": "f0d668aad83a45aca061781a98f57c013dbd656ceaacd46197dec1bd260ac139"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -19371,8 +19371,8 @@
       "sha256": "1ca3890eb7f6ee5bc37fcb746ebfcee917f00ef51f43acff395508efc3babe0d"
     },
     "world/shaders/terrain_detail_v23.gdshader": {
-      "size": 5921,
-      "sha256": "edadbfb501dc3c5b5a2574623c4102199b2fdb12423c42426c14359b1e9604de"
+      "size": 7125,
+      "sha256": "426a3d624dd535eb8fc355eebd87d4cfc62f344238f443ad12c65fab326e3cba"
     },
     "world/sky_crew_v19.gd": {
       "size": 9757,
@@ -19545,6 +19545,10 @@
     "tests/story_skin_batch_cache_v106.gd": {
       "size": 2781,
       "sha256": "06a3d22af86d286a8588203854bfe14522bff18c4c149a10d97cc69a0c38e5b2"
+    },
+    "tests/story_hamlet_ground_scan_v107.gd": {
+      "size": 2612,
+      "sha256": "15032e54e36fc1894f78343a0062a5dacc0f2ae383dd792f1e8fd58f09b3fd9f"
     }
   }
 }

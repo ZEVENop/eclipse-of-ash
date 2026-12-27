@@ -129,6 +129,9 @@ func build_ground(owner: Node3D) -> void :
 	terrain_material.set_shader_parameter("rocky_ground_tex",load("res://assets/pbr/rocks_ground_02_diff.jpg"))
 	terrain_material.set_shader_parameter("soil_normal",load("res://assets/pbr/forest_ground_04_nor_gl.jpg"))
 	terrain_material.set_shader_parameter("rock_normal",load("res://assets/pbr/rocks_ground_02_nor_gl.jpg"))
+	terrain_material.set_shader_parameter("story_meadow_surface",0.0)
+	terrain_material.set_shader_parameter("hamlet_grass",load("res://assets/pbr/wilderness_v53/leafy_grass_diff_1k.jpg"))
+	terrain_material.set_shader_parameter("hamlet_normal",load("res://assets/pbr/wilderness_v53/leafy_grass_nor_gl_1k.jpg"))
 	_prepare_outer_grade()
 	_build_square_ground()
 
@@ -1104,6 +1107,7 @@ func set_story_stone_realism(enabled:bool)->void:
 	if not enabled:
 		for group in story_meadow_groups:group.node.hide()
 	var amount:float=1.0 if enabled else 0.0
+	if terrain_material:terrain_material.set_shader_parameter("story_meadow_surface",amount)
 	if ascent_road_material:ascent_road_material.set_shader_parameter("story_stone_realism",amount)
 	if ascent_mortar is ShaderMaterial:ascent_mortar.set_shader_parameter("story_stone_realism",amount)
 

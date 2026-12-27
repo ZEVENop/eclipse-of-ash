@@ -5,6 +5,10 @@ uniform sampler2D rocky_ground_tex: source_color,repeat_enable,filter_linear_mip
 uniform sampler2D soil_normal: hint_normal,repeat_enable,filter_linear_mipmap;
 uniform sampler2D rock_normal: hint_normal,repeat_enable,filter_linear_mipmap;
 uniform float detail_gain=1.0;
+// Existing credited CC0 leafy-grass scan, localized to guided hamlet soil.
+uniform sampler2D hamlet_grass: source_color,repeat_enable,filter_linear_mipmap;
+uniform sampler2D hamlet_normal: hint_normal,repeat_enable,filter_linear_mipmap;
+uniform float story_meadow_surface=0.0;
 varying vec4 weights;
 varying vec3 world_pos;
 varying vec3 world_normal;
@@ -79,8 +83,22 @@ void fragment(){
     vec3 moss_rock=mix(vec3(.023,.063,.038),vec3(.065,.145,.075),patch_wave)*(.7+.65*rocky.r);
     terrain=mix(terrain,damp_rock,ravine*exposed*.57+wet*.20);
     terrain=mix(terrain,moss_rock,moss*.73);
+    // The guided village has worn, leaf-strewn turf rather than a flat
+    // saturated green lawn. Reuse existing licensed terrain scans; only
+    // flat small hamlet verges are affected, not paths, cliffs or legacy.
+    float meadow=story_meadow_surface*(1.-smoothstep(22.,42.,abs(world_pos.x)))
+      *smoothstep(-43.,-33.,world_pos.z)*(1.-smoothstep(49.,63.,world_pos.z))
+      *(1.-smoothstep(.08,.43,vertical))*(1.-smoothstep(.10,.65,weights.b));
+    if(meadow>.001){
+     vec3 leafy=texture(hamlet_grass,world_pos.xz*.54).rgb;
+     float clump=.5+.5*sin(world_pos.x*.81+world_pos.z*.28+earth.g*4.)*sin(world_pos.z*.61-world_pos.x*.37+earth.r*3.);
+     float worn=smoothstep(.30,.75,clump*.68+earth.r*.38);
+     vec3 meadow_tone=leafy*mix(vec3(.22,.35,.21),vec3(.30,.28,.22),worn);
+     terrain=mix(terrain,meadow_tone,meadow*(.65+.26*turf_patch));
+    }
     if(detail_gain>.55&&near_detail>.01&&vertical<.95){
-     vec3 mapped=stone>.55?texture(rock_normal,world_pos.xz*.30).rgb:texture(soil_normal,UV*1.7).rgb;
+     vec3 mapped=stone>.55?texture(rock_normal,world_pos.xz*.30).rgb:
+     (meadow>.55?texture(hamlet_normal,world_pos.xz*.54).rgb:texture(soil_normal,UV*1.7).rgb);
      NORMAL_MAP=mix(vec3(.5,.5,1.),mapped,near_detail*(1.-vertical)*.38);
      NORMAL_MAP_DEPTH=1.0;
     }
