@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-v0.22",
-  "native_regressions": "75/75 (73 original suites plus 2 new; updated Ivo identity assertion rerun passed)",
+  "checkpoint": "DebtOfHeaven-Simple-v0.22-AI-budget",
+  "native_regressions": "78/78 native; actual native GL captures verified, handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 148,
       "sha256": "2883a5c6f647fcdb0dc37ad5361ed02e51a9c8b4465872f7708c7d51aebb79a6"
     },
     "README.md": {
-      "size": 2202,
-      "sha256": "2496ac9f9585af3d4797a22b5b1f73015f374025317700aa6345fc174ed2d9ae"
+      "size": 2264,
+      "sha256": "3049c2087d1ba509ecd794563465ef75125ae5034ceda899a4c3d15cbe83980e"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16863,8 +16863,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 128924,
-      "sha256": "6e4099b041ce07b28f91e3ab23fa87acf7973b088a96b2f03ef55582a4b3ad9d"
+      "size": 129312,
+      "sha256": "50239b1bb3f1307eb897b41b499b9185582ea8418a347d9f28bfcec810a85a49"
     },
     "combat/battle.gd.uid": {
       "size": 19,

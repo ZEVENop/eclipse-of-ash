@@ -1231,6 +1231,11 @@ func _refresh_active_ai(sanctuary: bool) -> void :
 		var placed:bool=a.get_meta("creator_actor",false)
 		if (campaign.chill and not placed) or (placed and (a.get_meta("creator_hidden",false) or a.get_meta("creator_edit_hold",false))):continue
 		var dist:float=_planar_distance(a.position,hero.position)
+		# A crowded nearby encounter is not part of the skyline. Ordinary
+		# flyers (e.g. Ash Imp) beyond the combat cap must stay inactive,
+		# not move visibly into the player's melee space. Keep the original
+		# large dragons and designated sky patrols visible/animated.
+		if dist<=32.0 and not _is_dragon(a) and a.kind not in ["winged_knight","witch","warlock","vespera","fiend"]:continue
 		var reach:=85.0
 		if _is_dragon(a) and a.has_meta("flight"):
 			var flight:RefCounted=a.get_meta("flight")

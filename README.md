@@ -8,7 +8,7 @@ Open `project.godot` in **Godot 4.3**, allow the resource import to finish, then
 
 ## Status: The Debt of Heaven — Simple Test 0.22
 
-- Verified all 73 prior native regression suites and both new mission suites against the Simple Test runtime. The NPC identity assertion was updated for Ivo and rerun successfully.
+- Verified 78 native regressions: original 73, two new mission suites, combat AI budget, scheduler, and world/traffic pacing. Nearby over-budget ordinary flyers suspend cleanly while original large skyline creatures retain independent motion.
 - This is an in-development source checkpoint, not a production Android release. Real-device performance and Play Store compatibility testing remain open.
 - New Game opens a guided playable campaign with class selection, NPC conversations, a physical coat-patch quest, GPS, smith reinforcement, and persisted progress. Original world, alternate modes, and existing campaign objectives remain. The separate four-minute The Debt of Heaven cinematic preview is not embedded.
 - Only the normal Android player export preset is included. Production signing keys and private recordings are not included.
