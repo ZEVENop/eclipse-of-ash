@@ -27,6 +27,12 @@ var material_rune:StandardMaterial3D
 var material_floor:StandardMaterial3D
 var material_spire:StandardMaterial3D
 var material_path:StandardMaterial3D
+var ashen_ground_debris:MultiMeshInstance3D
+var ashen_fracture_batch:MeshInstance3D
+var legacy_fractures:Array[MeshInstance3D]=[]
+var ashen_lava_material:ShaderMaterial
+var lava_channels:Array[MeshInstance3D]=[]
+var realm_key_light:DirectionalLight3D
 var basalt_noise:NoiseTexture2D
 var basalt_normal:NoiseTexture2D
 var rng:=RandomNumberGenerator.new()
@@ -222,6 +228,23 @@ func set_active(value:bool)->void:
  if is_instance_valid(pocket):
   pocket.visible=value
   pocket.process_mode=Node.PROCESS_MODE_INHERIT if value else Node.PROCESS_MODE_DISABLED
+  var guided:bool=value and guided_camp_enabled
+  if is_instance_valid(ashen_ground_debris):ashen_ground_debris.visible=guided
+  if is_instance_valid(ashen_fracture_batch):ashen_fracture_batch.visible=guided
+  for crack in legacy_fractures:crack.visible=not guided
+  for channel in lava_channels:channel.material_override=ashen_lava_material if guided else material_lava
+  # Reuse existing licensed scanned textures: neutral charcoal ground
+  # reads as cooled rock against warm lava, not a flat red painted plane.
+  material_floor.albedo_color=Color(.43,.43,.46) if guided else Color(.42,.38,.39)
+  material_spire.albedo_color=Color(.35,.33,.37) if guided else Color(.28,.25,.28)
+  material_spire.vertex_color_use_as_albedo=guided
+  # Neutral ash light reveals worn basalt while the original blood sky
+  # and warm localized lava lights keep their colors. Same light count.
+  environment.ambient_light_color=Color(.58,.61,.70) if guided else Color(.58,.43,.48)
+  environment.ambient_light_energy=.86 if guided else .75
+  if is_instance_valid(realm_key_light):
+   realm_key_light.light_color=Color(.98,.78,.66) if guided else Color(.98,.53,.38)
+   realm_key_light.light_energy=1.08 if guided else 1.05
  if is_instance_valid(city_root):
   city_root.visible=value
   city_root.process_mode=Node.PROCESS_MODE_INHERIT if value else Node.PROCESS_MODE_DISABLED
@@ -272,6 +295,13 @@ func _rock_triangle(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,outward:Vector3
  if (c-a).cross(b-a).dot(outward)<0.:
   var swap:=b;b=c;c=swap
  for v in [a,b,c]:
+  # Original vertices and face collision remain exact. Guided-only
+  # mineral tones on the genuine layered fractured rock emphasize its
+  # foot, strata and weathered crown; legacy ignores these colors.
+  var h:float=clampf(v.y+.5,0.,1.)
+  var pale:float=.78+.16*sin(v.y*18.+v.x*5.+v.z*4.)
+  var tone:float=clampf(pale*lerpf(.73,1.,smoothstep(0.,.62,h)),.52,.98)
+  st.set_color(Color(tone,tone*.985,tone*.96))
   st.set_uv(Vector2(v.x,v.y));st.add_vertex(v)
 func _fractured_rock()->ArrayMesh:
  var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_smooth_group(0)
@@ -337,7 +367,7 @@ func _build_pocket()->void:
  # Exact rock sections separated by 5.6m gaps; molten channels are recessed.
  _floor_strip(-HALF,-17.8);_floor_strip(-12.2,19.2);_floor_strip(24.8,HALF)
  for z in GAPS:
-  _box(pocket,Vector3(0,-1.9,z),Vector3(2*HALF,1.0,5.6),material_lava)
+  lava_channels.append(_box(pocket,Vector3(0,-1.9,z),Vector3(2*HALF,1.0,5.6),material_lava))
   # Low-cost, shadowless localized firelight and hot crack edges.
   for x in [-16.0,16.0]:
    var glow:=OmniLight3D.new();glow.light_color=Color(1,.095,.015);glow.light_energy=1.9;glow.omni_range=16.0;glow.shadow_enabled=false;pocket.add_child(glow);glow.position=Vector3(x,.7,z)
@@ -398,6 +428,7 @@ func _build_pocket()->void:
     var zz:=float(z)+(1 if i%2==0 else -1)*rng.randf_range(4.,7.)
     var crack:=_box(pocket,Vector3(xx,.025,zz),Vector3(.19,.045,rng.randf_range(2.,4.8)),material_rune)
     crack.rotation.y=rng.randf_range(-.7,.7)
+    legacy_fractures.append(crack)
  # Boss arena ring, throne silhouette and flanking monoliths.
  var arena:=TorusMesh.new();arena.inner_radius=10.8;arena.outer_radius=11.1;arena.rings=40;arena.ring_segments=5
  var seal:=MeshInstance3D.new();seal.mesh=arena;seal.material_override=material_rune;pocket.add_child(seal);seal.position=Vector3(0,.15,-48)
@@ -413,12 +444,99 @@ func _build_pocket()->void:
  _portal(gate,"RETURN TO OBSIDIAN CASTLE")
  _label(pocket,Vector3(-8,4.3,49),"DEMON REALM")
  # Floating ash is capped at 48 particles and shadows disabled.
- var crimson:=DirectionalLight3D.new();crimson.rotation_degrees=Vector3(-38,-30,0);crimson.light_color=Color(.98,.53,.38);crimson.light_energy=1.05;crimson.shadow_enabled=false;pocket.add_child(crimson)
+ var crimson:=DirectionalLight3D.new();crimson.rotation_degrees=Vector3(-38,-30,0);crimson.light_color=Color(.98,.53,.38);crimson.light_energy=1.05;crimson.shadow_enabled=false;pocket.add_child(crimson);realm_key_light=crimson
  var ash:=GPUParticles3D.new();ash.amount=48;ash.lifetime=6;ash.visibility_aabb=AABB(Vector3(-36,0,-43),Vector3(72,16,94))
  var proc:=ParticleProcessMaterial.new();proc.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX;proc.emission_box_extents=Vector3(35,7,45);proc.gravity=Vector3(.12,.13,-.05);proc.initial_velocity_min=.05;proc.initial_velocity_max=.3;ash.process_material=proc
  var quad:=QuadMesh.new();quad.size=Vector2(.075,.075)
  var mat:=StandardMaterial3D.new();mat.albedo_color=Color(.84,.29,.15,.66);mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;mat.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED;quad.material=mat;ash.draw_pass_1=quad
  pocket.add_child(ash);ash.position=Vector3(0,7,7)
+ _build_ashen_detail(rock_mesh)
+
+func _build_ashen_detail(rock_mesh:ArrayMesh)->void:
+ # Guided-only surface dressing on the existing plane: one instanced
+ # draw for irregular flattened rock fragments, less than 10 cm tall.
+ # Respect the three bridge road lanes, refuge, patrol spawn clearances,
+ # city, portal and glowing trenches. No new collision or route blocker.
+ var scatter:=RandomNumberGenerator.new();scatter.seed=103480
+ var transforms:Array[Transform3D]=[]
+ var colors:Array[Color]=[]
+ for i in range(84):
+  var side:float=-1. if i%2==0 else 1.
+  var x:float=side*scatter.randf_range(6.1,30.0)
+  var z:float=scatter.randf_range(-30.0,54.0)
+  if absf(z-22.)<4.2 or absf(z+15.)<4.2 or Vector2(x,z).distance_to(Vector2(-5,15))<5.4:continue
+  var center:=Vector2(x,z)
+  if not legal_position(_p(x,z)):continue
+  for j in range(5):
+   var offset:=Vector2(scatter.randf_range(-1.6,1.6),scatter.randf_range(-1.4,1.4))
+   var q:=center+offset
+   if absf(q.x)<4.5 or absf(absf(q.x)-35.)<5.1 or absf(q.y-22.)<3.5 or absf(q.y+15.)<3.5 or q.distance_to(Vector2(-5,15))<5.1:continue
+   var r:float=scatter.randf_range(.12,.48)
+   var h:float=scatter.randf_range(.045,.14)
+   var shape:=Basis(Vector3.UP,scatter.randf()*TAU).scaled(Vector3(r,h,r*scatter.randf_range(.57,1.25)))
+   transforms.append(Transform3D(shape,Vector3(q.x,h*.28,q.y)))
+   var tone:float=scatter.randf_range(.63,1.)
+   colors.append(Color(tone,tone*.96,tone*.92))
+ var mm:=MultiMesh.new();mm.mesh=rock_mesh;mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_colors=true;mm.instance_count=transforms.size()
+ mm.set_meta("authored_transforms",transforms)
+ for i in range(transforms.size()):
+  mm.set_instance_transform(i,transforms[i]);mm.set_instance_color(i,colors[i])
+ ashen_ground_debris=MultiMeshInstance3D.new();ashen_ground_debris.name="AshenGroundFragments";ashen_ground_debris.multimesh=mm
+ var grit:StandardMaterial3D=material_spire.duplicate();grit.albedo_color=Color(.52,.49,.48);grit.vertex_color_use_as_albedo=true;grit.normal_enabled=false;grit.roughness_texture=null;grit.normal_texture=null
+ ashen_ground_debris.material_override=grit;ashen_ground_debris.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ pocket.add_child(ashen_ground_debris);ashen_ground_debris.hide()
+ # Replace the 28 straight thin legacy bars with branching, tapering,
+ # world-space fractures. Hot core and dark cooled edge share one surface;
+ # all are flush visual details above the legal existing ground.
+ var cracks:=SurfaceTool.new();cracks.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for z in GAPS:
+  for side in [-1.,1.]:
+   for i in range(7):
+    var x:float=side*(12.+i*6.)
+    var start:=Vector2(x,float(z)+(1. if i%2==0 else -1.)*scatter.randf_range(3.4,5.2))
+    var direction:=Vector2(scatter.randf_range(-.55,.55),signf(start.y-float(z))).normalized()
+    var prev:=start
+    var count:int=scatter.randi_range(4,7)
+    for seg in range(count):
+     var f:float=1.-float(seg)/count
+     var next:Vector2=prev+direction*scatter.randf_range(.48,1.05)+Vector2(scatter.randf_range(-.30,.30),scatter.randf_range(-.18,.18))
+     _append_ashen_crack(cracks,prev,next,.14*f+.015)
+     if seg==2:
+      var branch:Vector2=next+Vector2(side*scatter.randf_range(.65,1.15),direction.y*.68)
+      _append_ashen_crack(cracks,next,branch,.045)
+     prev=next
+ var cm:=StandardMaterial3D.new();cm.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;cm.vertex_color_use_as_albedo=true;cm.cull_mode=BaseMaterial3D.CULL_DISABLED
+ ashen_fracture_batch=MeshInstance3D.new();ashen_fracture_batch.name="AshenFractureBranches";ashen_fracture_batch.mesh=cracks.commit();ashen_fracture_batch.material_override=cm;ashen_fracture_batch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ pocket.add_child(ashen_fracture_batch);ashen_fracture_batch.hide()
+ # Flowing incandescent channels: stable fractured cooled crust and
+ # slower moving heat variation; no extra particles, lights, or geometry.
+ ashen_lava_material=ShaderMaterial.new()
+ var lava:=Shader.new()
+ lava.code="""shader_type spatial; render_mode unshaded,cull_disabled;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1)),f.x),f.y);}
+ void fragment(){
+ vec2 p=UV*vec2(52.,6.);p.y+=TIME*.16;
+ float v=noise2(p)*.61+noise2(p*2.1)*.28+noise2(p*5.7)*.11;
+ float edge=abs(v-.43); float heat=1.-smoothstep(.018,.13,edge);
+ float core=1.-smoothstep(.006,.045,edge);
+ float pulse=.77+.23*noise2(p*.6+vec2(TIME*.1,0.));
+ vec3 crust=mix(vec3(.032,.018,.022),vec3(.14,.049,.024),smoothstep(.23,.51,v));
+ vec3 molten=mix(vec3(.96,.13,.008),vec3(1.,.64,.065),core)*pulse;
+ ALBEDO=mix(crust,molten,heat);EMISSION=molten*heat*.65;
+ }"""
+ ashen_lava_material.shader=lava
+
+func _append_ashen_crack(st:SurfaceTool,a:Vector2,b:Vector2,width:float)->void:
+ var n:Vector2=(b-a).normalized().orthogonal()
+ var p:Array[Vector2]=[a-n*width,a+n*width,b+n*width*.7,b-n*width*.7]
+ var dark:=Color(.045,.015,.013)
+ for i in [0,1,2,0,2,3]:
+  st.set_color(dark);st.set_normal(Vector3.UP);st.add_vertex(Vector3(p[i].x,.021,p[i].y))
+ var core:float=width*.38
+ p=[a-n*core,a+n*core,b+n*core*.50,b-n*core*.50]
+ for i in [0,1,2,0,2,3]:
+  st.set_color(Color(1.,.16+.28*float(i%2),.016));st.set_normal(Vector3.UP);st.add_vertex(Vector3(p[i].x,.027,p[i].y))
 
 func _build_city()->void:
  # Reuse the game's detailed PBR Gothic masonry assembly. Its meshes are

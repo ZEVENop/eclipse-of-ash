@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C47-South-Landing-Endgame",
-  "native_regressions": "103/103 native; actual physical forward and reverse route, real Demon King all phases and final Freedom ending; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C48-Ashen-Art",
+  "native_regressions": "104/104 native; actual paired native GL, 324 exact fragment transforms, actual refuge rest and Soul Reaper defeat; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 6715,
-      "sha256": "36835337cead4bc667bb6ee848d100e72036db20176eb5b2d941c296b6e6fef7"
+      "size": 7038,
+      "sha256": "9fa14287caeadb26b87826d390ac43011090ec256839951194b1426605912bbc"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19091,8 +19091,8 @@
       "sha256": "d14c4882f34675fa45f494f7ed53b106cf7f4ce0f26b9271f8075523b0351d09"
     },
     "world/demon_realm_v13.gd": {
-      "size": 26286,
-      "sha256": "039df423dae0f586f4a7ef5c055d1317389327d3f6799b5356c8c355994b0c80"
+      "size": 33635,
+      "sha256": "e0cbbf91fd73ab052f1d6848fba157ca6e48368de54b182cbfbcadc736d5d725"
     },
     "world/dragon_breath.gd": {
       "size": 9619,
@@ -19501,6 +19501,10 @@
     "tests/story_south_landing_v98.gd": {
       "size": 2425,
       "sha256": "5bbc86b9485cb32f075914863073bbe700a87c58e3a2417a26887d154321e3cb"
+    },
+    "tests/story_ashen_surface_v99.gd": {
+      "size": 3459,
+      "sha256": "cdfb1901bb372ec395cd5c3e57817731c4d9f31d0e40fedb05286179e2f54fd2"
     }
   }
 }
