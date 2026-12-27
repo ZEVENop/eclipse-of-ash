@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C52-Skinned-Draw-Batching",
-  "native_regressions": "108/108 native; actual native GL sky and palace A/B draw reduction, exact native skin channels and union LODs; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C54-Companion-Skin-Cache-LOD",
+  "native_regressions": "110/110 clean repeated exact native run with no material surface index errors, first exit crash retained; actual four companion mounts and sky/cavalry native GL exact A/B; cache bounded; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 8181,
-      "sha256": "99ed627675a4e3a58cd532e0aa69b620271284bc22eee6fff412befdd6ca8dfd"
+      "size": 8663,
+      "sha256": "bc550b74c701aa92b0af6aac373577175370cd577b90fb1b38b4dadc328e011a"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16979,8 +16979,8 @@
       "sha256": "0e81eece7deb0c98ee874ba1800682395ac6a0c132279cdb2f895d694322b00d"
     },
     "combat/rig_driver.gd": {
-      "size": 42163,
-      "sha256": "fa023abee3f37e4390932a0ae5513b57f71c77ae4fc12d69866a18032dc43f12"
+      "size": 42712,
+      "sha256": "b586e6d25c3c1b11a4b3c5d4bc8f7b4b68f5eb00bd9a9bd65e973b6bca950719"
     },
     "combat/rig_driver.gd.uid": {
       "size": 20,
@@ -19047,8 +19047,8 @@
       "sha256": "a6ebba172539cbee22abc9d05faa34678120fc90177a68019152aed8f29a637b"
     },
     "world/companions.gd": {
-      "size": 21833,
-      "sha256": "76d34c840c6bbaf711e8dfb50de006dd0cd6e34c788fe90f7bd6abf8cd0650ba"
+      "size": 22319,
+      "sha256": "c3d4e82691f3de6fbda371d13e797edc614e9e26dc02ceaae93e90a7564c233a"
     },
     "world/companions.gd.uid": {
       "size": 20,
@@ -19375,8 +19375,8 @@
       "sha256": "edadbfb501dc3c5b5a2574623c4102199b2fdb12423c42426c14359b1e9604de"
     },
     "world/sky_crew_v19.gd": {
-      "size": 9656,
-      "sha256": "fd1f54ad3ea811bbd430b694c509df4542a9f56a1899e403e61aa4ca7f6752da"
+      "size": 9757,
+      "sha256": "7b4c1d21c645634c126a8cbd6c4485c48c40b8b9bfeb8562a38b078ad3f69e0d"
     },
     "world/sky_waygates_v22.gd": {
       "size": 13178,
@@ -19531,12 +19531,20 @@
       "sha256": "d9779d73e8b6084ffd21af17a2c0124bf6de80f54613081fd5568abaa2450e2f"
     },
     "world/skinned_surface_batches_v103.gd": {
-      "size": 6728,
-      "sha256": "6be5e60152c336e97e10e58d032561425516543ea37baa9bf6d8138003bb41aa"
+      "size": 7512,
+      "sha256": "ebc217c375f6ae4b709ae60afc19c05c8758a8c9d9bcf8f17bfe10236743d5a8"
     },
     "tests/story_sky_skin_batches_v103.gd": {
-      "size": 7487,
-      "sha256": "732064f7f37eb288ef73cec1b936332e31b3feb00b13bcf4dd6746f61dc38480"
+      "size": 8697,
+      "sha256": "1dd2163ae4feecb220b5eced3b3d240d57f2344ed05f7ab246b868dd1d3b0e6c"
+    },
+    "tests/story_companion_mount_batches_v104.gd": {
+      "size": 2842,
+      "sha256": "3193aa0a427f842c893c447feecd09d2f259682bd1dbe6024d4e22eb70bb1f63"
+    },
+    "tests/story_skin_batch_cache_v106.gd": {
+      "size": 2781,
+      "sha256": "06a3d22af86d286a8588203854bfe14522bff18c4c149a10d97cc69a0c38e5b2"
     }
   }
 }

@@ -188,6 +188,18 @@ func _capture_dragon_materials()->void:
 # variants reuse the same albedo, emissive textures and native geometry but
 # avoid extra micro-normal/roughness texture lookups that are invisible at
 # distance. Shared original resources are never edited by a single actor.
+# Surface layout mutations must occur only after restoring the authored
+# material tier. A cached surface index belongs to the OLD mesh layout.
+# Call before replacing the mesh, then the next animation update will
+# capture the new surface list from its original full-detail overrides.
+func begin_surface_layout_change()->void:
+    if not _actor_lod_target:return
+    if not _dragon_surface_materials.is_empty():
+        apply_actor_material_lod("high",0.0)
+    _dragon_surface_materials.clear()
+    _dragon_art_tier=""
+    _dragon_lod_next_usec=0
+
 func apply_dragon_material_lod(quality:String,distance:float)->void:
     apply_actor_material_lod(quality,distance)
 

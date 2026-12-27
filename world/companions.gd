@@ -2,6 +2,7 @@ extends Node3D
 ## Allied party, using actual imported skeletons and non-player-blocking
 ## CharacterBody capsules. Follows the player's recorded ground trail.
 const Actor=preload("res://combat/actor.gd")
+const SkinBatch=preload("res://world/skinned_surface_batches_v103.gd")
 const ROSTER:Array[Dictionary]=[
 	{"name":"Aldric","model":"companion_aldric","role":"blade","range":2.2,"damage":12.0},
 	{"name":"Seren","model":"companion_seren","role":"bow","range":10.0,"damage":7.0},
@@ -133,6 +134,9 @@ func _set_mounted(m:Dictionary,on:bool)->void:
 			body.add_child(horse)
 			horse.configure("res://assets/actors/horse_rigged.glb","horse",100,Vector3.ZERO,1.0)
 			m.horse=horse
+			# Exact tack batching on allied mounts only; preserve the original live
+			# rider, collision capsule, joints, animated gait and physical reins.
+			m["horse_tack_batches"]=SkinBatch.prepare(horse.visual,["RiderSaddle","IronChamfron","RiderReins"])
 		m.horse.rotation.y=actor.rotation.y
 		m.horse.show()
 		m.capsule.radius=.44
@@ -147,6 +151,10 @@ func _set_mounted(m:Dictionary,on:bool)->void:
 		if actor.rig:actor.rig.release_action()
 		actor.using_mount_pose=true
 	m.mounted=on
+
+func set_mount_tack_batching(enabled:bool)->void:
+	for m in members:
+		if is_instance_valid(m.horse):SkinBatch.set_enabled(m.get("horse_tack_batches",[]),enabled)
 
 func _line_clear(a:Vector3,b:Vector3)->bool:
 	var q:=PhysicsRayQueryParameters3D.create(a,b,1)

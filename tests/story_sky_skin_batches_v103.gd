@@ -76,11 +76,31 @@ func run():
  print("SKIN103_METRIC meshes ",count," saved draws ",saved," channels ",channels," LOD levels ",lods," errors ",errors," triangles ",triangles," max normal/tangent requantization ",max_delta)
  check(count>=4 and saved>=8,"Actual resident repeated material surface draws removed")
  check(errors==0 and channels>100000 and lods>20,"Exact positions, UV, skin and each union LOD index list; bounded native normal/tangent requantization")
+ # A real winged guard plays before batching and has a cached material
+ # tier. Repeated swaps with active LOD must rebuild the surface list,
+ # not retain stale indices or promote reduced maps to authored maps.
+ for a in crew.get_children():a.rig.apply_actor_material_lod("low",70.)
  crew.set_material_batching(false)
+ var material_layout_ok:=true
+ for a in crew.get_children():
+  a.rig.apply_actor_material_lod("medium",55.)
+  for entry in a.rig._dragon_surface_materials:
+   if entry.surface>=entry.mesh.mesh.get_surface_count():material_layout_ok=false
+  a.rig.apply_actor_material_lod("high",0.)
+ check(material_layout_ok,"Original material LOD indices valid after unbatching active distant actors")
  var same:=true
  for rec in records:same=same and rec.node.mesh==rec.original
  check(same,"A/B disabled restores every original mesh resource")
  crew.set_material_batching(true)
+ for a in crew.get_children():
+  a.rig.apply_actor_material_lod("low",70.)
+  for entry in a.rig._dragon_surface_materials:
+   if entry.surface>=entry.mesh.mesh.get_surface_count():material_layout_ok=false
+  a.rig.apply_actor_material_lod("high",0.)
+  for rec in a.get_meta("ambient_skin_batches",[]):
+   for i in rec.materials.size():
+    if not Batch.same_material(rec.node.get_active_material(i),rec.materials[i]):material_layout_ok=false
+ check(material_layout_ok,"Batched material LOD indices and restored full-detail overrides exact")
  same=true
  for rec in records:same=same and rec.node.mesh==rec.merged
  check(same,"A/B enabled restores derived mesh without changing original")

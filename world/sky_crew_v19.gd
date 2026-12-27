@@ -88,6 +88,7 @@ func _add_resident(c: Dictionary) -> void:
   for m in a.visual.find_children("*","MeshInstance3D",true,false):
    m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  if a.visual:
+  if a.rig:a.rig.begin_surface_layout_change()
   var records:Array[Dictionary]=SurfaceBatch.prepare(a.visual)
   a.set_meta("ambient_skin_batches",records)
   if not material_batching:SurfaceBatch.set_enabled(records,false)
@@ -97,7 +98,9 @@ func set_material_batching(enabled:bool)->void:
  material_batching=enabled
  for c in crews:
   for a in c.actors:
-   if is_instance_valid(a):SurfaceBatch.set_enabled(a.get_meta("ambient_skin_batches",[]),enabled)
+   if is_instance_valid(a):
+    if a.rig:a.rig.begin_surface_layout_change()
+    SurfaceBatch.set_enabled(a.get_meta("ambient_skin_batches",[]),enabled)
 
 func _make_broom(a: Node3D) -> void:
  var broom:=Node3D.new()

@@ -3,7 +3,9 @@ extends RefCounted
 ## skinned mesh. Preserve decoded vertex channels, full indices, skin
 ## weights/joints, every imported LOD threshold and the same node/skin.
 ## Cache by mesh/group layout; per-actor material overrides remain private.
+const MAX_CACHE_MESHES:=16
 static var mesh_cache:Dictionary={}
+static var cache_serial:int=0
 
 static func same_material(a:Material,b:Material)->bool:
  if a==b:return true
@@ -125,11 +127,26 @@ static func prepare(root:Node3D,allowed_names:Array[String]=[])->Array[Dictionar
   for group in groups:
    key+=str(group.parts)+";"
    grouped_materials.append(group.material)
-  var merged:ArrayMesh=mesh_cache.get(key)
-  if not is_instance_valid(merged):
+  cache_serial+=1
+  var entry:Dictionary=mesh_cache.get(key,{})
+  var merged:ArrayMesh=entry.get("derived")
+  if not is_instance_valid(merged) or entry.get("source")!=mesh:
    merged=_build(mesh,groups)
    if not merged or merged.get_surface_count()!=groups.size():continue
-   mesh_cache[key]=merged
+   # Retain source alongside derived resource so a streamed-away actor
+   # cannot release/reload it under a fresh object ID every visit.
+   entry={"source":mesh,"derived":merged,"last":cache_serial}
+   mesh_cache[key]=entry
+  else:entry.last=cache_serial
+  # Bounded LRU. Live MeshInstances own their derived references, so cache
+  # eviction cannot remove geometry from the world or break animation.
+  while mesh_cache.size()>MAX_CACHE_MESHES:
+   var oldest:String=""
+   var age:int=9223372036854775807
+   for k in mesh_cache:
+    if int(mesh_cache[k].last)<age:oldest=k;age=int(mesh_cache[k].last)
+   if oldest.is_empty():break
+   mesh_cache.erase(oldest)
   var originals:Array[Material]=[]
   for i in range(mesh.get_surface_count()):originals.append(mi.get_surface_override_material(i))
   var record:Dictionary={"node":mi,"original":mesh,"merged":merged,"overrides":originals,"materials":grouped_materials,"groups":groups,"saved":mesh.get_surface_count()-merged.get_surface_count()}
