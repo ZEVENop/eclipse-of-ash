@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C41b-Guided-Guard-Scout-Combat",
-  "native_regressions": "96/96 native; separate actual guided first scout physical combat walkthrough and prior native GL checks, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C42-Royal-Iron-Sigil",
+  "native_regressions": "97/97 native; separate actual guided physical seal pickup and native GL art; prior real scout/warrior/watcher/undead/guardian tests, handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 4984,
-      "sha256": "088b4f7c371319802f83bc139f35ee0e553809c20554201def13e2e0f1721d0b"
+      "size": 5244,
+      "sha256": "feb474f02aba98d625014ba4baab23937119d982389704c636b07ce37406cb77"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 131996,
-      "sha256": "809b67ec4179c098eeaf684cc841c3187924e1c57d07bbf44a99c26974c0ca7e"
+      "size": 132828,
+      "sha256": "75a48ebc43f979bbd0ad0f2e6a9149fc80f396e9165126b9980df59eb36a850f"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19437,6 +19437,46 @@
     "tests/story_guard_facing_v91.gd": {
       "size": 3642,
       "sha256": "11f944fd01cc80e767e168e26b3b17073327fc1b7f066d18b709006c04daaa2e"
+    },
+    "art/royal_iron_sigil_v91.py": {
+      "size": 6000,
+      "sha256": "bbc1669ea7a23b53b0fb698a36ac1885c40643aa70898a30f94719ff0f1e9417"
+    },
+    "tests/story_sigil_art_v92.gd": {
+      "size": 1781,
+      "sha256": "6dfd1d4fa35e935e027e6f58ef57295bf64fdf605f7f7a8ba84c742db6328858"
+    },
+    "assets/world/royal_iron_sigil_v91.glb": {
+      "size": 557304,
+      "sha256": "2511754e2529d2423c61526a57e94ddebfcceed33a3de0b4da5b70bd16333cf9"
+    },
+    "assets/world/royal_iron_sigil_v91.glb.import": {
+      "size": 920,
+      "sha256": "ba9f7113d11bd7e8e0fd86a0749e47108344f4171f723073a62f238f097237e4"
+    },
+    "assets/world/royal_iron_sigil_v91_original_oxblood_enamel_wear.png": {
+      "size": 207051,
+      "sha256": "141e797d473d1af98aabae2499efe2ec44252daa51180c559833204232fc366f"
+    },
+    "assets/world/royal_iron_sigil_v91_original_oxblood_enamel_wear.png.import": {
+      "size": 959,
+      "sha256": "cdfbb2a007addca043a38fa2f397faba3639aa6a465f4442a30ff3a045e44e3b"
+    },
+    "assets/world/royal_iron_sigil_v91_roster_dark_iron_claw_Blackened dark iron texture.png": {
+      "size": 17624,
+      "sha256": "88c9f71e484aa97ceed8d63029e795180007287018637a5e900514b5fed9da2c"
+    },
+    "assets/world/royal_iron_sigil_v91_roster_dark_iron_claw_Blackened dark iron texture.png.import": {
+      "size": 1023,
+      "sha256": "c67d5d56709429f842565ebf0e54159ff29dca21f92cc64e054eaf31ef774762"
+    },
+    "assets/world/royal_iron_sigil_v91_roster_eclipse_crown_Demon royal blackened gold texture.png": {
+      "size": 19724,
+      "sha256": "0764bb7c9928940a8d094ab74196821d8680ca3ed2cfbcd5d1f68958323df8d1"
+    },
+    "assets/world/royal_iron_sigil_v91_roster_eclipse_crown_Demon royal blackened gold texture.png.import": {
+      "size": 1041,
+      "sha256": "a6a02033c95ba3efb5e315b427e5ae8d59caa22680f72ed86c1f074f2220c559"
     }
   }
 }

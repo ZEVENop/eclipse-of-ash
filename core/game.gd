@@ -160,6 +160,8 @@ var storm_bolt: MeshInstance3D
 var rain: GPUParticles3D
 var arc: MeshInstance3D
 var sigil_marker: MeshInstance3D
+var guided_sigil_visual:Node3D
+var legacy_sigil_mesh:Mesh
 const DebtMission=preload("res://story/debt_of_heaven_mission.gd")
 var debt_patch:Node3D
 var step_time: = 0.0
@@ -367,6 +369,7 @@ func make_fx() -> void :
 	var g: = BoxMesh.new()
 	g.size = Vector3(0.15, 0.49, 0.13)
 	sigil_marker.mesh = g
+	legacy_sigil_mesh=g
 	var sm: = StandardMaterial3D.new()
 	sm.albedo_color = Color(0.48, 0.37, 0.18)
 	sm.metallic = 0.75
@@ -376,6 +379,16 @@ func make_fx() -> void :
 	sigil_marker.position = Vector3(realm.path_x(-101) + 1.6, realm.height_at(realm.path_x(-101) + 1.6, -101) + 0.27, -101)
 	sigil_marker.rotation.z = 0.18
 	sigil_marker.hide()
+	# Actual original beveled iron royal signet, using existing licensed
+	# worn metal textures. Keep the original marker exact for legacy.
+	var sigil_scene:PackedScene=load("res://assets/world/royal_iron_sigil_v91.glb")
+	if sigil_scene:
+		guided_sigil_visual=sigil_scene.instantiate()
+		guided_sigil_visual.name="RoyalIronSigil"
+		sigil_marker.add_child(guided_sigil_visual)
+		guided_sigil_visual.position=Vector3(0.,-.21,0.)
+		guided_sigil_visual.rotation=Vector3(.1,0.,-.18)
+		guided_sigil_visual.hide()
 	debt_patch=preload("res://world/debt_patch.gd").new()
 	debt_patch.name="IvoCoatPatch"
 	add_child(debt_patch)
@@ -1091,6 +1104,10 @@ func _physics_process(dt: float) -> void :
 	if arc.visible:
 		arc.position = hero.position + Vector3.UP * 1.05
 		arc.rotation.y = hero.rotation.y + sin(battle.arc_timer * 12) * 0.8
+	if is_instance_valid(guided_sigil_visual):
+		var guided_seal:bool=campaign.story.guided_start and not campaign.chill and not campaign.survival
+		guided_sigil_visual.visible=guided_seal
+		sigil_marker.mesh=null if guided_seal else legacy_sigil_mesh
 	sigil_marker.visible = not campaign.chill and not campaign.survival and campaign.fiend and not campaign.sigil and interior_kind.is_empty()
 	var sigil_near: bool = hero.position.distance_to(sigil_marker.position) < 4
 	if sigil_marker.visible and sigil_near:
