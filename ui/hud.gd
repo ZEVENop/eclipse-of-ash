@@ -1032,6 +1032,9 @@ func switch(m: String) -> void :
 	cinema.visible = m == "intro"
 	ending_view.visible = m == "ending"
 	close_overlay()
+	if is_instance_valid(class_preview):
+		if m=="menu":class_preview.resume_menu()
+		else:class_preview.release_for_gameplay()
 	set_arm_menu(false)
 	set_power_menu(false)
 	joystick.reset()
@@ -1082,7 +1085,9 @@ func preview_selected_class(name: String) -> void :
 	if not ClassProfiles.ORDER.has(name): return
 	preview_class = name
 	var p: Dictionary = ClassProfiles.get_profile(name)
-	if is_instance_valid(class_preview): class_preview.show_class(name)
+	if is_instance_valid(class_preview):
+		var visual_key:String="fallen_knight" if name=="swordsman" and pending_guided_story and ResourceLoader.exists("res://assets/actors/player_v22/fallen_knight.glb") else name
+		class_preview.show_class(visual_key)
 	if is_instance_valid(class_title):
 		class_title.text = str(p.name)
 		class_title.add_theme_color_override("font_color",Color(str(p.accent)))
@@ -1127,11 +1132,10 @@ func begin_class() -> void :
 	var intro: = pending_intro
 	var outbreak: = pending_survival
 	var guided:bool=pending_guided_story
+	if guided:action.emit("story_guided_start")
 	choose_class(preview_class)
 	if outbreak: action.emit("survival_start")
-	else:
-		if guided:action.emit("story_guided_start")
-		start_game.emit(chill, intro)
+	else: start_game.emit(chill, intro)
 func set_flasks(count: int) -> void :
 	if action_buttons.has("flask"):
 		action_buttons["flask"].secondary = "×%d" % maxi(0, count)

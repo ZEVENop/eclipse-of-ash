@@ -62,7 +62,7 @@ func configure(model_path: String, type: String, hp: float, p: Vector3, s: float
 				pivots[label] = n
 				base[label] = n.rotation
 		set_seated_wardrobe(false)
-		if kind=="hero" and model_path=="res://assets/actors/player_v22/hero_rigged.glb":
+		if kind=="hero" and model_path in ["res://assets/actors/player_v22/hero_rigged.glb","res://assets/actors/player_v22/fallen_knight.glb"]:
 			knight_mantle=preload("res://combat/knight_mantle_v38.gd").new()
 			if not knight_mantle.bind(visual):knight_mantle=null
 		_update_weapon_visibility(false)

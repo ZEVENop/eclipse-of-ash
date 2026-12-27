@@ -1459,11 +1459,22 @@ func _cull_nearby(camera_pos: Vector3) -> void :
 		n.visible = shown
 		if v.rig and is_instance_valid(v.rig.player): v.rig.player.active = shown
 
+func _adaptive_surface_detail()->void:
+	# Spend spare mobile GPU headroom on existing licensed physical texture
+	# detail only after the fastest adaptive tier is stable. Lower tiers do
+	# not sample normal maps. No geometry, sky, moon or landmark changes.
+	if not mobile_scene or quality!="medium":return
+	for material in surface_amendments.values():
+		if is_instance_valid(material) and material.has_meta("poly_haven_cc0") and material.normal_texture!=null:
+			var detailed:bool=perf_tier==0
+			if material.normal_enabled!=detailed:material.normal_enabled=detailed
+
 func _apply_perf_tier()->void:
 	get_viewport().scaling_3d_scale=PERF_SCALES[perf_tier]
 	Engine.max_fps=30 if perf_tier==4 else 60
 	perf_30_hold=perf_tier==4
 	perf_shadow_reduced=perf_tier>=2
+	_adaptive_surface_detail()
 	if is_instance_valid(moon_light):
 		moon_light.shadow_enabled=not perf_shadow_reduced
 		moon_light.directional_shadow_max_distance=28.0 if perf_tier==0 else 22.0

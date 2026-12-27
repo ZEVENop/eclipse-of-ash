@@ -408,6 +408,7 @@ func start_game(chill: bool, with_intro: bool) -> void :
 	if is_instance_valid(npc_dialogue) and npc_dialogue.is_open(): _close_npc_dialogue()
 	_set_swimming(false)
 	campaign.chill = chill
+	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not chill and not campaign.survival)
 	if chill:
 		ui.boss.hide()
 		ui.boss_health.hide()
@@ -2195,6 +2196,7 @@ func _open_npc_dialogue(id:String, at:Vector3, merchant:Dictionary={}) -> void:
 	sound.cue("bell",hero.position,-17)
 
 func _close_npc_dialogue() -> void:
+	if is_instance_valid(sound):sound.stop_dialogue()
 	if is_instance_valid(npc_dialogue) and npc_dialogue.is_open():
 		npc_dialogue.close_dialogue()
 		_restore_npc_camera()
@@ -2306,7 +2308,7 @@ func _restore_npc_camera()->void:
 	if is_instance_valid(npc_portrait_key):npc_portrait_key.hide()
 	if is_instance_valid(npc_camera) and npc_camera.current and is_instance_valid(camera):camera.make_current()
 
-func _npc_page(response:String="") -> void:
+func _npc_page(response:String="",voice_id:String="") -> void:
 	if npc_context.is_empty():return
 	var id:String=npc_context.id
 	var merchant:Dictionary=npc_context.merchant
@@ -2355,6 +2357,10 @@ func _npc_page(response:String="") -> void:
 	options.append(["talk","Ask about the kingdom"])
 	options.append(["leave","Leave"])
 	npc_dialogue.show_dialogue(who,role,response if not response.is_empty() else line,options)
+	if is_instance_valid(sound):
+		var selected_voice:String=voice_id if not response.is_empty() else str(story_page.get("voice",""))
+		if not selected_voice.is_empty():sound.play_dialogue(selected_voice)
+		else:sound.stop_dialogue()
 
 func _npc_reply(choice:String) -> void:
 	if npc_context.is_empty() or not npc_dialogue.is_open():return
@@ -2373,7 +2379,7 @@ func _npc_reply(choice:String) -> void:
 			_save_checkpoint(true)
 			_update_debt_patch()
 			sound.cue("bell",hero.position,-13)
-		_npc_page(str(story_result.get("line","")))
+		_npc_page(str(story_result.get("line","")),str(story_result.get("voice","")))
 		return
 	if choice=="talk":
 		var lore: Dictionary={"tavernkeep":"Riel studies the Eclipse Cards nearby. Seek her before you cross the storm road.","riel":"Guard against hostile orbs, and follow the storm road to your keep. Your class holds a power of its own.","alchemy_vendor":"The forest holds rare herbs; the deepest valleys hold ancient dragons. Prepare well.","cauldron":"Healing and mana sustain different parts of the soul. Do not confuse them.","upgrade_forge":"Goblins hoard iron. Greater beasts carry rarer materials. Return with their spoils.","outdoor_alchemist":"Enter the cottage for stronger mana remedies. Stay on the established roads.","gnome":"The Watcher blinks beyond this bridge. Travel safely; some stones remember their own stories."}
@@ -2436,6 +2442,11 @@ func _npc_reply(choice:String) -> void:
 func _player_model_path(n:String)->String:
 	var names:Dictionary={"swordsman":"hero_rigged","mage":"mage","elf":"elf","dwarf":"dwarf"}
 	var basename:String=names.get(ClassProfiles.normalize(n),"hero_rigged")
+	# Guided Simple Story uses the realistic alternate armour; the original
+	# Cobalt Knight remains the intact default in legacy/open-world modes.
+	if basename=="hero_rigged" and campaign!=null and campaign.story.guided_start:
+		var fallen_path:String="res://assets/actors/player_v22/fallen_knight.glb"
+		if ResourceLoader.exists(fallen_path):return fallen_path
 	var tailored:String="res://assets/actors/player_v22/"+basename+".glb"
 	if ResourceLoader.exists(tailored):return tailored
 	var original:String="res://assets/actors/"+basename+".glb"
@@ -2552,6 +2563,7 @@ func _load_checkpoint(in_survival: bool = false) -> void :
 	campaign.kaelen = d.get("kaelen", false)
 	campaign.ending = str(d.get("ending", ""))
 	campaign.load_story(d.get("story", {}) if not in_survival else {})
+	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not campaign.chill and not in_survival)
 	if not in_survival:battle.restore_story_patrols()
 	for field in ["demon_ignis", "demon_king", "roster_defeats"]:
 		if d.has(field) and field in campaign: campaign.set(field, d[field])

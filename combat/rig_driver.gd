@@ -61,7 +61,7 @@ var frame_dt:=1.0/60.0
 ## median horizontal foot velocity during ground-contact at normal actor
 ## scale, both ankles, 120 samples of each source motion.
 const GAIT:Dictionary={
-    "hero_rigged":[1.43,3.04],"mage":[1.04,2.37],"elf":[1.1,2.51],
+    "hero_rigged":[1.43,3.04],"fallen_knight":[1.43,3.04],"mage":[1.04,2.37],"elf":[1.1,2.51],
     "dwarf":[1.13,2.39],"monster":[1.61,3.41],"companion_aldric":[1.37,2.91],
     "companion_bram":[1.01,2.14],"companion_seren":[1.07,2.45],"companion_riel":[1.02,2.34],
     "royal_sentinel":[1.40,2.97],"royal_captain":[1.47,3.11],"royal_pikeman":[1.49,3.16],"royal_archer":[1.06,2.42],

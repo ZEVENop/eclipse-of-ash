@@ -6,11 +6,12 @@ Original dark-fantasy open-world action RPG, developed in Godot 4.3 with origina
 
 Open `project.godot` in **Godot 4.3**, allow the resource import to finish, then run the project (F5). Runtime models and textures are included. See `art/ASSET_LICENSES.md` and the other attribution documents for the third-party asset licenses.
 
-## Status: The Debt of Heaven — Simple Test 0.22
+## Status: The Debt of Heaven — Simple Quality Development 0.23
 
-- Verified 78 native regressions: original 73, two new mission suites, combat AI budget, scheduler, and world/traffic pacing. Nearby over-budget ordinary flyers suspend cleanly while original large skyline creatures retain independent motion.
+- 85/85 native regression scripts passed. Verification includes the original game regressions, guided mission, AI/traffic pacing, animated Fallen Knight, story voices, adaptive detail, guided lighting, and preview memory release. Nearby over-budget ordinary flyers suspend cleanly while original large skyline creatures retain independent motion.
 - This is an in-development source checkpoint, not a production Android release. Real-device performance and Play Store compatibility testing remain open.
 - New Game opens a guided playable campaign with class selection, NPC conversations, a physical coat-patch quest, GPS, smith reinforcement, and persisted progress. Original world, alternate modes, and existing campaign objectives remain. The separate four-minute The Debt of Heaven cinematic preview is not embedded.
+- Guided Story uses the alternate Fallen Knight armor from the original art study, five original previously approved story voice cues, more atmospheric night-ground lighting, adaptive environment details, and freed class-preview meshes on entry to gameplay. The original Cobalt Knight and non-guided modes remain intact. The packed GLB retains geometry, 26 original animation clips, and exact decoded texture pixels; Godot regenerates its embedded texture derivatives on clean import.
 - Only the normal Android player export preset is included. Production signing keys and private recordings are not included.
 
 For Android development, install the official Godot 4.3 Android export templates and configure the Android SDK/JDK in Godot. Do not regenerate the included runtime assets unless intentionally rebuilding artwork.

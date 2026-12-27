@@ -85,6 +85,7 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
  var who:String=""
  var role:String=""
  var options:Array=[]
+ var voice:String=""
  match key:
   "tavernkeep":
    who="Barkeeper";role="Mara · The Embered Flagon, former quartermaster"
@@ -115,7 +116,10 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
   "upgrade_forge":
    who="Brann";role="Smith of Thornwick"
    line="I remember a little hand around my finger. Not his face. I make iron that can outlast what the moon steals."
-   if c.sigil:line="That seal is Aurelian's. I know the stamp: it arrived with a warrant for nameless armour. I can tell you who signed it."
+   if debt_phase==Debt.VISIT_BRANN:
+    line="I had a son once. I remember a little hand around my finger. Not his face."
+    voice="17_brann"
+   if c.sigil and debt_phase!=Debt.VISIT_BRANN:line="That seal is Aurelian's. I know the stamp: it arrived with a warrant for nameless armour. I can tell you who signed it."
   "alchemy":
    who="Sera";role="Herbalist of the old roads"
    line="The curse steals memory long before it steals breath. Keep a remedy, and use the old fires to rest. Do not follow every shadow."
@@ -150,11 +154,11 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
    "gnome":
     if debt_phase==Debt.FIND_IVO:options.append(["debt_ivo","Ask Ivo about his mother"])
    "upgrade_forge":
-    if debt_phase==Debt.VISIT_BRANN:options.append(["debt_brann","Accept Brann's iron reinforcement"])
+    if debt_phase==Debt.VISIT_BRANN:options.append(["debt_brann","Can we recover the names? · Accept iron reinforcement"])
  var witness:=_witness_for(key)
  if not witness.is_empty() and not witnesses.has(witness) and _eligible(c,key):
   options.append(["story_witness","Record sworn testimony"])
- return {"line":line,"who":who,"role":role,"options":options}
+ return {"line":line,"who":who,"role":role,"options":options,"voice":voice}
 
 func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
  if not enabled(c):return {}
@@ -166,13 +170,13 @@ func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
    return {"line":"Find him at the old bridge. He said his name was Ivo. I am frightened that he might be telling the truth.","changed":true}
   if choice=="debt_ivo" and key=="gnome" and debt_phase==Debt.FIND_IVO:
    debt_phase=Debt.RECOVER_PATCH
-   return {"line":"The patch tore away on the bridge road. Three crooked stitches, red thread. Please find it. She will know her own work, even if she cannot know me.","changed":true}
+   return {"line":"[Ivo remembers the moment he returned.] Mother! I said I'd be home. ... The patch tore away on the bridge road. Three crooked red stitches. Please find it.","changed":true,"voice":"09_soldier"}
   if choice=="debt_return" and key=="tavernkeep" and debt_phase==Debt.RETURN_MARA:
    debt_phase=Debt.VISIT_BRANN
-   return {"line":"Three stitches... I made them by the hearth. I still cannot remember him. Leave the patch here. Tell Brann I sent you; he knows what it costs to lose a child.","changed":true}
+   return {"line":"I... I made that patch. I remember making it. ... I still cannot remember him. Take word to Brann at the Ironblood Forge.","changed":true,"voice":"10_mara"}
   if choice=="debt_brann" and key=="upgrade_forge" and debt_phase==Debt.VISIT_BRANN:
    debt_phase=Debt.COMPLETE
-   return {"line":"Hold still. This iron will take a blow meant for you. A name is not the same as a life, but you can still fight for both.","changed":true,"armor":1}
+   return {"line":"Maybe. But first... you need something to hold on to.\nIron reinforcement earned · Armour +1.","changed":true,"armor":1,"voice":"19_brann"}
   return {}
  if choice=="story_oath_protect" or choice=="story_oath_expose":
   if key!="riel" or not c.riel or not oath.is_empty() or not c.ending.is_empty():return {}
@@ -184,13 +188,16 @@ func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
   if witness.is_empty() or witnesses.has(witness) or not _eligible(c,key):return {}
   witnesses[witness]=true
   var proof:String=""
+  var testimony_voice:String=""
   match witness:
    "keeper":proof="I mended his coat, and the moon stole the name that belonged to it. I kept the muster-roll page the clerk tried to burn."
    "riel":proof="My brother's card turned blank before he died. The moon collected living names, not only the dead."
    "gnome":proof="The last army crossed at midnight. The bells rang without hands. The king's seal opened the road below."
    "forge":proof="The palace ordered every shield scraped clean. This iron still bears the private stamp of Aurelian."
-   "king":proof="I signed the pact so the dead could come home. I spared my own name. Bear witness to what I chose."
-  return {"line":"%s  ·  Witness %d/3 recorded."%[proof,mini(witness_count(),3)],"changed":true}
+   "king":
+    proof="I told their children they would come home. I gave them my word. ... I spared my own name. Bear witness to what I chose."
+    testimony_voice="04_king"
+  return {"line":"%s  ·  Witness %d/3 recorded."%[proof,mini(witness_count(),3)],"changed":true,"voice":testimony_voice}
  if choice!="talk":return {}
  var lore:String=""
  match key:

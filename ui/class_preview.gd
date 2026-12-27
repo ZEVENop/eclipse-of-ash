@@ -2,7 +2,7 @@ extends SubViewportContainer
 ## Live, real gameplay mesh and skeleton in a dedicated lightweight viewport.
 ## Selector-only GLBs preserve body/gear/skin/idle but omit every unused
 ## gameplay clip. Instances cache for instant swapping and only one animates.
-const CLASS_ASSETS={"swordsman":"hero_rigged","mage":"mage","elf":"elf","dwarf":"dwarf"}
+const CLASS_ASSETS={"swordsman":"hero_rigged","fallen_knight":"fallen_knight","mage":"mage","elf":"elf","dwarf":"dwarf"}
 class PreviewActor extends Node3D:
 	var visual:Node3D
 	var animation:AnimationPlayer
@@ -49,6 +49,7 @@ var root_3d_previous:=false
 var last_switch_usec:=0
 var cache_hits:=0
 var built_count:=0
+var gameplay_released:bool=false
 
 func _ready()->void:
 	mouse_filter=Control.MOUSE_FILTER_STOP
@@ -283,7 +284,7 @@ func show_class(key:String)->void:
 		actor=_build_actor(key,scene)
 	model_key=key
 	elapsed=0
-	orbit_yaw=PI+float({"swordsman":-.66,"mage":.16,"elf":-.32,"dwarf":-.35}.get(key,.18))
+	orbit_yaw=PI+float({"swordsman":-.66,"fallen_knight":-.66,"mage":.16,"elf":-.32,"dwarf":-.35}.get(key,.18))
 	visual_yaw=orbit_yaw
 	actor.rotation.y=visual_yaw
 	last_drag_time=0
@@ -291,7 +292,38 @@ func show_class(key:String)->void:
 	_sync_visibility()
 	last_switch_usec=Time.get_ticks_usec()-start
 
+func release_for_gameplay()->void:
+	# The menu's independently rigged preview scenes are not the live
+	# player. Free them instead of keeping five meshes/skins/textures in
+	# RAM throughout Android gameplay. Drain only completed background
+	# resource requests; never block an actual start on an unused preview.
+	gameplay_released=true
+	for preview in cache.values():
+		if is_instance_valid(preview):preview.queue_free()
+	cache.clear();actor=null;model_key=""
+	warm_order.clear()
+	set_process(not requests.is_empty())
+
+func resume_menu()->void:
+	if not gameplay_released:return
+	gameplay_released=false
+	warm_order=["swordsman","mage","elf","dwarf"]
+	for key in warm_order:
+		if requests.has(key):continue
+		var path:=_asset_path(key)
+		if ResourceLoader.exists(path) and ResourceLoader.load_threaded_request(path,"PackedScene",true)==OK:requests[key]=path
+	set_process(true)
+
 func _process(delta:float)->void:
+	if gameplay_released:
+		for key in requests.keys():
+			var status:=ResourceLoader.load_threaded_get_status(requests[key])
+			if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:continue
+			if status==ResourceLoader.THREAD_LOAD_LOADED:ResourceLoader.load_threaded_get(requests[key])
+			requests.erase(key)
+		if requests.is_empty():set_process(false)
+		return
+
 	# Build one finished asynchronous request per frame; hidden instances
 	# do not render, skin, tick animation or allocate on repeated taps.
 	if not warm_order.is_empty():

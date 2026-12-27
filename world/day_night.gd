@@ -86,6 +86,14 @@ func existing_or_new_sky() -> Sky:
 	if environment and environment.sky: return environment.sky
 	return Sky.new()
 
+var story_chiaroscuro:bool=false
+## In the guided story, hold a darker, readable night ground-light grade.
+## The original moon, sun, stars, fog, lanterns and legacy daylight stay intact.
+func set_story_chiaroscuro(enabled:bool)->void:
+	if story_chiaroscuro==enabled:return
+	story_chiaroscuro=enabled
+	_apply_state()
+
 func set_hour(value: float) -> void :
 	hour = fposmod(value, 24.0)
 	_apply_state()
@@ -156,7 +164,7 @@ func _apply_state() -> void :
 
 
 		environment.ambient_light_color = Color(0.53, 0.58, 0.69).lerp((Color(0.59,0.64,0.72) if daylight_art_v45 else Color(0.66,0.68,0.67)), daylight)
-		environment.ambient_light_energy = lerpf(0.73, (0.43 if daylight_art_v45 else 0.55), daylight)
+		environment.ambient_light_energy = lerpf((0.56 if story_chiaroscuro else 0.73), (0.43 if daylight_art_v45 else 0.55), daylight)
 
 
 		environment.fog_light_color = Color(0.067, 0.085, 0.121).lerp((Color(0.34,0.40,0.49) if daylight_art_v45 else Color(0.43,0.46,0.45)), daylight)
@@ -169,11 +177,11 @@ func _apply_state() -> void :
 			if owner_realm.quality == "low": fog_base *= 1.65
 			elif owner_realm.quality == "medium": fog_base *= 1.25
 		environment.fog_density = fog_base
-		environment.tonemap_exposure = lerpf(0.97, 0.92, daylight)
+		environment.tonemap_exposure = lerpf((0.94 if story_chiaroscuro else 0.97), 0.92, daylight)
 	if is_instance_valid(primary):
 		primary.light_color = Color(0.79, 0.86, 1.0).lerp(Color(1.0, 0.94, 0.82), daylight)
 		primary.light_color = primary.light_color.lerp(Color(1.0, 0.54, 0.27), twilight * 0.5)
-		primary.light_energy = lerpf(0.96, (1.48 if daylight_art_v45 else 1.32), daylight)
+		primary.light_energy = lerpf((0.75 if story_chiaroscuro else 0.96), (1.48 if daylight_art_v45 else 1.32), daylight)
 
 
 		var key_direction: = lunar_direction.lerp(solar_direction, daylight).normalized()
@@ -183,7 +191,7 @@ func _apply_state() -> void :
 
 
 		fill.light_color = Color(0.62, 0.67, 0.77).lerp(Color(0.72, 0.76, 0.80), daylight)
-		fill.light_energy = lerpf(0.43, (0.19 if daylight_art_v45 else 0.24), daylight)
+		fill.light_energy = lerpf((0.28 if story_chiaroscuro else 0.43), (0.19 if daylight_art_v45 else 0.24), daylight)
 	if is_instance_valid(sun_node) and sun_node.has_method("set_atmospheric_state"): sun_node.set_atmospheric_state(solar_direction.y, day_count, hour)
 	if is_instance_valid(moon_node) and moon_node.has_method("set_atmospheric_state"): moon_node.set_atmospheric_state(lunar_direction.y, day_count, hour)
 

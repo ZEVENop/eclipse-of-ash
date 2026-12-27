@@ -15,6 +15,13 @@ const CONTACT_PITCHES:=[.98,1.05,.94,1.02]
 var was_moving:=false
 var was_riding:=false
 var loops: AudioStreamPlayer
+# Original V5 approved actor cues, reused only where the story dialogue
+# actually matches. One bounded non-positional voice and gentle music duck.
+const NPC_DIALOGUE_IDS:Array[String]=["09_soldier","10_mara","17_brann","19_brann","04_king"]
+var dialogue_voice:AudioStreamPlayer
+var dialogue_streams:Dictionary={}
+var dialogue_cue:String=""
+var dialogue_bgm_volume:float=-12.0
 var files: Dictionary={}
 var enabled=true
 var music_enabled:=true
@@ -36,6 +43,11 @@ func _ready() -> void:
 	for cue in ["blade_ready","blade_swing","blade_contact"]:
 		for heavy in [false,true]:
 			combat_streams[cue+str(heavy)]=_synth_blade(cue,heavy)
+	dialogue_voice=AudioStreamPlayer.new()
+	dialogue_voice.name="OriginalStoryVoice"
+	dialogue_voice.volume_db=-1.5
+	add_child(dialogue_voice)
+	dialogue_voice.finished.connect(_dialogue_finished)
 	loops=AudioStreamPlayer.new()
 	add_child(loops)
 	if files.has("ambience"):
@@ -153,16 +165,44 @@ func combat_cue(cue:String,heavy:bool,serial:int)->void:
 	voice.volume_db=(-9. if cue=="blade_ready" else (-4. if cue=="blade_swing" else 0.))
 	voice.play()
 
+func play_dialogue(id:String)->bool:
+	stop_dialogue()
+	if not enabled or not NPC_DIALOGUE_IDS.has(id) or not is_instance_valid(dialogue_voice):return false
+	if not dialogue_streams.has(id):
+		var path:String="res://assets/sound/story/"+id+".ogg"
+		if not ResourceLoader.exists(path):return false
+		dialogue_streams[id]=load(path)
+	var stream:AudioStream=dialogue_streams[id]
+	if stream==null:return false
+	dialogue_cue=id
+	if is_instance_valid(loops):
+		dialogue_bgm_volume=loops.volume_db
+		loops.volume_db=dialogue_bgm_volume-8.0
+	dialogue_voice.stream=stream
+	dialogue_voice.play()
+	return true
+
+func _dialogue_finished()->void:
+	if not dialogue_cue.is_empty() and is_instance_valid(loops):loops.volume_db=dialogue_bgm_volume
+	dialogue_cue=""
+
+func stop_dialogue()->void:
+	if is_instance_valid(dialogue_voice):dialogue_voice.stop();dialogue_voice.stream=null
+	_dialogue_finished()
+
 func toggle() -> void:
 	enabled=not enabled
 	if is_instance_valid(loops):loops.stream_paused=not enabled or not music_enabled
 	if not enabled:
+		stop_dialogue()
 		for voice in movement_voices:voice.stop()
 		for voice in combat_voices:voice.stop()
 		was_moving=false
 		movement_timer=0.0
 
 func _exit_tree() -> void:
+	stop_dialogue()
+	dialogue_streams.clear()
 	if is_instance_valid(loops):
 		loops.stop()
 		loops.stream=null
