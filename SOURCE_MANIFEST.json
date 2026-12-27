@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C44-Physical-Portal-Road",
-  "native_regressions": "99/99 native; actual continuous mounted portal route and real realm transition, prior physical campaign milestones; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C45-Demon-Checkpoint-Death",
+  "native_regressions": "101/101 native; actual portal route and persisted Continue, real Banshee defeat and authored death animation; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 5849,
-      "sha256": "ed34873404c4184f8db59a6726d814e9356f0a7ed658d2dc14a848d3bf23e0af"
+      "size": 6214,
+      "sha256": "44ba0f1b36bc0c2a27be43aa605cf4f8f799524c650f0c3af78aa69ee35b8dfc"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16939,8 +16939,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 132844,
-      "sha256": "ca0c2fa693cf2b05be05a82627a09e09f6264a386f5f4d0cc453358e47fb12bd"
+      "size": 134218,
+      "sha256": "cb287137dc97aea91eb0738db96299a83e05c1a301035710cec07139ce133c35"
     },
     "combat/battle.gd.uid": {
       "size": 19,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 132828,
-      "sha256": "75a48ebc43f979bbd0ad0f2e6a9149fc80f396e9165126b9980df59eb36a850f"
+      "size": 133563,
+      "sha256": "acf087c27d20ef2b97e51d0b4f484b4f00b166ab3a02412afba50d2a485b0f43"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19485,6 +19485,14 @@
     "tests/story_portal_rail_route_v94.gd": {
       "size": 3870,
       "sha256": "56f74ff82e3fd9f8cc3e8cd1c838cfe658fde0725e3c5eb069555681cc54d63c"
+    },
+    "tests/story_demon_checkpoint_v95.gd": {
+      "size": 2483,
+      "sha256": "6d9b1e36302070200548853fd5a685074bea6defa4c3fd6f6a94dfcc530717c3"
+    },
+    "tests/story_demon_death_pacing_v96.gd": {
+      "size": 2488,
+      "sha256": "312e4154fc0a9fd0d35a738ded9cc9411935b4f014ae5679f82e783e6a6886a7"
     }
   }
 }

@@ -1897,6 +1897,12 @@ func _activate_demon_realm(restore_position: Vector3 = Vector3.INF) -> void :
 	if members > 0: companions.summon(members,heroes)
 	camera_yaw = 0;smooth_yaw = 0
 	ui.set_navigation(hero.position, demon_realm.return_point(), demon_realm, hero.rotation.y)
+	# Reaching the portal is a genuine guided-story checkpoint. Persist
+	# the safe realm entrance immediately so quitting before the first
+	# boss does not force the player to repeat the entire mountain journey.
+	# Loading an existing save must not rewrite the original surface anchor.
+	if campaign.story.guided_start and mode=="play" and not demo and not campaign.chill and not campaign.survival and not restore_position.is_finite():
+		_save_checkpoint(true)
 	message = "DEMON REALM · Entered the Ashen Wilds";message_timer = 4.0
 
 func _leave_demon_realm() -> void :
@@ -1915,6 +1921,10 @@ func _leave_demon_realm() -> void :
 	saved_checkpoint = saved_surface_checkpoint if saved_surface_checkpoint != Vector3.ZERO else demon_realm.surface_return
 	camera_yaw = PI;smooth_yaw = PI
 	ui.set_navigation(hero.position, demon_realm.entry_world, realm, hero.rotation.y)
+	# Explicit return persists the original surface bonfire rather than
+	# retaining a stale save inside the pocket. No stat or quest changes.
+	if campaign.story.guided_start and mode=="play" and not demo and not campaign.chill and not campaign.survival:
+		_save_checkpoint(true)
 	message = "OBSIDIAN CASTLE · Returned from Demon Realm";message_timer = 4.0
 
 func _enter_interior(kind: String) -> void :

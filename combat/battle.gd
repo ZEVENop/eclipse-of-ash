@@ -2249,12 +2249,30 @@ func _normal_death(a:Node3D)->void:
 	if not a.rig or not a.rig.has("death") or a.position.distance_to(hero.position)>28.:return
 	a.visible=true;a.process_mode=Node.PROCESS_MODE_INHERIT
 	a.rig.player.active=true;a.rig.trigger("death",.055)
-	a.set_meta("normal_death_remaining",1.25)
+	var duration:=1.25
+	# Guided realm guardians retain their actual authored defeat pose until
+	# the animation finishes instead of vanishing on the next quest tick.
+	if campaign.story.guided_start and a.get_meta("demon_actor",false) and a.get_meta("story_objective",false):
+		var clip:Animation=a.rig.player.get_animation(a.rig.animation_for("death"))
+		if is_instance_valid(clip):duration=clampf(clip.length+.18,1.25,4.5)
+		# An aerial keeper descends onto the actual legal floor. Never invent
+		# a solid surface over a lava gap or affect a still-living opponent.
+		if _is_sky_actor(a) and is_instance_valid(demon_realm):
+			var floor_point:=Vector3(a.position.x,demon_realm.height_at(a.position.x,a.position.z),a.position.z)
+			if demon_realm.legal_position(floor_point) and a.position.y>floor_point.y+.25:
+				a.set_meta("demon_death_origin_y",a.position.y)
+				a.set_meta("demon_death_floor_y",floor_point.y)
+				a.set_meta("demon_death_duration",duration)
+	a.set_meta("normal_death_remaining",duration)
 	for child in a.get_children():
 		if child is Label3D:child.hide()
 
 func _normal_corpse_tick(a:Node3D,dt:float)->void:
 	var remaining:float=float(a.get_meta("normal_death_remaining",0.))-dt
+	if a.has_meta("demon_death_duration"):
+		var total:float=float(a.get_meta("demon_death_duration"))
+		var t:float=clampf(1.-maxf(0.,remaining)/maxf(.01,total),0.,1.)
+		a.position.y=lerpf(float(a.get_meta("demon_death_origin_y")),float(a.get_meta("demon_death_floor_y")),smoothstep(0.,.85,t))
 	if remaining<=0. or a.position.distance_to(hero.position)>35.:
 		a.remove_meta("normal_death_remaining");a.hide()
 		if a.rig and is_instance_valid(a.rig.player):a.rig.player.active=false
@@ -2534,7 +2552,10 @@ func _sync_demon_boss() -> void:
 	if id==demon_stage_id and is_instance_valid(demon_boss):return
 	var p:Vector3=_story_demon_point(id)
 	if not p.is_finite() or _safe(p) or not _legal(p) or hero.position.distance_to(p)>58.0:return
-	if is_instance_valid(demon_boss):enemies.erase(demon_boss);demon_boss.queue_free()
+	if is_instance_valid(demon_boss):
+		if campaign.story.guided_start and demon_boss.dead and demon_boss.has_meta("normal_death_remaining"):
+			return
+		enemies.erase(demon_boss);demon_boss.queue_free()
 	demon_boss=spawn_roster(id,p)
 	if is_instance_valid(demon_boss):
 		demon_stage_id=id
