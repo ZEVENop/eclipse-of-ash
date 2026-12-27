@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C55-Hamlet-Leafy-Ground",
-  "native_regressions": "111/111 exact native; original 35 heights/mesh resources, sky, legacy; actual main GL equal draw/primitives; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C56-Skin-Layout-Metadata",
+  "native_regressions": "112/112 exact native; mesh layout equivalence; actual sky/cavalry/party/cache regressions; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 9034,
-      "sha256": "348f897e1e3b17f4db341dfd46178f41c95f5729d7bae9a426aa1cfe99e28512"
+      "size": 9381,
+      "sha256": "272f0a44682d121c916473a4a3d5897fef844d69f7dabf8f83dd852b2ddd2f4d"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19531,8 +19531,8 @@
       "sha256": "d9779d73e8b6084ffd21af17a2c0124bf6de80f54613081fd5568abaa2450e2f"
     },
     "world/skinned_surface_batches_v103.gd": {
-      "size": 7512,
-      "sha256": "ebc217c375f6ae4b709ae60afc19c05c8758a8c9d9bcf8f17bfe10236743d5a8"
+      "size": 7838,
+      "sha256": "219ac819f73c5daa195a1dbabb1ea61b6823f7927419f669368cd890c369a25b"
     },
     "tests/story_sky_skin_batches_v103.gd": {
       "size": 8697,
@@ -19549,6 +19549,10 @@
     "tests/story_hamlet_ground_scan_v107.gd": {
       "size": 2612,
       "sha256": "15032e54e36fc1894f78343a0062a5dacc0f2ae383dd792f1e8fd58f09b3fd9f"
+    },
+    "tests/story_skin_layout_fast_v108.gd": {
+      "size": 4188,
+      "sha256": "5b329a3e2c36f4578aad8881729d6a6c9649eeb2b12541f62bfe8f815ddf3c9a"
     }
   }
 }

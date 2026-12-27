@@ -48,11 +48,15 @@ static func _layout(mesh:ArrayMesh,mi:MeshInstance3D)->Array[Dictionary]:
  var groups:Array[Dictionary]=[]
  for i in range(mesh.get_surface_count()):
   if mesh.surface_get_primitive_type(i)!=Mesh.PRIMITIVE_TRIANGLES:return []
-  var a:Array=mesh.surface_get_arrays(i)
-  if a.size()!=Mesh.ARRAY_MAX or a[Mesh.ARRAY_VERTEX]==null or a[Mesh.ARRAY_INDEX]==null:return []
-  for j in range(Mesh.ARRAY_CUSTOM0,Mesh.ARRAY_CUSTOM3+1):
-   if a[j]!=null and not a[j].is_empty():return []
+  # The imported ArrayMesh format already encodes which arrays exist.
+  # Avoid decompressing every vertex/skin channel at EACH streamed actor
+  # spawn merely to verify presence. The actual merge still decodes all
+  # attributes once on a cache miss.
   var fmt:int=mesh.surface_get_format(i)
+  if not (fmt&Mesh.ARRAY_FORMAT_VERTEX) or not (fmt&Mesh.ARRAY_FORMAT_INDEX):return []
+  if mesh.surface_get_array_len(i)<=0 or mesh.surface_get_array_index_len(i)<=0:return []
+  var custom:int=Mesh.ARRAY_FORMAT_CUSTOM0|Mesh.ARRAY_FORMAT_CUSTOM1|Mesh.ARRAY_FORMAT_CUSTOM2|Mesh.ARRAY_FORMAT_CUSTOM3
+  if fmt&custom:return []
   var material:Material=mi.get_active_material(i)
   var base:Material=mesh.surface_get_material(i)
   var target:int=-1
