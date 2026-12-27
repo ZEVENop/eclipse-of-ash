@@ -45,6 +45,8 @@ var villagers: Array[Dictionary] = []
 var street_props: Array[Node3D] = []
 var puddles: Array[MeshInstance3D] = []
 var grounded_materials: Dictionary = {}
+var guided_ashlar_enabled:=false
+var guided_ashlar_originals:Dictionary={}
 var motes: MultiMeshInstance3D
 var mote_offsets: Array[Vector3] = []
 var mote_phase: Array[float] = []
@@ -707,7 +709,36 @@ func _tone_surface_asset(n:Node3D,path:String,p:Vector3)->void:
 					m.albedo_color=Color(.61,.68,.47)
 				else:continue
 				grounded_materials[key]=m
+				if guided_ashlar_enabled:_apply_guided_ashlar(key,m)
 			mi.set_surface_override_material(i,grounded_materials[key])
+
+# Guided bridge guards' stonework only: use original weathered ashlar
+# art on the existing exact tower/gatehouse meshes, not rock, sky or castle.
+# Shared resources are retained by the native static scenery batches.
+func _apply_guided_ashlar(key:String,m:StandardMaterial3D)->void:
+	if not (key.begins_with("tower.glb:") or key.begins_with("gatehouse.glb:")):return
+	var label:String=m.resource_name.to_lower()
+	if not (label.contains("masonry") or label.contains("limestone")):return
+	if guided_ashlar_originals.has(key):return
+	guided_ashlar_originals[key]={"mat":m,"tex":m.albedo_texture,"tint":m.albedo_color,"normal":m.normal_enabled,"normtex":m.normal_texture,"scale":m.normal_scale}
+	m.albedo_texture=load("res://assets/world/weathered_ashlar_v113.jpg")
+	m.albedo_color=Color(.70,.72,.75)
+	m.normal_texture=load("res://assets/world/weathered_ashlar_normal_v113.png");m.normal_scale=.36
+	m.normal_enabled=quality=="high" or (quality=="medium" and not mobile_scene)
+	surface_amendments["guided_ashlar_"+key]=m
+
+func set_guided_ashlar(enabled:bool)->void:
+	guided_ashlar_enabled=enabled
+	if enabled:
+		for key in grounded_materials:_apply_guided_ashlar(str(key),grounded_materials[key])
+	else:
+		for key in guided_ashlar_originals:
+			var entry:Dictionary=guided_ashlar_originals[key]
+			var m:StandardMaterial3D=entry.mat
+			if is_instance_valid(m):
+				m.albedo_texture=entry.tex;m.albedo_color=entry.tint;m.normal_texture=entry.normtex;m.normal_scale=entry.scale;m.normal_enabled=entry.normal
+			surface_amendments.erase("guided_ashlar_"+key)
+		guided_ashlar_originals.clear()
 
 func land_model(name: String, x: float, z: float, s: float = 1.0, yaw: float = 0.0, offset: float = 0.0) -> Node3D:
 	return model("res://assets/world/" + name + ".glb", Vector3(x, height_at(x, z) + offset, z), Vector3.ONE * s, yaw)

@@ -8,7 +8,7 @@ Open `project.godot` in **Godot 4.3**, allow the resource import to finish, then
 
 ## Status: The Debt of Heaven — Simple Quality Development 0.23
 
-- 116/116 native regression scripts passed. Verification includes the original game regressions, guided mission, AI/traffic pacing, animated Fallen Knight, story voices, adaptive detail, guided lighting, and preview memory release. Nearby over-budget ordinary flyers suspend cleanly while original large skyline creatures retain independent motion.
+- 117/117 native regression scripts passed. Verification includes the original game regressions, guided mission, AI/traffic pacing, animated Fallen Knight, story voices, adaptive detail, guided lighting, and preview memory release. Nearby over-budget ordinary flyers suspend cleanly while original large skyline creatures retain independent motion.
 - This is an in-development source checkpoint, not a production Android release. Real-device performance and Play Store compatibility testing remain open.
 - New Game opens a guided playable campaign with class selection, NPC conversations, a physical coat-patch quest, GPS, smith reinforcement, and persisted progress. Original world, alternate modes, and existing campaign objectives remain. The separate four-minute The Debt of Heaven cinematic preview is not embedded.
 - Guided Story uses the alternate Fallen Knight armor from the original art study, five original previously approved story voice cues, more atmospheric night-ground lighting, adaptive environment details, and freed class-preview meshes on entry to gameplay. The original Cobalt Knight and non-guided modes remain intact. The packed GLB retains geometry, 26 original animation clips, and exact decoded texture pixels; Godot regenerates its embedded texture derivatives on clean import.
@@ -38,6 +38,7 @@ Open `project.godot` in **Godot 4.3**, allow the resource import to finish, then
 - Guided learned Emerald Rune Burst uses a single translucent segmented ground ribbon instead of an opaque solid-green torus; visual radius is clipped to the original bridge deck where applicable. Actual damage, cost, enemy knockback and physical terrain unchanged. Independent actual native GL first/third person proof; no handset claim.
 - Guided first three story scouts use a weathered derivative of the existing UV atlas and fine normal. Original rig, motion, physical hit logic and exact legacy override remain. Independent native GL draw and primitive equality. Handset performance not measured.
 - Mobile medium/low distant living face trees use existing native imported LODs; nearest instances, original eye animation, geometry and high/legacy restoration retained. Actual native GL comparisons. Handset performance not measured.
+- Original guided tower and gatehouse stonework uses weathered procedural ashlar with existing credited CC0 scan detail. Six shared original material instances, exact collision and layout, native GL geometry and draw equality. Handset performance not measured.
 - Only the normal Android player export preset is included. Production signing keys and private recordings are not included.
 
 For Android development, install the official Godot 4.3 Android export templates and configure the Android SDK/JDK in Godot. Do not regenerate the included runtime assets unless intentionally rebuilding artwork.

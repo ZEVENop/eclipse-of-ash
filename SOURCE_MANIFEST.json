@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C60-Distant-Living-Tree-LOD",
-  "native_regressions": "116/116 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C61-Guided-Weathered-Ashlar",
+  "native_regressions": "117/117 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 10510,
-      "sha256": "85d78728f95cfcd16cfd728b00aea122e357cb1768926b7554c2cef147362468"
+      "size": 10771,
+      "sha256": "f7461c86923d8f75aeb250321ac852d34bc963c76e4f80d8acb245f721554557"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 135069,
-      "sha256": "679e13bcc7d0acb92dbd3864e1731d90cd74d87746e534cda2670831ac29637a"
+      "size": 135260,
+      "sha256": "8ad8e923b381bf0adb32159abcc6c445d74c82438ac85ac72d41639b3a23a237"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 92393,
-      "sha256": "2032ac8d44b21d65c054ae47bcd30dacab1be00cc65c619b3996522718e9bc65"
+      "size": 94111,
+      "sha256": "fa0b91f3b378a2aa6a2917f2ffa03af54ed462648107b1ff33cf3ca2df2591fe"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -19609,6 +19609,30 @@
     "tests/story_face_tree_mobile_lod_v112.gd": {
       "size": 2607,
       "sha256": "44cf4127b9e7fddff9f2620d24dc292e1b36eeddea18d1a2abdae25b059f6d50"
+    },
+    "tests/story_guided_ashlar_v113.gd": {
+      "size": 2623,
+      "sha256": "274e2da4ab26f714583d7d122e475709586dddbe50b958e5e542b3f81ec58a7e"
+    },
+    "art/weathered_ashlar_v113.py": {
+      "size": 2516,
+      "sha256": "84bdb91c22de3d99dbd01ebab330e41683907eb171f44cb4276a1e2349e3279b"
+    },
+    "assets/world/weathered_ashlar_v113.jpg": {
+      "size": 190224,
+      "sha256": "539adfd13ec8f8259f5fc91cab921eb67ba25f9240ade8e1c82151dbd80d9b6b"
+    },
+    "assets/world/weathered_ashlar_v113.jpg.import": {
+      "size": 809,
+      "sha256": "d09448ca6f95d929eca23cb4f8185621982cfa9f00f14b58fde5bf262285b249"
+    },
+    "assets/world/weathered_ashlar_normal_v113.png": {
+      "size": 487199,
+      "sha256": "c87cabf329c51b71a5a5d5fb1de83a70c020bebe89b511ad55841eab093b6260"
+    },
+    "assets/world/weathered_ashlar_normal_v113.png.import": {
+      "size": 830,
+      "sha256": "1142afc1ed202a3b8124952bb708d30d586979984499605b1be6980fac99765e"
     }
   }
 }
