@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C48-Ashen-Art",
-  "native_regressions": "104/104 native; actual paired native GL, 324 exact fragment transforms, actual refuge rest and Soul Reaper defeat; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C49-Bridge-Traffic-Covenant",
+  "native_regressions": "105/105 native; actual both-way bridge traffic and native rail clearance; real NPC testimonies and Covenant epilogue; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 7038,
-      "sha256": "9fa14287caeadb26b87826d390ac43011090ec256839951194b1426605912bbc"
+      "size": 7296,
+      "sha256": "f8b3b58b31e6c5d0e8d868da7eff4e6fc40e63ef7ef2ba61c4dd9918a7e5c71f"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19403,8 +19403,8 @@
       "sha256": "ee114127d5a9e0f358c1ada98b1d67e889d17094ce434c989c95aef321dd78ae"
     },
     "world/travelers.gd": {
-      "size": 16789,
-      "sha256": "5c3daa6e61f889c5c5b3eb7362414575894c1b81b78c1dda117b790222979428"
+      "size": 17909,
+      "sha256": "b47cd1c3518ccef18733f38d4fad085aa21e57d1118747da29892e5dfabe838e"
     },
     "world/travelers.gd.uid": {
       "size": 19,
@@ -19505,6 +19505,10 @@
     "tests/story_ashen_surface_v99.gd": {
       "size": 3459,
       "sha256": "cdfb1901bb372ec395cd5c3e57817731c4d9f31d0e40fedb05286179e2f54fd2"
+    },
+    "tests/story_bridge_traffic_v100.gd": {
+      "size": 3494,
+      "sha256": "7fad52c9173d93370929823ea83d4f865f7bfd6ccce4cadb88489c6852196770"
     }
   }
 }

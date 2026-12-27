@@ -74,8 +74,8 @@ func _yield_factor(c:Dictionary)->float:
 	var factor:=1.0
 	for offset in [0.0,-2.65]:
 		var d:float=float(c.distance)+offset
-		var p:=_point(c,d)
-		var f:Vector2=(_point(c,d+0.4)-_point(c,d-0.4)).normalized()
+		var p:=_bridge_lane_point(c,d)
+		var f:Vector2=(_bridge_lane_point(c,d+0.4)-_bridge_lane_point(c,d-0.4)).normalized()
 		var ground:=_at(c,d).y
 		for obstacle in avoidance:
 			if absf(obstacle.y-ground)>2.0:continue
@@ -293,8 +293,29 @@ func _point(c:Dictionary,d:float)->Vector2:
 		else:hi=mid
 	return path[lo].lerp(path[hi],(d-lens[lo])/maxf(0.001,lens[hi]-lens[lo]))
 
-func _at(c:Dictionary,d:float)->Vector3:
+func _bridge_lane_point(c:Dictionary,d:float)->Vector2:
 	var p:=_point(c,d)
+	# The original 0.95m loop lanes are appropriate for ordinary roads,
+	# but a full-width physical wagon can occupy the center of Heliac
+	# Bridge and deadlock against a mounted player. Reserve a central
+	# passage; use both original traffic directions and leave real rails,
+	# wagon geometry and colliders intact. Blend only near bridge ends.
+	if p.y>=realm.HELIAC_NORTH or p.y<=realm.HELIAC_SOUTH:return p
+	var center:float=realm.path_x(p.y)
+	var lateral:float=p.x-center
+	if absf(lateral)>2.15:return p
+	var direction:Vector2=_point(c,d+.4)-_point(c,d-.4)
+	if absf(direction.y)<absf(direction.x)*.7:return p
+	var side:float=signf(lateral)
+	if absf(lateral)<.22:side=-signf(direction.y)
+	var weight:float=smoothstep(0.,6.,minf(realm.HELIAC_NORTH-p.y,p.y-realm.HELIAC_SOUTH))
+	# 1.72m center offset plus 0.775m wagon half-width leaves 0.555m
+	# before rail center at 2.94m; central gap 1.89m fits mounted capsule.
+	var target:float=center+side*1.72
+	return Vector2(lerpf(p.x,target,weight),p.y)
+
+func _at(c:Dictionary,d:float)->Vector3:
+	var p:=_bridge_lane_point(c,d)
 	return Vector3(p.x,realm.height_at(p.x,p.y)+0.028,p.y)
 
 func _orient(node:Node3D,c:Dictionary,d:float,span:float)->void:
