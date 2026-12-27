@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C61-Guided-Weathered-Ashlar",
-  "native_regressions": "117/117 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C62-Original-Rock-Mipmaps",
+  "native_regressions": "118/118 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 10771,
-      "sha256": "f7461c86923d8f75aeb250321ac852d34bc963c76e4f80d8acb245f721554557"
+      "size": 11042,
+      "sha256": "9223fffdaddeddb313a8f7e0232a41bab62f5cdafa202c36f3d30b6dbc4960c5"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16115,8 +16115,8 @@
       "sha256": "780128a5757920a7e30c50042e8975e8333ef4ae5809b30bb5be6a2f9fec3ec5"
     },
     "assets/pbr/lichen_rock_diff.jpg.import": {
-      "size": 793,
-      "sha256": "19f01ab200ce06c7f64670ba71973b3156f757b465bdf2d403a3730212a4832f"
+      "size": 792,
+      "sha256": "046bd732e1311c956f5888d33f7c42ae5c4bb1259c2fdfda2f9cbeabe9369635"
     },
     "assets/pbr/rocks_ground_02_diff.jpg": {
       "size": 881510,
@@ -19633,6 +19633,10 @@
     "assets/world/weathered_ashlar_normal_v113.png.import": {
       "size": 830,
       "sha256": "1142afc1ed202a3b8124952bb708d30d586979984499605b1be6980fac99765e"
+    },
+    "tests/story_lichen_mipmaps_v114.gd": {
+      "size": 2537,
+      "sha256": "25d13c396faaa616a15bb7d4be33df20a4372fe6c0056ad3d087effd10a59308"
     }
   }
 }
