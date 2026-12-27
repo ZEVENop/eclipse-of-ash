@@ -768,7 +768,7 @@ func _poly_trail(points: PackedVector2Array, half_width: float, stone: bool = fa
 func _compact_controls() -> Array:
 	var defs: Array = []
 	defs.append([Vector2(realm.path_x(84), 84), Vector2(9, 126), Vector2(-17, 174), Vector2(22, 221), Vector2(5, 278)])
-	defs.append([Vector2(5, 278), Vector2(115, 284), Vector2(247, 230), Vector2(306, 112), Vector2(267, -12), Vector2(289, -128), Vector2(220, -243), Vector2(102, -302), Vector2(-82, -298), Vector2(-221, -248), Vector2(-294, -127), Vector2(-267, 2), Vector2(-301, 131), Vector2(-209, 248), Vector2(-95, 286), Vector2(5, 278)])
+	defs.append([Vector2(5, 278), Vector2(115, 284), Vector2(247, 230), Vector2(306, 112), Vector2(267, -12), Vector2(289, -128), Vector2(220, -243), Vector2(102, -302), Vector2(90,-309), Vector2(76,-321), Vector2(50,-322), Vector2(20,-323), Vector2(-10,-323), Vector2(-40,-323), Vector2(-65,-320), Vector2(-75,-306), Vector2(-83,-304), Vector2(-94,-300), Vector2(-221, -248), Vector2(-294, -127), Vector2(-267, 2), Vector2(-301, 131), Vector2(-209, 248), Vector2(-95, 286), Vector2(5, 278)])
 	for side in [-1.0, 1.0]:
 		defs.append([Vector2(realm.path_x(-10) + side * 19, -10), Vector2(side * 49, 3), Vector2(side * 96, 18), Vector2(side * 166, -1), Vector2(side * 267, -12)])
 
@@ -793,6 +793,10 @@ func _compact_controls() -> Array:
 	defs.append([Vector2(267, -12), Vector2(335, 8), Vector2(400, 60)])
 	defs.append([Vector2(102, -302), Vector2(48, -354), Vector2(-20, -400)])
 	defs.append([Vector2(-267, 2), Vector2(-335, -22), Vector2(-400, -60)])
+	# The railed castle descent ends at (-82,-298). The former outer
+	# loop turned back across its solid side railing. A short actual
+	# southern landing track joins the loop beyond the open rail end.
+	defs.append([Vector2(-82,-298),Vector2(-83,-300),Vector2(-83,-302),Vector2(-83,-304)])
 	return defs
 
 func _prepare_outer_grade() -> void :

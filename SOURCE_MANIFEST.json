@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C43-Warden-Connected-Physical-Road",
-  "native_regressions": "98/98 native; separate actual continuous mounted Warden route and real boss defeat; prior physical campaign milestones, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C44-Physical-Portal-Road",
+  "native_regressions": "99/99 native; actual continuous mounted portal route and real realm transition, prior physical campaign milestones; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 5567,
-      "sha256": "d2245f230093c07105b84fd80adcb07cc147e77e54f981ccc454f52a3e67d48b"
+      "size": 5849,
+      "sha256": "ed34873404c4184f8db59a6726d814e9356f0a7ed658d2dc14a848d3bf23e0af"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -18923,8 +18923,8 @@
       "sha256": "c35c7cc8da4bbacae2a54f2c8ce985b6f771b3f371afb73330da7fdcefda4abb"
     },
     "ui/kingdom_map.gd": {
-      "size": 46408,
-      "sha256": "657c97bd4b89031f844b02dcb895efd26526710836f298833d9198fd77b4cff2"
+      "size": 47336,
+      "sha256": "8d4c261fcc20a0f4ce63cf409b491cfe142a61361fe7cbc765291660d5154bf1"
     },
     "ui/kingdom_map.gd.uid": {
       "size": 19,
@@ -19259,8 +19259,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 56640,
-      "sha256": "8de724c1a01ff9af7eac014fc76afbef9a1a8576604f0ea42cf69988f468840e"
+      "size": 57093,
+      "sha256": "0980677f06f6fab30bb6dcfdea9529298d218860a7e4eaa6a0da9788df3036ee"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -19481,6 +19481,10 @@
     "tests/story_boss_road_connectivity_v93.gd": {
       "size": 4761,
       "sha256": "554d8f73a3cfc81378d78d2b5721a044e47e2f4a3bced9946d92144e6e78d7da"
+    },
+    "tests/story_portal_rail_route_v94.gd": {
+      "size": 3870,
+      "sha256": "56f74ff82e3fd9f8cc3e8cd1c838cfe658fde0725e3c5eb069555681cc54d63c"
     }
   }
 }

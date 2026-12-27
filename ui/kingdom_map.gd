@@ -281,6 +281,15 @@ func _make_graph(realm:Node)->void:
 	var next_id:=0
 	var owners:Dictionary={}
 	var long_owners:Dictionary={}
+	# Physically railed castle descent is only open at its two endpoints.
+	# A nearby parallel road node must not create a shortcut through rails.
+	var guarded_nodes:Dictionary={}
+	var bypass_start:=Vector2.INF;var bypass_end:=Vector2.INF
+	if realm.has_method("castle_bypass_route"):
+		var bypass:Array=realm.castle_bypass_route()
+		if bypass.size()>2:
+			bypass_start=Vector2(bypass[0].x,bypass[0].z)
+			bypass_end=Vector2(bypass[-1].x,bypass[-1].z)
 	var road_id:=0
 	for raw in source:
 		var arr:=PackedVector2Array(raw)
@@ -290,12 +299,14 @@ func _make_graph(realm:Node)->void:
 		for i in range(arr.size()-1):
 			# Index all true original road segments, not a schematic suggestion.
 			_add_segment(arr[i],arr[i+1])
+		var guarded_road:bool=bypass_start.is_finite() and ((arr[0].distance_to(bypass_start)<.15 and arr[-1].distance_to(bypass_end)<.15) or (arr[0].distance_to(bypass_end)<.15 and arr[-1].distance_to(bypass_start)<.15))
 		var long_road:=extent>1000 and arr[0].distance_to(arr[-1])>400.0
 		long_owners[road_id]=long_road
 		var sampled:=_sample(arr,10.0 if long_road else 4.0)
 		var previous:=-1
 		for v in sampled:
 			var key:=_cell(v,NODE_CELL)
+			var guarded_interruption:bool=guarded_road and minf(v.distance_to(bypass_start),v.distance_to(bypass_end))>.9
 			var near_ids:Array[int]=[]
 			var id:=-1
 			for ox in [-1,0,1]:
@@ -303,6 +314,7 @@ func _make_graph(realm:Node)->void:
 					for other in node_cells.get(key+Vector2i(ox,oy),[]):
 						var d:float=graph.get_point_position(other).distance_to(v)
 						var owner:int=owners.get(other,-1)
+						if owner!=road_id and (guarded_interruption or bool(guarded_nodes.get(other,false))):continue
 						var join:float=8.0 if long_road or bool(long_owners.get(owner,false)) else 5.0
 						if d<1.2:id=other
 						elif d<=join and owner!=road_id:near_ids.append(other)
@@ -311,6 +323,7 @@ func _make_graph(realm:Node)->void:
 				next_id+=1
 				graph.add_point(id,v)
 				owners[id]=road_id
+				if guarded_interruption:guarded_nodes[id]=true
 				if not node_cells.has(key):node_cells[key]=[]
 				node_cells[key].append(id)
 			if previous>=0 and previous!=id and not graph.are_points_connected(previous,id):graph.connect_points(previous,id)
