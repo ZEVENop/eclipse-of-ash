@@ -154,6 +154,8 @@ func _init_materials()->void:
 	_material("cloth","res://assets/world/tower_Cloth.png",Color(0.63,0.38,0.32),0.98)
 	_material("rugred","",Color(0.36,0.075,0.073),0.99)
 	_material("rugborder","",Color(0.61,0.35,0.13),0.96)
+	var woven:=_material("woven_runner","res://assets/world/tavern_woven_runner_v109.jpg",Color(.84,.82,.79),.99)
+	woven.metallic_specular=.09;woven.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_material("parchment","",Color(0.75,0.62,0.34),0.91)
 	_material("bookgreen","",Color(0.15,0.34,0.18),0.96)
 	_material("bookviolet","",Color(0.32,0.14,0.40),0.96)
@@ -483,14 +485,22 @@ func _lantern(p:Vector3)->void:
 	_beam(p+Vector3(0,0.31,0),p+Vector3(0,0.67,0),0.035,"iron")
 
 func _rug(p:Vector3,dim:Vector2)->void:
-	var h:float=FLOOR_Y+0.014
-	_box(Vector3(p.x,h,p.z),Vector3(dim.x,0.024,dim.y),"rugred")
-	for side in [-1.0,1.0]:
-		_box(Vector3(p.x+side*(dim.x/2-0.08),h+0.013,p.z),Vector3(0.12,0.009,dim.y-0.05),"rugborder")
-		_box(Vector3(p.x,h+0.013,p.z+side*(dim.y/2-0.08)),Vector3(dim.x-0.07,0.009,0.12),"rugborder")
-	for i in range(3):
-		var z:float=p.z+(float(i)-1.0)*dim.y*0.23
-		_box(Vector3(p.x,h+0.018,z),Vector3(0.42,0.008,0.42),"rugborder",false,Vector3(0,PI/4,0))
+	# Real low-profile UV-mapped woven textile, not shiny raised border
+	# blocks. Preserve the exact walkable floor and previous runner bounds;
+	# maximum visible relief is only 22mm, no collision added.
+	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nx:int=4;var nz:int=16
+	for iz in range(nz):
+		for ix in range(nx):
+			var ax:float=float(ix)/nx;var bx:float=float(ix+1)/nx
+			var az:float=float(iz)/nz;var bz:float=float(iz+1)/nz
+			for uv in [Vector2(ax,az),Vector2(bx,az),Vector2(bx,bz),Vector2(ax,az),Vector2(bx,bz),Vector2(ax,bz)]:
+				var edge:float=maxf(absf(uv.x-.5)*2.,absf(uv.y-.5)*2.)
+				var waviness:float=sin(uv.y*101.4)*.0035*pow(edge,6.)
+				var h:float=.014+.003*sin(uv.x*7.1+uv.y*11.2)+.002*cos(uv.y*31.8)
+				st.set_uv(uv);st.add_vertex(Vector3((uv.x-.5)*dim.x+waviness,FLOOR_Y+h,(uv.y-.5)*dim.y))
+	st.generate_normals();st.index()
+	_visual(st.commit(),Vector3(p.x,0.,p.z),"woven_runner")
 
 func _bench(p:Vector3,length:float)->void:
 	_box(p+Vector3(0,0.55,0),Vector3(length,0.12,0.46),"oak",true)

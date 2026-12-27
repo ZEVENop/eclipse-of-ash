@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C56-Skin-Layout-Metadata",
-  "native_regressions": "112/112 exact native; mesh layout equivalence; actual sky/cavalry/party/cache regressions; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C57-Woven-Interior-Runners",
+  "native_regressions": "113/113 clean exact native repeat; first native engine SIG11 retained; actual woven surfaces and original physical interiors, independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 9381,
-      "sha256": "272f0a44682d121c916473a4a3d5897fef844d69f7dabf8f83dd852b2ddd2f4d"
+      "size": 9673,
+      "sha256": "bd8bab49f53c2b76977f31c40f49596461126ba45c9fa5b3ed96b909794fe5b1"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19191,8 +19191,8 @@
       "sha256": "7e78ad7183be2559560ca6438f034f38fff5358fbeadd89c1d42c44ffcab274e"
     },
     "world/interiors.gd": {
-      "size": 38890,
-      "sha256": "faf78fca184ce4d5a66808f3af15ba60cb919e75a7cd2068b3ef2601b64f1d6e"
+      "size": 39579,
+      "sha256": "da078741eed5e79e742c9a44522411a84c71b270b2adc127402e97be7aa5b778"
     },
     "world/interiors.gd.uid": {
       "size": 20,
@@ -19553,6 +19553,22 @@
     "tests/story_skin_layout_fast_v108.gd": {
       "size": 4188,
       "sha256": "5b329a3e2c36f4578aad8881729d6a6c9649eeb2b12541f62bfe8f815ddf3c9a"
+    },
+    "assets/world/tavern_woven_runner_v109.jpg": {
+      "size": 341718,
+      "sha256": "c63d31b86de51e8c5a0025eb696b8e6238630c5dff19a4a6f8d44f5269ba5604"
+    },
+    "assets/world/tavern_woven_runner_v109.jpg.import": {
+      "size": 817,
+      "sha256": "bd5fb3eec98d7a0e3de996e85e39ee88c724bd38a14feb55ab399082507a2fa1"
+    },
+    "tests/story_room_runner_v109.gd": {
+      "size": 2478,
+      "sha256": "bb652969e03b1d21e498fa9b9122210d4f0f33032604ee78a86c65ef060313e1"
+    },
+    "art/tavern_woven_runner_v109.py": {
+      "size": 2314,
+      "sha256": "0cad144a2de4c3cf5d3ae57855407e9f1b956f446e27e77e31ccbd7219cafd53"
     }
   }
 }
