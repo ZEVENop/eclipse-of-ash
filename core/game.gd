@@ -158,6 +158,8 @@ var storm_bolt: MeshInstance3D
 var rain: GPUParticles3D
 var arc: MeshInstance3D
 var sigil_marker: MeshInstance3D
+const DebtMission=preload("res://story/debt_of_heaven_mission.gd")
+var debt_patch:Node3D
 var step_time: = 0.0
 var hearth_clock: = 0.0
 var frames: = 0
@@ -372,6 +374,13 @@ func make_fx() -> void :
 	sigil_marker.position = Vector3(realm.path_x(-101) + 1.6, realm.height_at(realm.path_x(-101) + 1.6, -101) + 0.27, -101)
 	sigil_marker.rotation.z = 0.18
 	sigil_marker.hide()
+	debt_patch=preload("res://world/debt_patch.gd").new()
+	debt_patch.name="IvoCoatPatch"
+	add_child(debt_patch)
+	debt_patch.build()
+	var patch_z:float=-47.5
+	var patch_x:float=realm.path_x(patch_z)+1.25
+	debt_patch.position=Vector3(patch_x,realm.road_y(patch_z)+.025,patch_z)
 	rain = GPUParticles3D.new()
 	rain.amount = 400
 	rain.lifetime = 1.25
@@ -496,6 +505,9 @@ func action(n: String) -> void :
 	if is_instance_valid(npc_dialogue) and npc_dialogue.is_open(): return
 	if n.begins_with("class_"):
 		_select_class(n.trim_prefix("class_"))
+		return
+	if n=="story_guided_start" and mode=="menu":
+		campaign.story.guided_start=true
 		return
 	if n == "continue" and mode == "menu":
 		_load_checkpoint()
@@ -1072,6 +1084,7 @@ func _physics_process(dt: float) -> void :
 		_save_checkpoint(true)
 		sound.cue("coin", hero.position)
 
+	_update_debt_patch()
 	var storm:bool=_near_storm_ascent(hero.position,false)
 	rain.emitting = storm
 	rain.position = hero.position + Vector3(0, 7, 0)
@@ -1111,6 +1124,10 @@ func _physics_process(dt: float) -> void :
 			if battle.has_method("story_destination"):
 				var story_destination: Vector3 = battle.story_destination()
 				if story_destination.is_finite(): goal_pos = story_destination
+		var debt_target:Dictionary=_debt_navigation()
+		if not debt_target.is_empty():
+			goal_pos=debt_target.position
+			local_story_pin=debt_target.get("local",Vector3.INF)
 		if is_instance_valid(survival) and survival.active:
 			goal_pos = survival.target_position()
 			ui.set_survival_map(true,survival.map_encounter_pins())
@@ -1153,6 +1170,7 @@ func _physics_process(dt: float) -> void :
 		var near = _near_interior_pin()
 		near_interaction = not near.is_empty() or interiors.exit_trigger(interior_kind, hero.position)
 		hint = "TALK · " + str(near.get("title", "Exit through doorway")) if not near.is_empty() else "Exit through the doorway"
+	elif _near_debt_patch(): hint = "TALK · RECOVER IVO’S COAT PATCH"
 	elif resting: hint = "TALK · STAND UP · Drag camera to watch the sky"
 	elif is_instance_valid(_near_bonfire()): hint = "TALK · SIT AND REST AT BONFIRE"
 	elif not door.is_empty():
@@ -1163,7 +1181,7 @@ func _physics_process(dt: float) -> void :
 	elif hero.position.distance_to(beacon.position) < 5: hint = "TALK · LIGHT ECLIPSE BEACON"
 	elif indoors_castle: hint = "YOUR KEEP · Safe to rest and explore."
 	elif realm.alchemist and hero.position.distance_to(realm.alchemist.position) < 5.5: hint = "TALK · Thornwick alchemist"
-	elif is_instance_valid(gnome) and hero.position.distance_to(gnome.position) < 3.5: hint = "TALK · Bell-Tower Gnome"
+	elif is_instance_valid(gnome) and hero.position.distance_to(gnome.position) < 3.5: hint = "TALK · Ivo, returned soldier"
 	elif is_instance_valid(villages) and villages.safe_zone(hero.position): hint = "SAFE ZONE · " + villages.zone_name(hero.position)
 	elif battle._safe(hero.position): hint = "SAFE ZONE"
 	elif storm: hint = "STORM ASCENT · Follow the winding road"
@@ -1642,7 +1660,7 @@ func _build_interior_npcs() -> void :
 		var x: float = realm.path_x(z) + 3.4
 		gnome.configure(gnome_path, "npc", 100, Vector3(x, realm.height_at(x, z), z), 0.82)
 		NPCPresentation.configure(gnome,"ivo",.82)
-		NPCPresentation.make_label(gnome,"Ivo · Bell keeper",float(gnome.get_meta("npc_portrait_height",.95)))
+		NPCPresentation.make_label(gnome,"Ivo · Returned soldier",float(gnome.get_meta("npc_portrait_height",.95)))
 
 func _near_door() -> Dictionary:
 	if is_instance_valid(survival) and survival.active: return {}
@@ -2043,6 +2061,37 @@ func _build_hoof_dust() -> void :
 	hoof_dust.draw_pass_1 = mesh
 	add_child(hoof_dust)
 
+func _debt_active()->bool:
+	return not campaign.chill and not campaign.survival and campaign.ending.is_empty() and DebtMission.active(campaign.story.debt_phase)
+
+func _update_debt_patch()->void:
+	if not is_instance_valid(debt_patch):return
+	var show_patch:bool=_debt_active() and campaign.story.debt_phase==DebtMission.RECOVER_PATCH and interior_kind.is_empty() and not _in_demon_realm() and hero.position.distance_to(debt_patch.position)<35.0
+	if show_patch and not debt_patch.visible:
+		debt_patch.position.y=_floor_y(debt_patch.position)+.024
+	debt_patch.visible=show_patch
+
+func _near_debt_patch()->bool:
+	return is_instance_valid(debt_patch) and _debt_active() and campaign.story.debt_phase==DebtMission.RECOVER_PATCH and interior_kind.is_empty() and not _in_demon_realm() and not swimming and not riding and hero.position.distance_to(debt_patch.position)<2.3
+
+func _debt_navigation()->Dictionary:
+	if not _debt_active():return {}
+	if _in_demon_realm():return {"position":demon_realm.return_point()}
+	match campaign.story.debt_phase:
+		DebtMission.FIND_IVO:
+			if is_instance_valid(gnome):return {"position":gnome.position}
+		DebtMission.RECOVER_PATCH:
+			if is_instance_valid(debt_patch):return {"position":debt_patch.position}
+		DebtMission.RETURN_MARA,DebtMission.VISIT_BRANN:
+			var room:String="tavern" if campaign.story.debt_phase==DebtMission.RETURN_MARA else "blacksmith"
+			var pin_id:String="tavernkeep" if room=="tavern" else "upgrade_forge"
+			var result:Dictionary={"position":interiors.exit_spawn(room)}
+			if interior_kind==room:
+				for pin in interiors.interaction_pins(room):
+					if str(pin.id)==pin_id:result["local"]=pin.position;break
+			return result
+	return {}
+
 func _interact() -> void :
 	if ui.overlay_open() or (is_instance_valid(npc_dialogue) and npc_dialogue.is_open()): return
 	if _in_demon_realm():
@@ -2102,6 +2151,14 @@ func _interact() -> void :
 				_save_checkpoint()
 		else: message = "The iron seal and the storm road await. The beacon cannot answer yet."
 		message_timer = 4
+		return
+	if _near_debt_patch():
+		campaign.story.debt_phase=DebtMission.RETURN_MARA
+		debt_patch.hide()
+		message="COAT PATCH RECOVERED · Three crooked red stitches. Return to Mara."
+		message_timer=4.0
+		_save_checkpoint(true)
+		sound.cue("coin",hero.position)
 		return
 	if is_instance_valid(gnome) and hero.position.distance_to(gnome.position) < 3.5:
 		_open_npc_dialogue("gnome", gnome.position)
@@ -2309,10 +2366,12 @@ func _npc_reply(choice:String) -> void:
 	if not story_result.is_empty():
 		if bool(story_result.get("changed",false)):
 			battle.coins+=int(story_result.get("gold",0))
+			battle.armor_level+=int(story_result.get("armor",0))
 			if int(story_result.get("potion",0))>0:
 				if is_instance_valid(economy):economy._add("health_potion",int(story_result.potion))
 				else:battle.flasks+=int(story_result.potion)
 			_save_checkpoint(true)
+			_update_debt_patch()
 			sound.cue("bell",hero.position,-13)
 		_npc_page(str(story_result.get("line","")))
 		return
@@ -2341,12 +2400,15 @@ func _npc_reply(choice:String) -> void:
 			battle.health=battle.max_health
 			battle.mana=battle.max_mana
 			battle.flasks=3
-			reply="Rest, and take three flasks. Riel is across the room. The king erased our soldiers' names; she can show you what survived."
+			reply="Rest, and take three flasks. Riel is across the room. A soldier returned wearing a coat I mended. Riel may know what became of his name."
 			if not campaign.chill:_save_checkpoint(true)
 		"riel":
 			campaign.riel=true
 			battle.skills_unlocked=true
 			reply=campaign.story.lesson(current_class)+" Three Eclipse skills are yours." if not campaign.chill else "Three Eclipse skills are yours. Use them wisely." 
+			if campaign.story.guided_start and campaign.tavernkeeper and not campaign.chill and not campaign.survival and campaign.story.debt_phase==DebtMission.INACTIVE:
+				campaign.story.debt_phase=DebtMission.FIND_IVO
+				reply+=" Mara fears the man at the bridge is her son. Find Ivo."
 			if not campaign.chill:_save_checkpoint(true)
 		"alchemy_vendor","cauldron":
 			if battle.max_mana>=150.0:return
@@ -2451,16 +2513,16 @@ func _save_checkpoint(keep_position:bool=false) -> void :
 func _load_checkpoint(in_survival: bool = false) -> void :
 	var path: = "user://eclipse_survival.save" if in_survival else "user://eclipse_blade.save"
 	if not FileAccess.file_exists(path):
-		ui.request_start(false, true, in_survival)
+		ui.request_start(false, in_survival, in_survival, not in_survival)
 		return
 	var f: = FileAccess.open(path, FileAccess.READ)
 	if not f:
-		ui.request_start(false, true, in_survival)
+		ui.request_start(false, in_survival, in_survival, not in_survival)
 		return
 	var raw_save:String=f.get_as_text()
 	var d=JSON.parse_string(raw_save)
 	if not d is Dictionary:
-		ui.request_start(false, true, in_survival)
+		ui.request_start(false, in_survival, in_survival, not in_survival)
 		return
 	# Keep a private recovery copy of a legacy class save before any future
 	# checkpoint overwrites the normalized four-class identity.

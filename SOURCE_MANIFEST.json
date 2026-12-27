@@ -1,14 +1,14 @@
 {
-  "checkpoint": "CU",
-  "native_regressions": "73/73",
+  "checkpoint": "DebtOfHeaven-Simple-v0.22",
+  "native_regressions": "75/75 (73 original suites plus 2 new; updated Ivo identity assertion rerun passed)",
   "published_files": {
     ".gitignore": {
       "size": 148,
       "sha256": "2883a5c6f647fcdb0dc37ad5361ed02e51a9c8b4465872f7708c7d51aebb79a6"
     },
     "README.md": {
-      "size": 1822,
-      "sha256": "2678ab3e8ec6b9e327ae570971f14c02fa66841c5f7c3f1ccb1938754dfbaf1b"
+      "size": 2202,
+      "sha256": "2496ac9f9585af3d4797a22b5b1f73015f374025317700aa6345fc174ed2d9ae"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16943,8 +16943,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 121803,
-      "sha256": "d61397b06af15afcca281271b9c73c72b0321e657b3c174f24b92bbde9afad63"
+      "size": 124931,
+      "sha256": "eb846ac237cc6b0d22127102bbae819078c6d7b1e9133b27f2088012ff549c35"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -16991,16 +16991,20 @@
       "sha256": "afd414c5a82b56547618a61310a0a3a4468effd6928d4a6a6c17a2639cba1f01"
     },
     "story/campaign.gd": {
-      "size": 9349,
-      "sha256": "8ff85926df53a8aaff76d1b998e321e4541fd76c35a685a7e492c2f8ec79f6dd"
+      "size": 9523,
+      "sha256": "9139e50f725ac8a80251976272465b7dc0a335d66388e3116ea2d1eca390a330"
     },
     "story/campaign.gd.uid": {
       "size": 20,
       "sha256": "3e9857d26d42e671bd1e339006d6641c9c0cb479ed7e5551b147dc08413ce35c"
     },
+    "story/debt_of_heaven_mission.gd": {
+      "size": 982,
+      "sha256": "05ed0841557826b01fcaeafc3684435b0203fd9d12e9f7deac87d1aba5f33550"
+    },
     "story/eclipse_story_v22.gd": {
-      "size": 12514,
-      "sha256": "1ef5acfdf6b134998c1ea29eeb1a3fd0cfe3d2228e8344cdd091fc8e2402870c"
+      "size": 14821,
+      "sha256": "fc471d59218176d2d14c0bd6c17c1282c8cddd7bf74d0d2a64fabf767474a87d"
     },
     "story/survival.gd": {
       "size": 14766,
@@ -17329,6 +17333,10 @@
     "tests/daylight_presentation_v45.gd": {
       "size": 1488,
       "sha256": "ba9f49793e54f055cdae8e7d305d131ff4e89952d187e08f34640f14f23d19da"
+    },
+    "tests/debt_of_heaven_mission.gd": {
+      "size": 5337,
+      "sha256": "45466dcc3364e8c12118e5ee5b5c2e73533f9b1979acd4e75d1aab8b65efbfce"
     },
     "tests/demon_invasion_budget_v13.gd": {
       "size": 3351,
@@ -17919,8 +17927,8 @@
       "sha256": "0b17f2378be49eba2d7b9dd0b50c817ae6c3a72200515aa845882ade77b4ad4a"
     },
     "tests/npc_dialogue_v20.gd": {
-      "size": 5740,
-      "sha256": "b60ac2716419cae690180daee0de581025d0aa4f2eb92738eef8c26105bdfdd6"
+      "size": 5829,
+      "sha256": "d2a29da205bbfd623854d315b87dd63351157e403c92e33d65f5b0bf277b07b9"
     },
     "tests/npc_portraits_v22.gd": {
       "size": 3529,
@@ -18033,6 +18041,10 @@
     "tests/retro_cosmos_v10.gd.uid": {
       "size": 20,
       "sha256": "7ffe166002cec1e0c4b53fdc483c88d359547cdeb4a5d3e78e640471091572e2"
+    },
+    "tests/simple_story_entry.gd": {
+      "size": 3170,
+      "sha256": "0982e9fabe92b3c57cd7d057baf352f116589ef83714d571a7dc832cb00039e5"
     },
     "tests/sky_contact_v22.gd": {
       "size": 2938,
@@ -18771,8 +18783,8 @@
       "sha256": "92cc8a8985893cf1435cad9ea688934574a91117b082f828baf91d11a171d3a9"
     },
     "ui/hud.gd": {
-      "size": 64753,
-      "sha256": "52ca06247633b5256c07fd4bd032c39093aeed3f3c4d4bb81f4dd8cb03e2e5ac"
+      "size": 65031,
+      "sha256": "3a6b2c4de224df5a1322f87dc5003a353a7d664cced4f6e0f42082f20d4ef9db"
     },
     "ui/hud.gd.uid": {
       "size": 20,
@@ -18937,6 +18949,10 @@
     "world/day_night.gd.uid": {
       "size": 18,
       "sha256": "ae43c024c173e599826abc92117549e67f81bdcee6261897f61055079cef854d"
+    },
+    "world/debt_patch.gd": {
+      "size": 1940,
+      "sha256": "59bb85d7dabf4ec2445d9931ca7fa4abdbff04d1403d496326e33e003797bc72"
     },
     "world/demon_invasion_v13.gd": {
       "size": 19344,

@@ -88,7 +88,7 @@ func run()->void:
    g.ui.close_overlay()
  g._teleport(g.gnome.position)
  g.action("talk")
- check(g.npc_dialogue.is_open() and g.npc_dialogue.speaker.text=="Bell-Tower Gnome","Outdoor nonmerchant has a real conversation")
+ check(g.npc_dialogue.is_open() and g.npc_dialogue.speaker.text=="Ivo" and g.npc_dialogue.role.text.to_lower().contains("returned soldier"),"Outdoor nonmerchant has a real conversation with his original-story identity")
  # Hardware Back notification follows the same cancellation path.
  g._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
  check(not g.npc_dialogue.is_open() and g.ui.modal.is_empty() and quit_on_go_back and root.get_camera_3d()==g.camera,"Hardware Back cancels dialogue and restores gameplay camera")

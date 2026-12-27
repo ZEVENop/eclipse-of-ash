@@ -45,6 +45,7 @@ var preview_class: = "swordsman"
 var pending_start: = false
 var pending_chill: = false
 var pending_intro: = true
+var pending_guided_story:bool=false
 var pending_survival: = false
 var survival_continue_button: Button
 var class_begin: Button
@@ -296,14 +297,14 @@ func make_menu() -> void :
 	big.add_theme_color_override("font_color",Color("#e6d4b4"))
 	big.add_theme_font_override("font",SELECTOR_SERIF)
 	panel(menu,Color("#78674c"),Vector2(190,164),Vector2(580,1),.5,.5)
-	label(menu, "THE LEDGER OF NIGHT", Vector2(100, 167), Vector2(760, 35), 19, HORIZONTAL_ALIGNMENT_CENTER, 0.5, 0.5)
-	button(menu, "NEW GAME  ·  THE BETRAYAL", Vector2(185, 218), Vector2(290, 39), func(): request_start(false, true), 0.5, 0.5)
+	label(menu, "THE DEBT OF HEAVEN", Vector2(100, 167), Vector2(760, 35), 19, HORIZONTAL_ALIGNMENT_CENTER, 0.5, 0.5)
+	button(menu, "NEW GAME  ·  STORY MISSION", Vector2(185, 218), Vector2(290, 39), func(): request_start(false, false, false, true), 0.5, 0.5)
 	continue_button = button(menu, "CONTINUE  ·  LAST CHECKPOINT", Vector2(185, 263), Vector2(290, 39), func(): action.emit("continue"), 0.5, 0.5)
 	var outbreak: = button(menu, "SURVIVAL  ·  ZOMBIE OUTBREAK", Vector2(485, 218), Vector2(290, 39), func(): request_start(false, true, true), 0.5, 0.5)
 	outbreak.add_theme_color_override("font_color", Color("#b0e6ae"))
 	survival_continue_button = button(menu, "CONTINUE  ·  SURVIVAL", Vector2(485, 263), Vector2(290, 39), func(): action.emit("survival_continue"), 0.5, 0.5)
 	_refresh_continue()
-	button(menu, "MISSION  ·  ENTER THORNWICK", Vector2(330, 314), Vector2(300, 39), func(): request_start(false, false), 0.5, 0.5)
+	button(menu, "OPEN WORLD  ·  ORIGINAL QUESTS", Vector2(330, 314), Vector2(300, 39), func(): request_start(false, false), 0.5, 0.5)
 	button(menu, "CHILL  ·  WALK THE FORGOTTEN REALM", Vector2(330, 359), Vector2(300, 39), func(): request_start(true, false), 0.5, 0.5)
 	button(menu, "SETTINGS", Vector2(390, 403), Vector2(180, 34), func(): open_overlay("settings"), 0.5, 0.5)
 	# Required attribution for the licensed revised Knight mount geometry.
@@ -1107,13 +1108,14 @@ func choose_class(name: String) -> void :
 	set_class(name)
 	action.emit("class_" + selected_class)
 	close_overlay()
-func request_start(chill: bool, intro: bool, survival_mode: bool = false) -> void :
+func request_start(chill: bool, intro: bool, survival_mode: bool = false, guided_story:bool=false) -> void :
 	if mode != "menu": return
 	pending_start = true
 	pending_chill = chill
 	pending_intro = intro
 	pending_survival = survival_mode
-	class_mode_label.text = "CHOOSE YOUR CLASS" + (" · SURVIVAL" if survival_mode else (" · CHILL" if chill else ""))
+	pending_guided_story=guided_story and not chill and not survival_mode
+	class_mode_label.text = "CHOOSE YOUR CLASS" + (" · SURVIVAL" if survival_mode else (" · CHILL" if chill else (" · STORY" if pending_guided_story else "")))
 	open_overlay("class")
 
 func confirm_class() -> void :
@@ -1124,9 +1126,12 @@ func begin_class() -> void :
 	var chill: = pending_chill
 	var intro: = pending_intro
 	var outbreak: = pending_survival
+	var guided:bool=pending_guided_story
 	choose_class(preview_class)
 	if outbreak: action.emit("survival_start")
-	else: start_game.emit(chill, intro)
+	else:
+		if guided:action.emit("story_guided_start")
+		start_game.emit(chill, intro)
 func set_flasks(count: int) -> void :
 	if action_buttons.has("flask"):
 		action_buttons["flask"].secondary = "×%d" % maxi(0, count)

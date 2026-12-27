@@ -6,11 +6,11 @@ Original dark-fantasy open-world action RPG, developed in Godot 4.3 with origina
 
 Open `project.godot` in **Godot 4.3**, allow the resource import to finish, then run the project (F5). Runtime models and textures are included. See `art/ASSET_LICENSES.md` and the other attribution documents for the third-party asset licenses.
 
-## Status: CU development checkpoint
+## Status: The Debt of Heaven — Simple Test 0.22
 
-- Verified 73/73 native Godot regression tests on the accepted CU source.
+- Verified all 73 prior native regression suites and both new mission suites against the Simple Test runtime. The NPC identity assertion was updated for Ivo and rerun successfully.
 - This is an in-development source checkpoint, not a production Android release. Real-device performance and Play Store compatibility testing remain open.
-- The new Blender cinematic, Ledger of Night, is being rendered separately and is not yet integrated.
+- New Game opens a guided playable campaign with class selection, NPC conversations, a physical coat-patch quest, GPS, smith reinforcement, and persisted progress. Original world, alternate modes, and existing campaign objectives remain. The separate four-minute The Debt of Heaven cinematic preview is not embedded.
 - Only the normal Android player export preset is included. Production signing keys and private recordings are not included.
 
 For Android development, install the official Godot 4.3 Android export templates and configure the Android SDK/JDK in Godot. Do not regenerate the included runtime assets unless intentionally rebuilding artwork.
@@ -21,4 +21,4 @@ Five settlements, a streamed open world, a mountain-top player keep, royal palac
 
 ## Source notes
 
-The runtime assets and code derive from the validated CU development checkpoint. Private development notes, superseded render previews, historical internal QA manifests, and the obsolete branch-specific CI workflow are intentionally not published. The root of this repository is the current Godot project; legacy KNIGHTBOUND files do not form part of this working tree. Credit notices are preserved.
+The runtime assets and code derive from the validated CU development checkpoint and the verified Simple Test mission update. Private development notes, superseded render previews, historical internal QA manifests, and the obsolete branch-specific CI workflow are intentionally not published. The root of this repository is the current Godot project; legacy KNIGHTBOUND files do not form part of this working tree. Credit notices are preserved.

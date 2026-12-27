@@ -1,13 +1,16 @@
 extends RefCounted
-## The Ledger of Night. Original Eclipse Blade campaign writing and persistent
+## The Debt of Heaven. Original Eclipse Blade campaign writing and persistent
 ## character choices. No dependence on Creator, difficulty, economy, or scene
 ## nodes: Game performs the explicit rewards and checkpoints returned here.
-const VERSION:int=1
+const VERSION:int=3
+const Debt=preload("res://story/debt_of_heaven_mission.gd")
+var debt_phase:int=Debt.INACTIVE
+var guided_start:bool=false
 const OATHS:Array[String]=["protect","expose"]
 const WITNESSES:Dictionary={
  "keeper":"Mara · the burned muster-roll",
  "riel":"Riel · the erased card",
- "gnome":"Ivo · the midnight bells",
+ "gnome":"Ivo · the returned soldier",
  "forge":"Brann · the unmarked iron",
  "king":"Aurelian · the royal confession"
 }
@@ -20,13 +23,17 @@ func enabled(c)->bool:
 func reset()->void:
  oath=""
  witnesses.clear()
+ debt_phase=Debt.INACTIVE
+ guided_start=false
 
 func save_state()->Dictionary:
- return {"version":VERSION,"oath":oath,"witnesses":witnesses.duplicate(true)}
+ return {"version":VERSION,"oath":oath,"witnesses":witnesses.duplicate(true),"debt_phase":debt_phase,"guided_start":guided_start}
 
 func load_state(data)->void:
  reset()
  if not data is Dictionary:return
+ debt_phase=Debt.sanitize(data.get("debt_phase",Debt.INACTIVE))
+ guided_start=data.get("guided_start",false)==true
  var saved_oath:String=str(data.get("oath",""))
  if saved_oath in OATHS:oath=saved_oath
  var found=data.get("witnesses",{})
@@ -86,15 +93,15 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
    elif c.ending=="throne":line="Your seal rules the moon now. Keep your word. There is no feast worth another missing child."
    elif c.all_lords_defeated():line="There are beds made up for the missing. I never stopped making them. Finish this, and let their families sleep."
    elif c.beacon:line="Your keep's beacon burns again. Travelers say the moon flinched. At least someone has dared to answer it."
-   elif c.tavernkeeper:line="Riel keeps the names the crown tried to erase. Ask her about the iron seal. I will keep the door open."
-   else:line=origin(class_id)+" I fed soldiers like you. The court says they deserted. I saw the orders. Sit."
+   elif c.tavernkeeper:line="A man came home wearing a coat I mended. He called me Mother. I knew the stitching, not his face. Riel keeps the names the crown erased."
+   else:line=origin(class_id)+" I watched the soldiers come home. One called me Mother. I did not know him. Sit."
   "riel":
    who="Riel";role="Archivist of the Eclipse Cards"
    if c.ending=="covenant":line="My brother's card is no longer blank. His name is Ciran. I had forgotten the sound of it. Thank you."
    elif c.ending=="freedom":line="The cards are silent. My brother is gone, yet no other name will disappear. I will learn how to live with that."
    elif c.ending=="throne":line="The cards answer your seal. Remember that every line was a person, and that power is not permission."
    elif c.all_lords_defeated():line="The moon's keeper is gone. With three living testimonies, the beacon can return the stolen names. You have %d."%witness_count()
-   elif c.beacon:line="The seal answered your beacon. The Hollow Winged Knight guards the breach. He was the first to sign the king's bargain."
+   elif c.beacon:line="The seal answered your beacon. The Hollow Winged Knight guards the breach. He tore the king’s ledger apart. The moon bound him in chains."
    elif c.sigil:line="That is not a demon mark. It bears Aurelian's seal. The dead in the cave guard the second half of his bargain."
    elif c.riel:line="The road patrols carry orders in royal ink. Break their line and face the watcher. Its seal will tell us what the crown hid."
    else:line="I turned a card for my brother and found no name at all. The moon took it. Let me teach you to fight what erased him."
@@ -102,12 +109,12 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
     options.append(["story_oath_protect","Protect the living · healing gift"])
     options.append(["story_oath_expose","Expose the crown · 15 gold"])
   "gnome":
-   who="Bell-Tower Gnome";role="Ivo · Bell keeper of the old bridge"
-   line="My bells once guided the king's soldiers home. Now the watching stone hears my bell and the dead answer."
+   who="Ivo";role="Returned soldier · Bell keeper of the old bridge"
+   line="When I came home, my mother shut the door. I still remember her. Each night I ring this bell, in case some other soldier finds his way home."
    if c.fiend:line="The watcher has fallen, but the bells still toll. I counted the soldiers when they crossed. None were deserters."
   "upgrade_forge":
    who="Brann";role="Smith of Thornwick"
-   line="I used to stamp each shield with its owner's name. The palace ordered the names filed away. I kept one shield."
+   line="I remember a little hand around my finger. Not his face. I make iron that can outlast what the moon steals."
    if c.sigil:line="That seal is Aurelian's. I know the stamp: it arrived with a warrant for nameless armour. I can tell you who signed it."
   "alchemy":
    who="Sera";role="Herbalist of the old roads"
@@ -117,7 +124,7 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
    if c.ending=="covenant":line="They speak the names in the streets. I will hear every one. Let the court record what I did."
    elif c.ending=="freedom":line="I have lost my seal and the names it carried. I cannot undo what I signed. The next dawn is not mine."
    elif c.ending=="throne":line="You take the mantle I could not bear. I will kneel to your seal, as I once knelt to the moon."
-   elif c.all_lords_defeated():line="I believed I could trade a few names for peace. I built a kingdom that forgets its dead. The choice is yours, not mine."
+   elif c.all_lords_defeated():line="I promised their children they would come home. I gave the moon their names, not mine. I built a kingdom that could not remember them."
    elif c.beacon:line="The beacon still knows you. Yes, I signed the bargain. A war was ending; a worse one began. Ask what the price was."
    else:line="You stand in the hall I swore to preserve. The soldiers were lost to the war. Let their names rest."
   "guard":
@@ -133,6 +140,17 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
   "general":
    line="Supply roads open while someone tends the fires. Traders keep the kingdom alive, not its crown."
  if line.is_empty():return {}
+ if c.ending.is_empty():
+  match key:
+   "tavernkeep":
+    if c.tavernkeeper and debt_phase==Debt.INACTIVE and (not guided_start or c.riel):
+     options.append(["debt_begin","Find the soldier Mara cannot remember"])
+    elif debt_phase==Debt.RETURN_MARA:
+     options.append(["debt_return","Show her the stitched coat patch"])
+   "gnome":
+    if debt_phase==Debt.FIND_IVO:options.append(["debt_ivo","Ask Ivo about his mother"])
+   "upgrade_forge":
+    if debt_phase==Debt.VISIT_BRANN:options.append(["debt_brann","Accept Brann's iron reinforcement"])
  var witness:=_witness_for(key)
  if not witness.is_empty() and not witnesses.has(witness) and _eligible(c,key):
   options.append(["story_witness","Record sworn testimony"])
@@ -141,6 +159,21 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
 func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
  if not enabled(c):return {}
  var key:=_key(id,merchant)
+ if choice.begins_with("debt_"):
+  if not c.ending.is_empty():return {}
+  if choice=="debt_begin" and key=="tavernkeep" and c.tavernkeeper and debt_phase==Debt.INACTIVE and (not guided_start or c.riel):
+   debt_phase=Debt.FIND_IVO
+   return {"line":"Find him at the old bridge. He said his name was Ivo. I am frightened that he might be telling the truth.","changed":true}
+  if choice=="debt_ivo" and key=="gnome" and debt_phase==Debt.FIND_IVO:
+   debt_phase=Debt.RECOVER_PATCH
+   return {"line":"The patch tore away on the bridge road. Three crooked stitches, red thread. Please find it. She will know her own work, even if she cannot know me.","changed":true}
+  if choice=="debt_return" and key=="tavernkeep" and debt_phase==Debt.RETURN_MARA:
+   debt_phase=Debt.VISIT_BRANN
+   return {"line":"Three stitches... I made them by the hearth. I still cannot remember him. Leave the patch here. Tell Brann I sent you; he knows what it costs to lose a child.","changed":true}
+  if choice=="debt_brann" and key=="upgrade_forge" and debt_phase==Debt.VISIT_BRANN:
+   debt_phase=Debt.COMPLETE
+   return {"line":"Hold still. This iron will take a blow meant for you. A name is not the same as a life, but you can still fight for both.","changed":true,"armor":1}
+  return {}
  if choice=="story_oath_protect" or choice=="story_oath_expose":
   if key!="riel" or not c.riel or not oath.is_empty() or not c.ending.is_empty():return {}
   oath="protect" if choice=="story_oath_protect" else "expose"
@@ -152,11 +185,11 @@ func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
   witnesses[witness]=true
   var proof:String=""
   match witness:
-   "keeper":proof="I delivered bread to the army. The crown's clerk burned their muster-roll. I saved a page."
+   "keeper":proof="I mended his coat, and the moon stole the name that belonged to it. I kept the muster-roll page the clerk tried to burn."
    "riel":proof="My brother's card turned blank before he died. The moon collected living names, not only the dead."
    "gnome":proof="The last army crossed at midnight. The bells rang without hands. The king's seal opened the road below."
    "forge":proof="The palace ordered every shield scraped clean. This iron still bears the private stamp of Aurelian."
-   "king":proof="I signed the pact. I traded names for victory. The moon made me forget those I chose. Bear witness to that."
+   "king":proof="I signed the pact so the dead could come home. I spared my own name. Bear witness to what I chose."
   return {"line":"%s  ·  Witness %d/3 recorded."%[proof,mini(witness_count(),3)],"changed":true}
  if choice!="talk":return {}
  var lore:String=""
@@ -183,7 +216,7 @@ func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
 func ending_text(c,choice:String)->Dictionary:
  if choice.is_empty():
   var ready:=can_covenant(c)
-  return {"title":"THE LEDGER OF NIGHT","body":"The Demon King is gone. At your beacon, the moon awaits one final oath. "+("Three sworn voices can return the stolen names." if ready else "Gather three sworn voices to reclaim the lost names, or choose the kingdom's fate now."),"covenant":ready}
+  return {"title":"THE LEDGER OF NIGHT","body":"The Demon King is gone. The debt of heaven is unpaid. At your beacon, the moon awaits one final oath. "+("Three sworn voices can return the stolen names." if ready else "Gather three sworn voices to reclaim the lost names, or choose the kingdom's fate now."),"covenant":ready}
  if choice=="freedom":
   return {"title":"A DAWN WITHOUT NAMES","body":"The moon’s pact shatters, leaving a scar in the sky. The living are free, but the forgotten dead lose their last witness. "+("Your oath saved a future; mourn what it cost." if oath=="protect" else "The crown's lie dies with the proof."),"covenant":false}
  if choice=="throne":

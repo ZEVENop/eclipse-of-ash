@@ -64,6 +64,9 @@ func quest_id()->String:
 	return "final"
 
 func goal() -> String:
+	if not chill and not survival and ending.is_empty():
+		var debt_goal:String=story.Debt.goal(story.debt_phase)
+		if not debt_goal.is_empty():return debt_goal
 	match quest_id():
 		"survival":return "LAST DAWN · All infected cleared. You survived." if survival_kills>=survival_target else "SURVIVE · Reclaim infected towns and graves (%d/%d)"%[survival_kills,survival_target]
 		"chill":return "CHILL · Explore freely; all hostile encounters disabled."
@@ -77,7 +80,7 @@ func goal() -> String:
 		"guards":return "III · The Nameless Dead · Inner Cave guardians (%d/2)"%elites
 		"ascent":return "III · The Last Oath · Ride the warhorse up Storm Ascent"
 		"beacon":return "III · The Last Oath · Light the beacon at Obsidian Keep"
-		"warden":return "IV · The Traitor's Gate · Defeat the Hollow Winged Knight"
+		"warden":return "IV · The Broken Oath · Defeat the Hollow Winged Knight"
 		"banshee":return "V · Ashen Road · Enter the Demon Realm; defeat Crimson Banshee"
 		"plague":return "V · Ashen Fields · Defeat the Plague Lord"
 		"reaper":return "V · Obsidian Spires · Defeat the Soul Reaper"
@@ -92,7 +95,7 @@ func quest_lore()->String:
 		"scouts","warriors","watcher":return "The road patrols guard Aurelian's seal. Break their line, then challenge the valley watcher."
 		"seal","dead","guards":return "The seal carries the old crown's mark. The king's nameless dead guard the road to your ancestral keep."
 		"ascent","beacon":return "Your beacon once guided the army home. Rekindle it; it can answer the moon's bargain."
-		"warden":return "The first signer of the pact guards the breach. Defeat him to challenge the ledger's keepers."
+		"warden":return "The Oathkeeper tore apart the ledger. The moon chained him to the breach. Free him to reach the keepers."
 		"banshee","plague","reaper","archangel","general","demon_king":return "The demon throne houses the custodians of the stolen names. Defeat each keeper in order."
 		"final":return "The throne is empty. Choose whether to destroy the ledger, inherit it, or restore the lost names with sworn witnesses."
 	return ""
@@ -158,7 +161,7 @@ func update(z:float) -> void:
 func all_lords_defeated()->bool:
 	return warden and vespera and marrow and kaelen and regent and demon_ignis and demon_king
 func boss_epithet(kind:String)->String:
-	return str({"fiend":"Watcher of the King's Seal","warden":"First Signer of the Pact","vespera":"Herald of Stolen Voices","marrow":"Scribe of the Blighted Roll","kaelen":"Collector of Nameless Souls","regent":"Guardian of the False Oath","demon_general_ignis":"Marshal of the Lost Army","demon_king":"Keeper of the Ledger"}.get(kind,"Lord of the Eclipse"))
+	return str({"fiend":"Watcher of the King's Seal","warden":"The Oathkeeper Bound by the Moon","vespera":"Herald of Stolen Voices","marrow":"Scribe of the Blighted Roll","kaelen":"Collector of Nameless Souls","regent":"Guardian of the False Oath","demon_general_ignis":"Marshal of the Lost Army","demon_king":"Keeper of the Ledger"}.get(kind,"Lord of the Eclipse"))
 
 func story_dialogue(id:String,merchant:Dictionary,class_id:String)->Dictionary:
 	return story.page(self,id,merchant,class_id)
