@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C64-Original-Raised-Iron-Gate",
-  "native_regressions": "120/120 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C65-Portrait-Navigation-Clearance",
+  "native_regressions": "121/121 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 11686,
-      "sha256": "e81189ddc9ac729fd52c7e15b47e165a9b50578cf348cf64e043dea95d29cacf"
+      "size": 11961,
+      "sha256": "bc7ed235d2a9c7a9c8854a2e833bdfce9e33e4cab2790fd2bda1c2d1e57969fa"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "sha256": "2be409f016479d5cc2c624095e88862627c09c1c73f46f5893482e5b74ec421c",
-      "size": 135459
+      "sha256": "938167f74f02a4f301ac34d68f86e1d72dcad3f88cc675fd8cb8bec093122539",
+      "size": 135858
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19701,6 +19701,10 @@
     "tests/story_raised_gate_v116.gd": {
       "sha256": "aecabe8b20729a46ff2298606026e7bfc7d39a26afa342ce5fd0e34fccccfaf0",
       "size": 3323
+    },
+    "tests/story_portrait_navigation_v117.gd": {
+      "sha256": "03de47d39f54288d4a282fb2a715be46bddcfc9cb5f32837edac2dd7690fe68e",
+      "size": 2782
     }
   }
 }

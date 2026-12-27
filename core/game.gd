@@ -863,6 +863,11 @@ func _physics_process(dt: float) -> void :
 		return
 	if is_instance_valid(npc_dialogue) and npc_dialogue.is_open() and ui.modal!="dialogue":_close_npc_dialogue()
 	if ui.has_method("overlay_open") and ui.overlay_open():
+		# World-space route guides belong to active movement, not modal
+		# portrait views. A modal returns before the periodic nav update;
+		# hide the stale beam here and refresh immediately when closed.
+		if is_instance_valid(navigation_marker):navigation_marker.hide()
+		last_nav_update=.19
 		if ui.modal=="dialogue":
 			var speaking:bool=is_instance_valid(sound) and sound.has_active_dialogue()
 			NPCPresentation.tick_dialogue(npc_focused_actor,sound.dialogue_mouth_amount() if speaking else 0.0,dt,speaking)
@@ -1179,7 +1184,7 @@ func _physics_process(dt: float) -> void :
 			ui.set_navigation(interiors.exit_spawn(interior_kind) if not interior_kind.is_empty() else hero.position, goal_pos, realm, hero.rotation.y)
 		if ui.has_method("has_waypoint") and ui.has_waypoint(): goal_pos = ui.get_waypoint()
 		navigation_marker.position = local_story_pin if local_story_pin.is_finite() else goal_pos
-		navigation_marker.visible = (local_story_pin.is_finite() and not ui.overlay_open() and hero.position.distance_to(local_story_pin)>3.5) or (interior_kind.is_empty() and (not campaign.chill or ui.has_waypoint()) and hero.position.distance_to(goal_pos)>2.0 and hero.position.distance_to(goal_pos)<85.0)
+		navigation_marker.visible = not ui.overlay_open() and ((local_story_pin.is_finite() and hero.position.distance_to(local_story_pin)>3.5) or (interior_kind.is_empty() and (not campaign.chill or ui.has_waypoint()) and hero.position.distance_to(goal_pos)>2.0 and hero.position.distance_to(goal_pos)<85.0))
 	message_timer = maxf(0, message_timer - dt)
 	# A native map/waygate teleport can move out of Thornwick before the
 	# initial welcome fades. Never present a false safe-zone banner in combat.
@@ -2304,6 +2309,8 @@ func _open_npc_dialogue(id:String, at:Vector3, merchant:Dictionary={}) -> void:
 	npc_restore_go_back=get_tree().quit_on_go_back
 	get_tree().quit_on_go_back=false
 	ui.open_overlay("dialogue")
+	if is_instance_valid(navigation_marker):navigation_marker.hide()
+	last_nav_update=.19
 	_npc_focus_camera(id,at)
 	_npc_page()
 	sound.cue("bell",hero.position,-17)
@@ -2317,6 +2324,7 @@ func _close_npc_dialogue() -> void:
 	npc_context={}
 	touch_look_id=-1
 	if is_instance_valid(ui) and ui.modal=="dialogue":ui.close_overlay()
+	last_nav_update=.19
 
 # Use a secondary conversational camera instead of changing movement yaw,
 # pitch, first-person mode, spring arm or player position. This guarantees
