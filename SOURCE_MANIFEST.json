@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C62-Original-Rock-Mipmaps",
-  "native_regressions": "118/118 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C63-Guided-Forged-Plate-And-Oxblood",
+  "native_regressions": "119/119 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 11042,
-      "sha256": "9223fffdaddeddb313a8f7e0232a41bab62f5cdafa202c36f3d30b6dbc4960c5"
+      "size": 11414,
+      "sha256": "adaa3b087664d98235c1fcba1293db64b2b2b43aae02c3b5596106aa0e2edd40"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -31,8 +31,8 @@
       "sha256": "bec7f1fe046e8c7a128744cae27d09a46b3d8349a7e3ecbca7148e81055a2a3a"
     },
     "art/FALLEN_KNIGHT_PROVENANCE.md": {
-      "size": 1876,
-      "sha256": "cbeba9b8207c589a16be73ed692366c8644044c5149dae7716ccf90d3aad2caf"
+      "sha256": "d27432d99bb70dfdfdbee990adbc32627dd0477fc1c48433c00d20bce8535d46",
+      "size": 2754
     },
     "art/HERO_FACE_V22_LICENSE.md": {
       "size": 1114,
@@ -19511,8 +19511,8 @@
       "sha256": "7fad52c9173d93370929823ea83d4f865f7bfd6ccce4cadb88489c6852196770"
     },
     "combat/fallen_finish_v101.gd": {
-      "size": 2120,
-      "sha256": "6cc2c5be2b207ec369d80e28e13ba1bfdd100c4415c4b329ac7e2f9a6157d3c4"
+      "sha256": "48109743a273e4085db60f0c9f589d8156bb55d1b279c31c203f469daed7739f",
+      "size": 3105
     },
     "assets/actors/player_v22/fallen_ash_wool.png": {
       "size": 312124,
@@ -19637,6 +19637,62 @@
     "tests/story_lichen_mipmaps_v114.gd": {
       "size": 2537,
       "sha256": "25d13c396faaa616a15bb7d4be33df20a4372fe6c0056ad3d087effd10a59308"
+    },
+    "art/fallen_forged_finish_v115.py": {
+      "sha256": "4e76c6d460e1a28fb921ac15fc56c64dd7112f5fed9d4920ca0038c744ff04c0",
+      "size": 1565
+    },
+    "tests/story_fallen_forged_v115.gd": {
+      "sha256": "492a074385a321533e8f91c1cb806a9b928252101e98add418e89b544567a26f",
+      "size": 4560
+    },
+    "assets/actors/player_v22/fallen_forged_edge_rough.png": {
+      "sha256": "adce737b352a8bf4a8b4ed19f991a5d53e43fc83e8eaeb55a603eb9ce635638a",
+      "size": 98488
+    },
+    "assets/actors/player_v22/fallen_forged_edge_rough.png.import": {
+      "sha256": "93693719ea547d3693d28b878c170f4463d777ccfdd8a654d84a6815801270d0",
+      "size": 830
+    },
+    "assets/actors/player_v22/fallen_forged_oxblood.png": {
+      "sha256": "b66ddeb51b12e2d3a610976b1b5328bb69075bb9490de3d550b73e87ad5c3d36",
+      "size": 299038
+    },
+    "assets/actors/player_v22/fallen_forged_oxblood.png.import": {
+      "sha256": "b7aa91fbfa04460d98f462438193fe98dcaf7967d1bcf7d1b521c1c7c7b2956f",
+      "size": 821
+    },
+    "assets/actors/player_v22/fallen_forged_plate_rough.png": {
+      "sha256": "5561fa37f7d2b84a36ecd27e8fa5adebe0b41147f2d02ca09783d28d37c92d6b",
+      "size": 72999
+    },
+    "assets/actors/player_v22/fallen_forged_plate_rough.png.import": {
+      "sha256": "f9468353701cc798d5c8b14db87d2e70fd80d90a51c53ae0f7bfcc51bdce41ec",
+      "size": 833
+    },
+    "assets/actors/player_v22/fallen_forged_steel_rough.png": {
+      "sha256": "8d88d87cf3d9b31087d724c122d9d5df5b3628a8c7adaa78fc82cc20806953aa",
+      "size": 90778
+    },
+    "assets/actors/player_v22/fallen_forged_steel_rough.png.import": {
+      "sha256": "1711181d32ecab7b1a4b11fa26122b15149e0519ee6c667cd29b0072b5295717",
+      "size": 833
+    },
+    "assets/actors/player_v22/fallen_forged_tempered_rough.png": {
+      "sha256": "0584ca9b32424a91461986a1e8fa4f677537dcd6f0be078341467e8362cd88dd",
+      "size": 57069
+    },
+    "assets/actors/player_v22/fallen_forged_tempered_rough.png.import": {
+      "sha256": "46ed30c6beba322ac272e0966cdf421b7ff3c6440f1ff185c4d9a72d2708ea49",
+      "size": 842
+    },
+    "assets/actors/player_v22/fallen_forged_trim_rough.png": {
+      "sha256": "0c8071eaa08e977fa531a1edf141d53d4bfb207c1f2071c6bc032a2c75afee3f",
+      "size": 98505
+    },
+    "assets/actors/player_v22/fallen_forged_trim_rough.png.import": {
+      "sha256": "7d3a24c405e31aabbaa7a68506f50b9196302523fbc5f16f5b1b642486b7e709",
+      "size": 830
     }
   }
 }
