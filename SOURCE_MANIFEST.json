@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C34-Voice-Driven-Ivo-Jaw",
-  "native_regressions": "90/90 native; actual native GL voice-driven Ivo jaw and prior guided gameplay checked, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C35-Story-NPC-Voice-Jaw",
+  "native_regressions": "91/91 native; actual native GL voice-driven four NPC jaw response and prior guided gameplay checked, handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 4195,
-      "sha256": "c699fc8736aa416c03b8112bc1ec1dcb481ef941f9943160ebc8027bdee887cf"
+      "size": 4230,
+      "sha256": "330b25e48fb0e05bc922dee56c0fadf84a4a4699ef882a7bf8a6c3b1df260ed4"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -12895,8 +12895,8 @@
       "sha256": "95dc654623279c5fab10d53dc47685d46b91ef0ed101de9cb59a4fffbc7995b8"
     },
     "assets/actors/story_npc_v22/aurelian.glb": {
-      "size": 2531324,
-      "sha256": "b766c7504d50f20e909596c36d724dd15da6e6f070595f3923624ef6422d532e"
+      "size": 2597196,
+      "sha256": "e6becd0a83464a76650272bc7fdb5a2d0bc40cb96443a3315e8e833f4d251e9e"
     },
     "assets/actors/story_npc_v22/aurelian.glb.import": {
       "size": 899,
@@ -13023,8 +13023,8 @@
       "sha256": "6215d2c8a19a2fa2ee6e17eb3305e6901f38d64ecd82961fea97e5d3f2656c97"
     },
     "assets/actors/story_npc_v22/brann.glb": {
-      "size": 2244212,
-      "sha256": "732e910546050b047e08ef820a025199e8b598c50d92d914015f82df7d7cfeb4"
+      "size": 2312656,
+      "sha256": "4bc4e6db6f50060a1b2ba5ba7990af84f1020677f5b751dfb7a0da81c5294ca9"
     },
     "assets/actors/story_npc_v22/brann.glb.import": {
       "size": 890,
@@ -13287,8 +13287,8 @@
       "sha256": "dc62ed02ab5b629c531383b352d0811ef51c9da8fdc19ea9198ccc3f31b6722a"
     },
     "assets/actors/story_npc_v22/mara.glb": {
-      "size": 2476284,
-      "sha256": "ce88bd6e8455b4846e48ae84a71b536f0417645a62fe91c66f589b1b9df8f849"
+      "size": 2555216,
+      "sha256": "56f5f88bf2b71cdc4f2f131344e9e6443d1ebec54f83c2269970af31f7a0d108"
     },
     "assets/actors/story_npc_v22/mara.glb.import": {
       "size": 887,
@@ -18029,6 +18029,10 @@
     "tests/onyx_art_v34.gd": {
       "size": 5868,
       "sha256": "43bb51bfe5cdef9ddbee84b0b74efb4150c1cc827b5272784aca71d29d1e6696"
+    },
+    "tests/other_npc_voice_mouth_v84.gd": {
+      "size": 2552,
+      "sha256": "a5c0cbb6034bd489de46f2d082c4576f3dc06127b1ec66cacb418c2b32a7cad5"
     },
     "tests/palace_map_v08.gd": {
       "size": 1837,
