@@ -90,6 +90,9 @@ func goal() -> String:
 		"final":return "VI · The Ledger of Night · Return to the Eclipse Beacon"
 		_:return "THE ECLIPSE HAS ENDED · Explore the kingdom"
 func quest_lore()->String:
+	if not chill and not survival and ending.is_empty():
+		var debt_clue:String=story.Debt.lore(story.debt_phase)
+		if not debt_clue.is_empty():return debt_clue
 	match quest_id():
 		"keeper","riel":return "Exiled from the royal order, seek the two people who remember the missing soldiers."
 		"scouts","warriors","watcher":return "The road patrols guard Aurelian's seal. Break their line, then challenge the valley watcher."

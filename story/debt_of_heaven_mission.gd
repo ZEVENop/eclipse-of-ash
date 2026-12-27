@@ -15,6 +15,13 @@ const TITLES:Dictionary={
 }
 static func goal(phase:int)->String:
  return "I · A HOME WITHOUT A SON · "+str(TITLES[phase]) if TITLES.has(phase) else ""
+static func lore(phase:int)->String:
+ match phase:
+  FIND_IVO:return "Mara knows a coat she mended, but not the man wearing it. Ivo keeps the bell just before the old bridge."
+  RECOVER_PATCH:return "Three crooked red stitches may prove he is her son. Search the bridge road on foot; the torn cloth lies beside the stones."
+  RETURN_MARA:return "The patch bears the familiar stitches. Bring it back to the Embered Flagon; a mother may remember what the moon has taken."
+  VISIT_BRANN:return "Mara still cannot recognize her son. Brann knows the crown's iron. Find the smith at Ironblood Forge."
+ return ""
 static func active(phase:int)->bool:
  return TITLES.has(phase)
 static func sanitize(value)->int:

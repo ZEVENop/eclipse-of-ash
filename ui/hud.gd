@@ -53,6 +53,11 @@ var class_mode_label: Label
 var destination_buttons: Dictionary = {}
 var map_destination_label: Label
 var map_title_label: Label
+var story_journal_panel:ColorRect
+var story_journal_objective:Label
+var story_journal_lore:Label
+var story_journal_witnesses:Label
+var story_journal_state:Dictionary={}
 var selected_destination: = ""
 var creator_warp_button: Button
 var creator_warp_target: = Vector3.ZERO
@@ -732,6 +737,26 @@ func make_modals() -> void :
 		creator_warp_button=button(map_modal,"CREATOR WARP",Vector2(800,83),Vector2(148,40),_request_creator_warp,.5,.5)
 		creator_warp_button.hide();creator_warp_button.disabled=true
 	button(map_modal, "CLOSE MAP", Vector2(800, 32), Vector2(130, 36), close_overlay, 1.0, 0.0)
+	# A read-only quest journal in the previously unused right margin. The
+	# full map and existing touch controls retain their original geometry.
+	story_journal_panel=panel(map_modal,Color(.04,.035,.045,.94),Vector2(800,130),Vector2(148,350),.5,.5)
+	story_journal_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	label(story_journal_panel,"STORY JOURNAL",Vector2(7,8),Vector2(134,22),12,HORIZONTAL_ALIGNMENT_CENTER).add_theme_color_override("font_color",Color("#d8bd83"))
+	story_journal_objective=label(story_journal_panel,"",Vector2(8,35),Vector2(132,88),12)
+	story_journal_objective.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	story_journal_objective.vertical_alignment=VERTICAL_ALIGNMENT_TOP
+	story_journal_objective.add_theme_color_override("font_color",Color("#eee1c4"))
+	label(story_journal_panel,"WHAT WE KNOW",Vector2(8,129),Vector2(132,19),10).add_theme_color_override("font_color",Color("#d8bd83"))
+	story_journal_lore=label(story_journal_panel,"",Vector2(8,151),Vector2(132,130),11)
+	story_journal_lore.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	story_journal_lore.vertical_alignment=VERTICAL_ALIGNMENT_TOP
+	story_journal_witnesses=label(story_journal_panel,"",Vector2(8,293),Vector2(132,48),11)
+	story_journal_witnesses.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	story_journal_witnesses.vertical_alignment=VERTICAL_ALIGNMENT_TOP
+	story_journal_witnesses.add_theme_color_override("font_color",Color("#d8bd83"))
+	for n in story_journal_panel.get_children():
+		if n is Control:n.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	story_journal_panel.hide()
 	settings_modal = container()
 	modal_back(settings_modal)
 	settings_backplate = panel(settings_modal, Color(0.06, 0.047, 0.102, 0.94), Vector2(277, 48), Vector2(406, 352), 0.5, 0.5)
@@ -949,6 +974,18 @@ func toggle_music() -> void :
 func toggle_pause() -> void :
 	if modal == "settings": close_overlay()
 	else: open_overlay("settings")
+
+func set_story_journal(enabled:bool,objective:String,lore:String,witness_count:int,oath:String)->void:
+	if not is_instance_valid(story_journal_panel):return
+	story_journal_panel.visible=enabled
+	if not enabled:return
+	var state:Dictionary={"goal":objective,"lore":lore,"witnesses":witness_count,"oath":oath}
+	if state==story_journal_state:return
+	story_journal_state=state
+	story_journal_objective.text=objective
+	story_journal_lore.text=lore if not lore.is_empty() else "Your story remains in your hands."
+	var vow:String="Unsworn" if oath.is_empty() else ("Protect the living" if oath=="protect" else "Expose the crown")
+	story_journal_witnesses.text="Testimonies %d/5\nOath: %s"%[witness_count,vow]
 
 func open_overlay(kind: String) -> void :
 	if mode != "menu" and mode != "play": return

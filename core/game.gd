@@ -841,6 +841,7 @@ func _physics_process(dt: float) -> void :
 		if ui.modal=="dialogue":NPCPresentation.tick_dialogue(npc_focused_actor)
 		if ui.modal == "map" and ui.full_map.has_method("set_hostiles"):
 			ui.full_map.set_hostiles(battle.enemies if not campaign.chill else [])
+			ui.set_story_journal(campaign.story.guided_start and not campaign.chill and not campaign.survival,campaign.goal(),campaign.quest_lore(),campaign.story.witness_count(),campaign.story.oath)
 		return
 	if is_instance_valid(creator_editor) and creator_editor.flying:
 		creator_editor.flight_tick(dt)

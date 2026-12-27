@@ -8,13 +8,14 @@ Open `project.godot` in **Godot 4.3**, allow the resource import to finish, then
 
 ## Status: The Debt of Heaven — Simple Quality Development 0.23
 
-- 87/87 native regression scripts passed. Verification includes the original game regressions, guided mission, AI/traffic pacing, animated Fallen Knight, story voices, adaptive detail, guided lighting, and preview memory release. Nearby over-budget ordinary flyers suspend cleanly while original large skyline creatures retain independent motion.
+- 88/88 native regression scripts passed. Verification includes the original game regressions, guided mission, AI/traffic pacing, animated Fallen Knight, story voices, adaptive detail, guided lighting, and preview memory release. Nearby over-budget ordinary flyers suspend cleanly while original large skyline creatures retain independent motion.
 - This is an in-development source checkpoint, not a production Android release. Real-device performance and Play Store compatibility testing remain open.
 - New Game opens a guided playable campaign with class selection, NPC conversations, a physical coat-patch quest, GPS, smith reinforcement, and persisted progress. Original world, alternate modes, and existing campaign objectives remain. The separate four-minute The Debt of Heaven cinematic preview is not embedded.
 - Guided Story uses the alternate Fallen Knight armor from the original art study, five original previously approved story voice cues, more atmospheric night-ground lighting, adaptive environment details, and freed class-preview meshes on entry to gameplay. The original Cobalt Knight and non-guided modes remain intact. The packed GLB retains geometry, 26 original animation clips, and exact decoded texture pixels; Godot regenerates its embedded texture derivatives on clean import.
 - Ivo now stands on the physical walkable verge of the old bridge approach. Real NPC conversation camera and quest approach were checked in native GL; the original hero, path, world geometry, and story remain.
 - Guided Story only uses more weathered galaxy stone with its same cobalt/emerald mineral veins, original road geometry, collision and sky. Other modes retain the original material.
 - Guided lock camera opens a clearer duel framing for close humanoid enemies while preserving original aiming, wall collisions, first-person switching and non-guided camera behavior.
+- Guided Story Kingdom Map shows current quest journal, phase-specific original narrative clues, actual oath and recorded testimonies in the unused right margin. Original map geometry, GPS and touch controls are retained.
 - Only the normal Android player export preset is included. Production signing keys and private recordings are not included.
 
 For Android development, install the official Godot 4.3 Android export templates and configure the Android SDK/JDK in Godot. Do not regenerate the included runtime assets unless intentionally rebuilding artwork.
