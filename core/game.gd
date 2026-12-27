@@ -413,6 +413,7 @@ func start_game(chill: bool, with_intro: bool) -> void :
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not chill and not campaign.survival)
 	if is_instance_valid(realm.terrain_fill):realm.terrain_fill.set_story_stone_realism(campaign.story.guided_start and not chill and not campaign.survival)
 	_set_ivo_story_appearance(campaign.story.guided_start and not chill and not campaign.survival)
+	if is_instance_valid(battle):battle.configure_story_patrol_approach(campaign.story.guided_start and not chill and not campaign.survival)
 	if chill:
 		ui.boss.hide()
 		ui.boss_health.hide()
@@ -601,6 +602,8 @@ func action(n: String) -> void :
 			else: message = "Health already full"
 			message_timer = 1.5
 		"guard":
+			# Guided shield input follows the same target as the camera.
+			_face_guided_guard(1.0)
 			battle.set_guard_input(true)
 			if battle.guard:battle.parry()
 		"guard_release":
@@ -616,7 +619,10 @@ func action(n: String) -> void :
 				else: hero.trigger_anim("jump")
 		"lock":
 			if is_instance_valid(lock_target): lock_target = null
-			elif (not campaign.chill and not battle._safe(hero.position)) or battle.creator_combat_near(25.0): lock_target = battle.nearest(25.0)
+			elif (not campaign.chill and not battle._safe(hero.position)) or battle.creator_combat_near(25.0):
+				if campaign.story.guided_start and not campaign.survival and not campaign.chill:
+					lock_target=battle.facing_lock_target(Vector3.FORWARD.rotated(Vector3.UP,camera_yaw),25.0)
+				else:lock_target=battle.nearest(25.0)
 			if ui.has_method("set_locked"): ui.set_locked(is_instance_valid(lock_target))
 		"music_source":
 			var personal: bool = sound.toggle_music_source()
@@ -876,7 +882,10 @@ func _physics_process(dt: float) -> void :
 	velocity = velocity.move_toward(v * speed, dt * accr)
 	if moving:
 		var desired: = atan2( - v.x, - v.z)
-		hero.rotation.y = lerp_angle(hero.rotation.y, desired, 1.0 - exp( - dt * (6.8 if riding else 9.0)))
+		if not (battle.guard and _face_guided_guard(1.0-exp(-dt*14.))):
+			hero.rotation.y = lerp_angle(hero.rotation.y, desired, 1.0 - exp( - dt * (6.8 if riding else 9.0)))
+	elif battle.guard:
+		_face_guided_guard(1.0-exp(-dt*14.))
 
 
 	if Vector2(hero.position.x - player_body.position.x, hero.position.z - player_body.position.z).length() > 0.1:
@@ -1339,6 +1348,21 @@ func _choose_camera_escape(origin:Vector3,yaw:float,vertical:float,distance:floa
 			best=score
 			selected=offset
 	return selected
+
+# The original free-facing guard is retained in legacy modes. In the
+# guided route, a held shield tracks the lock and remains facing the
+# attacker while the player steps backward or sideways, not the joystick.
+func _face_guided_guard(weight:float)->bool:
+	if not campaign.story.guided_start or campaign.survival or campaign.chill or riding or swimming or resting:return false
+	var target_yaw:float=hero.rotation.y
+	if is_instance_valid(lock_target) and not lock_target.dead and hero.position.distance_to(lock_target.position)<8.:
+		var facing:Vector3=lock_target.position-hero.position;facing.y=0.
+		if facing.length_squared()<=.01:return false
+		target_yaw=atan2(-facing.x,-facing.z)
+	elif first_person:target_yaw=camera_yaw
+	else:return false
+	hero.rotation.y=lerp_angle(hero.rotation.y,target_yaw,clampf(weight,0.,1.))
+	return true
 
 func _update_camera(dt: float) -> void :
 	if is_instance_valid(lock_target):
@@ -2626,6 +2650,7 @@ func _load_checkpoint(in_survival: bool = false) -> void :
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not campaign.chill and not in_survival)
 	if is_instance_valid(realm.terrain_fill):realm.terrain_fill.set_story_stone_realism(campaign.story.guided_start and not campaign.chill and not in_survival)
 	_set_ivo_story_appearance(campaign.story.guided_start and not campaign.chill and not in_survival)
+	if is_instance_valid(battle):battle.configure_story_patrol_approach(campaign.story.guided_start and not campaign.chill and not in_survival)
 	if not in_survival:battle.restore_story_patrols()
 	for field in ["demon_ignis", "demon_king", "roster_defeats"]:
 		if d.has(field) and field in campaign: campaign.set(field, d[field])

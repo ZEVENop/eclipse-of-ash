@@ -129,6 +129,8 @@ var melee_start:=Vector3.ZERO
 var melee_demon:=false
 var melee_hit_count:=0
 var melee_total_contacts:=0
+# Native QA metric for actual player-deflected projectile damage contacts.
+var reflected_total_contacts:=0
 var melee_queue: String = ""
 var melee_mode:=0
 var melee_combo_index:=0
@@ -183,6 +185,30 @@ func _spawn_story_patrol(id:String,p:Vector3,key:String)->void:
 	if is_instance_valid(actor):
 		actor.set_meta("story_patrol",key)
 		actor.set_meta("story_objective",true)
+		if key.begins_with("scout:"):actor.set_meta("original_scout_home",actor.home)
+
+# The guided opening leads the player down the physical old bridge.
+# Its three story patrol scouts must be inside the walkable forest road,
+# not separated by a valid rail collision. Keep legacy forest homes,
+# actual actor identity, health, patrol IDs and completed saves intact.
+func configure_story_patrol_approach(enabled:bool)->void:
+	var zs:Array[float]=[-80.8,-85.0,-89.1]
+	var offsets:Array[float]=[.65,-.70,.65]
+	for a in enemies:
+		if not is_instance_valid(a) or a.dead or not a.has_meta("original_scout_home"):continue
+		if bool(a.get_meta("guided_scout_route",false))==enabled:continue
+		var home:Vector3=a.get_meta("original_scout_home")
+		if enabled:
+			var key:String=str(a.get_meta("story_patrol",""))
+			var i:int=clampi(int(key.get_slice(":",1)),0,2)
+			var z:float=zs[i]
+			var x:float=realm.path_x(z)+offsets[i]
+			var candidate:=Vector3(x,_floor(Vector3(x,0,z)),z)
+			if not _legal(candidate) or _safe(candidate):continue
+			home=candidate
+		a.set_meta("guided_scout_route",enabled)
+		a.home=home;a.position=home;a.base_y=home.y
+	ai_selection_dirty=true
 
 func restore_story_patrols()->void:
 	if survival_mode:return
@@ -282,6 +308,10 @@ func can_spawn_roster(id: String, p: Vector3) -> bool:
 func _can_enemy_step(a: Node3D, p: Vector3) -> bool:
 	if a.get_meta("creator_actor",false): return _creator_position_allowed(p) and _legal(p)
 	if _safe(p) or not _legal(p): return false
+	if a.get_meta("guided_scout_route",false):
+		# Patrol wandering must stay on the same physical side of the
+		# bridge rail as the player. Other wild and legacy foes roam freely.
+		if absf(p.x-realm.path_x(p.z))>1.55 or p.z>-79.5 or p.z<-90.5:return false
 	# Large native wolves/hounds must stop with their real muzzle outside
 	# the player's capsule. They can still retreat from a preexisting overlap.
 	if _long_ground_beast(a) and is_instance_valid(hero) and absf(hero.position.y-p.y)<1.45:
@@ -831,6 +861,34 @@ func nearest(max_distance: float = 20.0) -> Node3D:
 			picked = a
 			md = d
 	return picked
+# A mobile lock should select the enemy the player is looking toward,
+# not a closer monster behind the camera. Evaluate only on the lock
+# button press, using existing active/visible enemies and solid walls.
+func facing_lock_target(forward:Vector3,max_distance:float=25.0)->Node3D:
+	if (campaign.chill or _safe(hero.position)) and not creator_combat_near(max_distance):return null
+	forward.y=0.0
+	if forward.length_squared()<.001:return nearest(max_distance)
+	forward=forward.normalized()
+	var best:Node3D
+	var best_score:float=INF
+	var eye:Vector3=hero.position+Vector3.UP*1.35
+	var space:PhysicsDirectSpaceState3D=get_world_3d().direct_space_state
+	for a in enemies:
+		if not is_active_enemy(a) or not a.visible or bool(a.get_meta("demon_actor",false))!=demon_active:continue
+		var d:Vector3=a.position-hero.position
+		var dist:float=d.length()
+		if dist>max_distance:continue
+		d.y=0.0
+		if d.length_squared()<.01:continue
+		var alignment:float=d.normalized().dot(forward)
+		if alignment<.28:continue
+		var aim:Vector3=a.position+Vector3.UP*(1.0 if not _is_dragon(a) else 3.0)
+		var hit:Dictionary=space.intersect_ray(PhysicsRayQueryParameters3D.create(eye,aim,2))
+		if not hit.is_empty() and eye.distance_to(hit.position)<eye.distance_to(aim)-.35:continue
+		var score:float=dist+8.0*(1.0-alignment)
+		if score<best_score:best_score=score;best=a
+	return best if is_instance_valid(best) else nearest(max_distance)
+
 func nearest_active_enemy_name(max_distance: float = 20.0) -> String:
 
 
@@ -1458,13 +1516,18 @@ func update(dt: float) -> void :
 		if _enemy_melee_tick(a,dt,dist,melee_reach,role):
 			_animate_roster(a,dt,false)
 			continue
-		if dist < 12 and dist > melee_reach - 0.45 and a.poise <= 0 and (not _safe(hero.position) or placed):
+		# Spaced guided scouts commit to the nearest traveller instead
+		# of chasing from the entire forest. All other enemies retain
+		# the original pursuit range and patrol route.
+		var guided_scout:bool=a.get_meta("guided_scout_route",false)
+		var pursuit_range:float=4.7 if guided_scout else 12.0
+		if dist < pursuit_range and dist > melee_reach - 0.45 and a.poise <= 0 and (not _safe(hero.position) or placed):
 			var direction:Vector3=delta.normalized()
 			var stride:float=dt*_speed(a,2.0 if a.kind=="fiendling" else (.92 if a.kind=="troll" else 1.3))
 			for turn in [0.,.55,-.55]:
 				var step_dir:Vector3=direction.rotated(Vector3.UP,turn)
 				var proposed:Vector3=a.position+step_dir*stride
-				if proposed.distance_to(a.home)<18.0 and _can_enemy_step(a,proposed) and _crowd_step_open(a,proposed):
+				if proposed.distance_to(a.home)<(3.8 if guided_scout else 18.0) and _can_enemy_step(a,proposed) and _crowd_step_open(a,proposed):
 					var ray:=PhysicsRayQueryParameters3D.create(a.position+Vector3.UP*.65,proposed+Vector3.UP*.65,1)
 					if get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
 						a.position=proposed;a.position.y=_floor(a.position);moving=true
@@ -1473,7 +1536,7 @@ func update(dt: float) -> void :
 			if not moving:a.rotation.y=lerp_angle(a.rotation.y,atan2(-direction.x,-direction.z),1.-exp(-dt*7.))
 		if not moving and dist > 5.0 and dist < 30.0 and a.kind in ["scout", "warrior", "undead", "elite", "zombie", "skeleton", "troll", "iron_guardian", "fiendling"]:
 			var angle: float = Time.get_ticks_msec() * 0.00024 + a.home.x * 0.31
-			var patrol: Vector3 = a.home + Vector3(cos(angle) * 2.15, 0, sin(angle) * 1.72)
+			var patrol: Vector3 = a.home + Vector3(cos(angle) * (.55 if guided_scout else 2.15), 0, sin(angle) * (.65 if guided_scout else 1.72))
 			var dpat: Vector3 = patrol - a.position
 			dpat.y = 0
 			if dpat.length() > 0.25:
@@ -1522,6 +1585,7 @@ func update(dt: float) -> void :
 				if n.position.distance_to(p) < (2.6 if shot.kind == "golden_slash" or _is_dragon(a) else 1.45):
 					var hp_before:float=a.health
 					damage_enemy(a, shot.damage)
+					if shot.kind=="reflected" and a.health<hp_before:reflected_total_contacts+=1
 					var source:Node3D=shot.get("friendly_source",null)
 					if is_instance_valid(source) and a.health<hp_before and _is_dragon(a):source.set_meta("party_dragon_hits",int(source.get_meta("party_dragon_hits",0))+1)
 					shot.life = 0.0
@@ -1536,7 +1600,10 @@ func update(dt: float) -> void :
 		if shot.life <= 0:
 			if shot.kind == "reflected" or shot.kind == "cannon":
 				for a in enemies:
-					if is_active_enemy(a) and a.position.distance_to(n.position) < 2.8: damage_enemy(a, 22)
+					if is_active_enemy(a) and a.position.distance_to(n.position) < 2.8:
+						var hp_before:float=a.health
+						damage_enemy(a,22)
+						if shot.kind=="reflected" and a.health<hp_before:reflected_total_contacts+=1
 			flash(n.position, Color(1, 0.32, 0.06), 0.3)
 			sound.cue("cannon", n.position, -14.0)
 			n.queue_free()

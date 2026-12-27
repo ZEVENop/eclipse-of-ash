@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C38-Campfire-Portrait-Walkthrough",
-  "native_regressions": "93/93 native; separate actual physical opening walkthrough and native GL campfire, portraits and prior gameplay checked, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C41b-Guided-Guard-Scout-Combat",
+  "native_regressions": "96/96 native; separate actual guided first scout physical combat walkthrough and prior native GL checks, handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 4563,
-      "sha256": "5f1e1df3265b7eaa4a4e333a6819f6031d810b445e99268adda9911abea354bf"
+      "size": 4984,
+      "sha256": "088b4f7c371319802f83bc139f35ee0e553809c20554201def13e2e0f1721d0b"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16939,8 +16939,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 129312,
-      "sha256": "50239b1bb3f1307eb897b41b499b9185582ea8418a347d9f28bfcec810a85a49"
+      "size": 132844,
+      "sha256": "ca0c2fa693cf2b05be05a82627a09e09f6264a386f5f4d0cc453358e47fb12bd"
     },
     "combat/battle.gd.uid": {
       "size": 19,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 130474,
-      "sha256": "642bc89639cf4d290d0b2496f9cef46f89f78ed7c9ea6619a6917857c09b0ddb"
+      "size": 131996,
+      "sha256": "809b67ec4179c098eeaf684cc841c3187924e1c57d07bbf44a99c26974c0ca7e"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -17067,8 +17067,8 @@
       "sha256": "afd414c5a82b56547618a61310a0a3a4468effd6928d4a6a6c17a2639cba1f01"
     },
     "story/campaign.gd": {
-      "size": 9681,
-      "sha256": "9e4062fde8fb01a7ae1bbb2510ff290c7f113d216594e7e7b09cfc413ee08fc7"
+      "size": 9862,
+      "sha256": "1f429ba7c0eb484f010b312cee4888a518613d5042d812c0b643f725f1b44926"
     },
     "story/campaign.gd.uid": {
       "size": 20,
@@ -19421,6 +19421,22 @@
     "world/wilderness_microdetail_v29.gd": {
       "size": 12616,
       "sha256": "da01e2f24b2e5eb15e58335aa2efe2c4fe5f61c31454df513cafe9df7d251636"
+    },
+    "tests/story_facing_lock_v89.gd": {
+      "size": 2163,
+      "sha256": "7f2491e2298e93a5ea8cd5ff207a1d3e7ca8446704fcd179cad7cf8f5b8d561f"
+    },
+    "tests/story_patrol_road_v90.gd": {
+      "size": 2469,
+      "sha256": "4002db66c539dd5095d6d3200f3b3e6ea69f3ce375da52956fc786522d5c6c80"
+    },
+    "tests/guided_first_combat_walk_v88.gd": {
+      "size": 11902,
+      "sha256": "654b9114995a619e309b05815711bf1e2ce0034067210c87a980d03ba7099117"
+    },
+    "tests/story_guard_facing_v91.gd": {
+      "size": 3642,
+      "sha256": "11f944fd01cc80e767e168e26b3b17073327fc1b7f066d18b709006c04daaa2e"
     }
   }
 }
