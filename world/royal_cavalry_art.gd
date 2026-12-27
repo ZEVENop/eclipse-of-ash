@@ -13,6 +13,8 @@ static var detail_mesh:Mesh
 static var detail_skin:Skin
 static var loaded:=false
 
+const SkinBatch=preload("res://world/skinned_surface_batches_v103.gd")
+
 static func _get_detail()->bool:
  if loaded:return is_instance_valid(detail_mesh) and is_instance_valid(detail_skin)
  loaded=true
@@ -82,7 +84,15 @@ static func prepare(horse:Node3D,index:int)->bool:
  horse.set_meta("royal_coat",coat)
  horse.set_meta("royal_detail",false)
  _apply(body,far_mesh,far_materials)
+ var tack:Array[Dictionary]=SkinBatch.prepare(horse.visual,["RiderSaddle","IronChamfron","RiderReins"])
+ data["tack_batches"]=tack
+ horse.set_meta(META,data)
  return true
+
+static func set_tack_batching(horse:Node3D,enabled:bool)->void:
+ if not is_instance_valid(horse) or not horse.has_meta(META):return
+ var data:Dictionary=horse.get_meta(META)
+ SkinBatch.set_enabled(data.get("tack_batches",[]),enabled)
 
 static func update(horse:Node3D,viewer:Vector3,quality:String)->void:
  if not is_instance_valid(horse) or not horse.has_meta(META):return

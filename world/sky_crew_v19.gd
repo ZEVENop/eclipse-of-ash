@@ -3,6 +3,7 @@ extends Node3D
 ## never consume an enemy AI slot, and are loaded only near the viewer.
 const Actor = preload("res://combat/actor.gd")
 const BroomPose = preload("res://world/broom_pose.gd")
+const SurfaceBatch = preload("res://world/skinned_surface_batches_v103.gd")
 const MODELS = [
  "res://assets/actors/b05_25_coven_witch.glb",
  "res://assets/actors/b05_26_dark_warlock.glb",
@@ -15,6 +16,7 @@ const LEAVE_DISTANCE = 145.0
 var retro: Node3D
 var hero: Node3D
 var crews: Array[Dictionary] = []
+var material_batching:=true
 var age: float = 0.0
 var scan: float = 0.0
 
@@ -85,7 +87,17 @@ func _add_resident(c: Dictionary) -> void:
  if a.visual:
   for m in a.visual.find_children("*","MeshInstance3D",true,false):
    m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ if a.visual:
+  var records:Array[Dictionary]=SurfaceBatch.prepare(a.visual)
+  a.set_meta("ambient_skin_batches",records)
+  if not material_batching:SurfaceBatch.set_enabled(records,false)
  c.actors.append(a)
+
+func set_material_batching(enabled:bool)->void:
+ material_batching=enabled
+ for c in crews:
+  for a in c.actors:
+   if is_instance_valid(a):SurfaceBatch.set_enabled(a.get_meta("ambient_skin_batches",[]),enabled)
 
 func _make_broom(a: Node3D) -> void:
  var broom:=Node3D.new()
