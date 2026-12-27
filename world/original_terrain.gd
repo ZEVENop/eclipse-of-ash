@@ -906,6 +906,7 @@ func _make_ascent_road_material() -> void :
 	ascent_road_material = ShaderMaterial.new()
 	ascent_road_material.shader = preload("res://world/shaders/galaxy_road_v19.gdshader")
 	ascent_road_material.set_shader_parameter("village_stone",0.0)
+	ascent_road_material.set_shader_parameter("story_stone_realism",0.0)
 	ascent_road_material.set_shader_parameter("stone", load("res://assets/pbr/lichen_rock_diff.jpg"))
 	ascent_road_material.set_shader_parameter("relief", load("res://assets/pbr/cobblestone_floor_04_nor_gl.jpg"))
 	ascent_road_material.set_shader_parameter("rough", load("res://assets/pbr/cobblestone_floor_04_rough.jpg"))
@@ -918,6 +919,7 @@ func _make_ascent_road_material() -> void :
 	plaza_stone_material = ascent_road_material.duplicate()
 	plaza_stone_material.set_shader_parameter("substrate_strength", 1.22)
 	plaza_stone_material.set_shader_parameter("village_stone", 1.0)
+	plaza_stone_material.set_shader_parameter("story_stone_realism",0.0)
 	plaza_stone_material.set_shader_parameter("stone", load("res://assets/pbr/cobblestone_floor_04_diff.jpg"))
 
 func decorate() -> void :
@@ -984,6 +986,11 @@ func decorate() -> void :
 	_lair_ground_detail()
 	_dragon_grove_ground_detail()
 	set_quality(quality)
+
+func set_story_stone_realism(enabled:bool)->void:
+	var amount:float=1.0 if enabled else 0.0
+	if ascent_road_material:ascent_road_material.set_shader_parameter("story_stone_realism",amount)
+	if ascent_mortar is ShaderMaterial:ascent_mortar.set_shader_parameter("story_stone_realism",amount)
 
 func set_quality(level: String) -> void :
 	quality = level.to_lower()

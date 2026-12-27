@@ -409,6 +409,7 @@ func start_game(chill: bool, with_intro: bool) -> void :
 	_set_swimming(false)
 	campaign.chill = chill
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not chill and not campaign.survival)
+	if is_instance_valid(realm.terrain_fill):realm.terrain_fill.set_story_stone_realism(campaign.story.guided_start and not chill and not campaign.survival)
 	if chill:
 		ui.boss.hide()
 		ui.boss_health.hide()
@@ -2567,6 +2568,7 @@ func _load_checkpoint(in_survival: bool = false) -> void :
 	campaign.ending = str(d.get("ending", ""))
 	campaign.load_story(d.get("story", {}) if not in_survival else {})
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not campaign.chill and not in_survival)
+	if is_instance_valid(realm.terrain_fill):realm.terrain_fill.set_story_stone_realism(campaign.story.guided_start and not campaign.chill and not in_survival)
 	if not in_survival:battle.restore_story_patrols()
 	for field in ["demon_ignis", "demon_king", "roster_defeats"]:
 		if d.has(field) and field in campaign: campaign.set(field, d[field])

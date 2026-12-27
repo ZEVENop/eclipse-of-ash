@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C29-Ivo",
-  "native_regressions": "85/85 native; five actual native GL NPC portrait conversations checked, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C30-Galaxy-Stone",
+  "native_regressions": "86/86 native; actual native GL day/night material and NPC conversations checked, handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 357,
       "sha256": "1c7b082c846197cc2674b5ba9dcc54972f98f1f0391f76f3cf05f9df59b10dfd"
     },
     "README.md": {
-      "size": 3078,
-      "sha256": "563465a22ddc6c69991971353403bf3278ff7473c2f87e7144dee2221cf67825"
+      "size": 3260,
+      "sha256": "02d4a3ee0263ea6428ccab80a63262395b7e7e9f0559432b69ecf97878bd00a2"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16999,8 +16999,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 126147,
-      "sha256": "445f8c7f0015bbd485f5e2a87eb66e06c4941582af206ce921ce52c8b054669b"
+      "size": 126458,
+      "sha256": "74d0babd1d876f3619d0ad3f48edf5e17631742b8c4afe9352879b25b5216271"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -18178,6 +18178,10 @@
       "size": 1338,
       "sha256": "84c7d735f98b25074558b93fa570e9a7cbfc09a312bfd30ba46b4b6aa55c7ba2"
     },
+    "tests/story_road_profile_v79.gd": {
+      "size": 2551,
+      "sha256": "d44154368d88fee303fe6a6863e17f00a67ea98bcca22d395c29d930bf8a86b1"
+    },
     "tests/story_save_roundtrip_v22.gd": {
       "size": 2483,
       "sha256": "b25c064ab417222a34d2702831705b988f62f89ef0fe3df63bf004f891ef4a69"
@@ -19203,8 +19207,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 52450,
-      "sha256": "0ec2d55e13bd2a0df5d02128c2be069f8b9d8143d744f621a65bcc4f71c1de98"
+      "size": 52881,
+      "sha256": "b16c7f5e06ded3d8557f3eca09b3106b23a45a201db75d1af21fe738f3ce0db4"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -19311,8 +19315,8 @@
       "sha256": "e6144452e45389a9de3a207ab9fbaf7b4e2843ec144967812fe4fba2ce752606"
     },
     "world/shaders/galaxy_road_v19.gdshader": {
-      "size": 3409,
-      "sha256": "b078075f838533e3bb9940456df74e8a61495ac448d9691694b3847fa7fcd188"
+      "size": 3954,
+      "sha256": "1ca3890eb7f6ee5bc37fcb746ebfcee917f00ef51f43acff395508efc3babe0d"
     },
     "world/shaders/terrain_detail_v23.gdshader": {
       "size": 5921,
