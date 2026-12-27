@@ -55,11 +55,21 @@ func run()->void:
   g._close_npc_dialogue()
   check(root.get_camera_3d()==g.camera and g.hero.visual.visible and g.ui.play.visible,"Restore player and HUD after "+spec[2])
  if not g.interior_kind.is_empty():g._leave_interior()
- g._teleport(g.gnome.position)
- g._open_npc_dialogue("gnome",g.gnome.position)
+ var ivo:Vector3=g.gnome.position
+ g._teleport(Vector3(g.realm.path_x(ivo.z)+1.0,g.realm.road_y(ivo.z),ivo.z))
  await frames(8)
+ check(g.gnome.visible and absf(ivo.y-g._floor_y(ivo))<.12 and g.hero.position.distance_to(ivo)<3.5,"Ivo reachable on actual walkable bridge road")
+ g.action("talk")
+ await frames(8)
+ check(g.npc_dialogue.is_open() and g.npc_focused_actor==g.gnome and root.get_camera_3d()==g.npc_camera,"Ivo conversation camera focuses visible soldier")
+ if is_instance_valid(g.npc_camera):
+  var face:Vector2=g.npc_camera.unproject_position(ivo+Vector3.UP*float(g.gnome.get_meta("npc_portrait_height",.95))*.93)
+  check(face.x>110 and face.x<850 and face.y>15 and face.y<270,"Ivo head framed above the actual dialogue UI")
+  var camera_pos:Vector3=g.npc_camera.global_position
+  check(camera_pos.y>g._floor_y(camera_pos)+.3,"Ivo portrait camera above actual road floor")
  await capture("Ivo")
  g._close_npc_dialogue()
+ check(root.get_camera_3d()==g.camera and g.hero.visual.visible and g.ui.play.visible,"Restore player and HUD after Ivo")
  print("NPCPORTRAIT22_RESULT ",failures)
  g.queue_free()
  await process_frame

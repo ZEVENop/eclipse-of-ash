@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C28-V7",
-  "native_regressions": "85/85 native; actual native GL preview captures verified, handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C29-Ivo",
+  "native_regressions": "85/85 native; five actual native GL NPC portrait conversations checked, handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 357,
       "sha256": "1c7b082c846197cc2674b5ba9dcc54972f98f1f0391f76f3cf05f9df59b10dfd"
     },
     "README.md": {
-      "size": 2868,
-      "sha256": "992a1684d3a117a473675666a0987bd638d0f506118468e93ec3380698a283c4"
+      "size": 3078,
+      "sha256": "563465a22ddc6c69991971353403bf3278ff7473c2f87e7144dee2221cf67825"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16999,8 +16999,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 125921,
-      "sha256": "f82db1a9eb9b939c9193cf6eac90b9f8c47f286b690baa929a5846ded5bb6d40"
+      "size": 126147,
+      "sha256": "445f8c7f0015bbd485f5e2a87eb66e06c4941582af206ce921ce52c8b054669b"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -17391,8 +17391,8 @@
       "sha256": "ba9f49793e54f055cdae8e7d305d131ff4e89952d187e08f34640f14f23d19da"
     },
     "tests/debt_of_heaven_mission.gd": {
-      "size": 5337,
-      "sha256": "45466dcc3364e8c12118e5ee5b5c2e73533f9b1979acd4e75d1aab8b65efbfce"
+      "size": 6030,
+      "sha256": "1fcfbe479815cac022b2d54c38ccd13aac5d0a60a00aa8ebf393d8067e71f2bd"
     },
     "tests/demon_invasion_budget_v13.gd": {
       "size": 3351,
@@ -17995,8 +17995,8 @@
       "sha256": "d2a29da205bbfd623854d315b87dd63351157e403c92e33d65f5b0bf277b07b9"
     },
     "tests/npc_portraits_v22.gd": {
-      "size": 3529,
-      "sha256": "6246fe3e6c497decb869b1087b97c3fa3311a890b2254bb5ae4f8be5f54cda51"
+      "size": 4439,
+      "sha256": "52662c0902e126f4765d57bc658af0ec8352afc4c8ee7e3bf7c46b5af0dca86e"
     },
     "tests/onyx_art_v34.gd": {
       "size": 5868,

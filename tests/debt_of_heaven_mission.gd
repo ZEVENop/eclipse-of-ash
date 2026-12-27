@@ -44,14 +44,22 @@ func run()->void:
  check(g.campaign.goal().contains("Ivo") and g._debt_navigation().position==g.gnome.position,"HUD and map target actual Ivo position")
  check(not g.npc_dialogue.choices.has("debt_begin"),"Accept action cannot be repeated")
  click(g,"leave");g._leave_interior()
- g._teleport(g.gnome.position)
+ # Open this mission from the bridge road, not by teleporting directly onto Ivo.
+ var ivo:Vector3=g.gnome.position
+ var road:Vector3=Vector3(g.realm.path_x(ivo.z)+1.0,g.realm.road_y(ivo.z),ivo.z)
+ g._teleport(road)
+ check(absf(ivo.y-g._floor_y(ivo))<.12 and absf(ivo.y-g.hero.position.y)<.25 and g.hero.position.distance_to(ivo)<3.5,"Ivo stands on the traversable approach, reachable from the road")
  g.action("talk")
+ check(g.npc_focused_actor==g.gnome and root.get_camera_3d()==g.npc_camera,"Ivo has a real unobstructed conversation camera from the road")
  check(g.npc_dialogue.is_open() and click(g,"debt_ivo") and g.campaign.story.debt_phase==D.RECOVER_PATCH,"Actual returned soldier dialogue unlocks physical keepsake")
  click(g,"leave")
  var target:Vector3=g.debt_patch.position
  g._teleport(target+Vector3(0,0,4.5))
  g.action("talk")
  check(g.campaign.story.debt_phase==D.RECOVER_PATCH,"Distant interaction cannot collect the relic")
+ # This spot is now legitimately within Ivo's talk range. Dismiss that
+ # dialogue before walking to the patch, just as the player would.
+ if g.npc_dialogue.is_open():click(g,"leave")
  g._update_debt_patch()
  check(g.debt_patch.visible and g._debt_navigation().position==g.debt_patch.position,"Physical cloth visible in world with matching navigation")
  var floor:float=g._floor_y(g.debt_patch.position)

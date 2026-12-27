@@ -1658,8 +1658,11 @@ func _build_interior_npcs() -> void :
 		gnome = Actor.new()
 		add_child(gnome)
 		var z: float = -42.0
-		var x: float = realm.path_x(z) + 3.4
-		gnome.configure(gnome_path, "npc", 100, Vector3(x, realm.height_at(x, z), z), 0.82)
+		# The outer shoulder here drops nearly four metres below the bridge approach.
+		# Keep the bell keeper on its walkable verge so the player can reach him
+		# directly from the road, rather than requiring a ravine teleport.
+		var x: float = realm.path_x(z) + 2.05
+		gnome.configure(gnome_path, "npc", 100, Vector3(x, realm.road_y(z) + .045, z), 0.82)
 		NPCPresentation.configure(gnome,"ivo",.82)
 		NPCPresentation.make_label(gnome,"Ivo · Returned soldier",float(gnome.get_meta("npc_portrait_height",.95)))
 
