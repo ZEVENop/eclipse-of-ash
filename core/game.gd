@@ -839,7 +839,9 @@ func _physics_process(dt: float) -> void :
 		return
 	if is_instance_valid(npc_dialogue) and npc_dialogue.is_open() and ui.modal!="dialogue":_close_npc_dialogue()
 	if ui.has_method("overlay_open") and ui.overlay_open():
-		if ui.modal=="dialogue":NPCPresentation.tick_dialogue(npc_focused_actor)
+		if ui.modal=="dialogue":
+			var speaking:bool=is_instance_valid(sound) and sound.has_active_dialogue()
+			NPCPresentation.tick_dialogue(npc_focused_actor,sound.dialogue_mouth_amount() if speaking else 0.0,dt,speaking)
 		if ui.modal == "map" and ui.full_map.has_method("set_hostiles"):
 			ui.full_map.set_hostiles(battle.enemies if not campaign.chill else [])
 			ui.set_story_journal(campaign.story.guided_start and not campaign.chill and not campaign.survival,campaign.goal(),campaign.quest_lore(),campaign.story.witness_count(),campaign.story.oath)

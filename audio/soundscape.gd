@@ -18,6 +18,7 @@ var loops: AudioStreamPlayer
 # Original V5 approved actor cues, reused only where the story dialogue
 # actually matches. One bounded non-positional voice and gentle music duck.
 const NPC_DIALOGUE_IDS:Array[String]=["09_soldier","10_mara","17_brann","19_brann","04_king"]
+const VoiceEnvelope=preload("res://audio/story_voice_envelopes.gd")
 var dialogue_voice:AudioStreamPlayer
 var dialogue_streams:Dictionary={}
 var dialogue_cue:String=""
@@ -181,6 +182,16 @@ func play_dialogue(id:String)->bool:
 	dialogue_voice.stream=stream
 	dialogue_voice.play()
 	return true
+
+func has_active_dialogue()->bool:
+	return enabled and is_instance_valid(dialogue_voice) and dialogue_voice.playing and not dialogue_cue.is_empty()
+
+func dialogue_mouth_amount()->float:
+	if not has_active_dialogue():return 0.0
+	# Synchronize to audible playback, not a game-world clock. A silent
+	# breath/pause or stopped voice closes the jaw.
+	var t:float=dialogue_voice.get_playback_position()+AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency()
+	return VoiceEnvelope.sample(dialogue_cue,t)
 
 func _dialogue_finished()->void:
 	if not dialogue_cue.is_empty() and is_instance_valid(loops):loops.volume_db=dialogue_bgm_volume

@@ -55,6 +55,13 @@ static func _talk_clip(r)->bool:
 static func begin_dialogue(actor:Node3D)->void:
  if not is_instance_valid(actor):return
  actor.set_meta("npc_conversation",true)
+ var face:MeshInstance3D=actor.find_child("StoryNPC_AdultPortrait",true,false) as MeshInstance3D
+ if is_instance_valid(face):
+  var jaw:int=face.find_blend_shape_by_name("SpeechJaw")
+  if jaw>=0:
+   actor.set_meta("npc_voice_mesh",face)
+   actor.set_meta("npc_voice_jaw",jaw)
+   face.set_blend_shape_value(jaw,0.0)
  if actor.has_meta("npc_tag"):
   var tag:Label3D=actor.get_meta("npc_tag")
   if is_instance_valid(tag):tag.hide()
@@ -64,7 +71,13 @@ static func begin_dialogue(actor:Node3D)->void:
   r.release_action()
   if _talk_clip(r):r.play_state("talk",0.0,.22,true);r.player.speed_scale=.78
   else:r.play_state("idle",0.0,.2,true)
-static func tick_dialogue(actor:Node3D)->void:
+static func tick_dialogue(actor:Node3D,mouth:float=0.0,dt:float=.016,speaking:bool=false)->void:
+ if is_instance_valid(actor) and actor.has_meta("npc_voice_mesh"):
+  var face:MeshInstance3D=actor.get_meta("npc_voice_mesh")
+  var jaw:int=int(actor.get_meta("npc_voice_jaw",-1))
+  if is_instance_valid(face) and jaw>=0:
+   var amount:float=lerpf(face.get_blend_shape_value(jaw),clampf(mouth,0.0,1.0),1.-exp(-dt*26.)) if speaking else 0.0
+   face.set_blend_shape_value(jaw,amount)
  var r=rig_for(actor)
  if r==null or not is_instance_valid(r.player):return
  if not r.action_locked and r.current_state!="talk" and _talk_clip(r):
@@ -73,6 +86,12 @@ static func tick_dialogue(actor:Node3D)->void:
 static func end_dialogue(actor:Node3D)->void:
  if not is_instance_valid(actor):return
  actor.remove_meta("npc_conversation")
+ if actor.has_meta("npc_voice_mesh"):
+  var face:MeshInstance3D=actor.get_meta("npc_voice_mesh")
+  var jaw:int=int(actor.get_meta("npc_voice_jaw",-1))
+  if is_instance_valid(face) and jaw>=0:face.set_blend_shape_value(jaw,0.0)
+  actor.remove_meta("npc_voice_mesh")
+  actor.remove_meta("npc_voice_jaw")
  var r=rig_for(actor)
  if r!=null and is_instance_valid(r.player):
   r.release_action()
