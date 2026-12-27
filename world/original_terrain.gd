@@ -26,6 +26,8 @@ var terrain_render_sectors:Node3D
 var horizon_meshes: Array[MeshInstance3D] = []
 var terrain_material: ShaderMaterial
 var grass_material: StandardMaterial3D
+var story_meadow_enabled:=false
+var story_meadow_groups:Array[Dictionary]=[]
 var bark_material: StandardMaterial3D
 var leaf_material: StandardMaterial3D
 var stone_material: StandardMaterial3D
@@ -1058,7 +1060,49 @@ func decorate() -> void :
 	_dragon_grove_ground_detail()
 	set_quality(quality)
 
+func _build_story_meadow()->void:
+	# Guided-only small side verges in the existing safe settlement; no
+	# changes to plaza, houses, paths, obstacles, world seed or sky.
+	var Detail=preload("res://world/ground_detail_v24.gd")
+	var mesh:Mesh=Detail.hamlet_meadow()
+	var material:StandardMaterial3D=Detail.foliage_material()
+	material.albedo_color=Color(.94,.95,.90)
+	var seed:=RandomNumberGenerator.new();seed.seed=1225102
+	for mid:float in [8.,-4.,-16.,-28.]:
+		var transforms:Array[Transform3D]=[]
+		for side:float in [-1.,1.]:
+			for cluster in range(24):
+				var z:float=mid+seed.randf_range(-5.0,5.0)
+				var edge:float=maxf(realm.pavement_half(z),realm.plaza_pavement_half(z))
+				var x:float=realm.path_x(z)+side*(edge+seed.randf_range(.48,4.0))
+				for j in range(4):
+					var p:=Vector2(x+seed.randf_range(-.45,.45),z+seed.randf_range(-.65,.65))
+					var ex:float=maxf(realm.pavement_half(p.y),realm.plaza_pavement_half(p.y))
+					if absf(p.x-realm.path_x(p.y))<ex+.22 or _near_branch(p.x,p.y,.35) or _on_trail(p.x,p.y):continue
+					var y:float=mesh_height(p.x,p.y)
+					if not realm.legal_position(Vector3(p.x,y,p.y)) or realm.lake_water_contains(p.x,p.y) or realm.ravine_water_contains(p.x,p.y):continue
+					var height:float=seed.randf_range(.72,1.12)
+					transforms.append(Transform3D(Basis(Vector3.UP,seed.randf()*TAU).scaled(Vector3.ONE*height),Vector3(p.x,y+.006,p.y)))
+		if transforms.is_empty():continue
+		var mm:=MultiMesh.new();mm.mesh=mesh;mm.transform_format=MultiMesh.TRANSFORM_3D;mm.instance_count=transforms.size();mm.set_meta("authored_transforms",transforms)
+		for i in range(transforms.size()):mm.set_instance_transform(i,transforms[i])
+		var node:=MultiMeshInstance3D.new();node.name="StoryHamletMeadow";node.multimesh=mm;node.material_override=material;node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node);node.hide();story_meadow_groups.append({"node":node,"center":Vector2(realm.path_x(mid),mid),"count":transforms.size()})
+
+func _update_story_meadow(camera:Vector3)->void:
+	for group in story_meadow_groups:
+		var node:MultiMeshInstance3D=group.node
+		var low:bool=quality=="low" or (realm.mobile_scene and quality=="medium" and realm.perf_tier>=2)
+		var reach:float=15. if low else (28. if quality=="medium" else 42.)
+		node.visible=story_meadow_enabled and Vector2(camera.x,camera.z).distance_squared_to(group.center)<reach*reach
+		var count:int=maxi(1,roundi(float(group.count)*(.26 if low else (.53 if quality=="medium" else 1.))))
+		if node.multimesh.visible_instance_count!=count:node.multimesh.visible_instance_count=count
+
 func set_story_stone_realism(enabled:bool)->void:
+	story_meadow_enabled=enabled
+	if enabled and story_meadow_groups.is_empty():_build_story_meadow()
+	if not enabled:
+		for group in story_meadow_groups:group.node.hide()
 	var amount:float=1.0 if enabled else 0.0
 	if ascent_road_material:ascent_road_material.set_shader_parameter("story_stone_realism",amount)
 	if ascent_mortar is ShaderMaterial:ascent_mortar.set_shader_parameter("story_stone_realism",amount)
@@ -1083,6 +1127,7 @@ func set_quality(level: String) -> void :
 		realm.atmosphere.fog_density = 0.012 if quality == "low" else (0.009 if quality == "medium" else 0.0076)
 
 func update_visibility(camera: Vector3) -> void :
+	if not story_meadow_groups.is_empty():_update_story_meadow(camera)
 	for g in groups:
 		var n: Node3D = g.node
 

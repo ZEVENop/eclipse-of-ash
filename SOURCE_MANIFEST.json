@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C50-Fallen-Ash-Finish",
-  "native_regressions": "106/106 native; actual guided player and menu material finish, original GLB and rig unchanged; native GL day/dusk/night; handset not tested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C51-Hamlet-Meadow",
+  "native_regressions": "107/107 native; actual guided native GL wildflower clusters, all 168 transforms and roads/obstacles preserved; handset not tested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 7572,
-      "sha256": "7dd14484e84a769308f3ab419254661e158f0c8bf99728e423386211cf512354"
+      "size": 7868,
+      "sha256": "4279e120d1a62eb9b7e2f5011a55853be635478919bed902dc931f52f19a574c"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19179,8 +19179,8 @@
       "sha256": "40e99fc91400dafbebda57d3d7aa60fd798b3b96f466a0054772707db884c8e8"
     },
     "world/ground_detail_v24.gd": {
-      "size": 3314,
-      "sha256": "7802d316e9b3e028f79f90d271c112fcb4843c95bce2fbb63413f956b509d147"
+      "size": 5451,
+      "sha256": "4766ffd6145c7ce9c8c8eb176128b1e11503bad38bc84c0abd0a914937067d3d"
     },
     "world/hostile_lairs.gd": {
       "size": 17308,
@@ -19259,8 +19259,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 57093,
-      "sha256": "0980677f06f6fab30bb6dcfdea9529298d218860a7e4eaa6a0da9788df3036ee"
+      "size": 59999,
+      "sha256": "0206b3ec4dd351a4950e4758a246cf570d37032ba080c07ca81ec796437aa819"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -19525,6 +19525,10 @@
     "tests/story_fallen_ash_finish_v101.gd": {
       "size": 2977,
       "sha256": "22412307d11e74b1f78d1013e1ab20fae53f2b0379131462dff0ff8a90b2ac3e"
+    },
+    "tests/story_hamlet_meadow_v102.gd": {
+      "size": 2635,
+      "sha256": "d9779d73e8b6084ffd21af17a2c0124bf6de80f54613081fd5568abaa2450e2f"
     }
   }
 }

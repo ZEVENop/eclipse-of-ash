@@ -50,3 +50,43 @@ static func weathered_rock()->ArrayMesh:
  a[Mesh.ARRAY_VERTEX]=vertices
  a[Mesh.ARRAY_NORMAL]=null;a[Mesh.ARRAY_TANGENT]=null
  var st:=SurfaceTool.new();st.create_from_arrays(a);st.generate_normals();return st.commit()
+
+## Low, original geometric wildflower cluster with curved blades and
+## small curved daisies/seedheads. No billboards or image cutouts.
+static func hamlet_meadow()->ArrayMesh:
+ var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var grass_mesh:=grass();st.append_from(grass_mesh,0,Transform3D(Basis.IDENTITY,Vector3.ZERO))
+ for j in range(5):
+  var a:float=float(j)*2.39996
+  var f:=Vector3(cos(a),0,sin(a));var side:=Vector3(-f.z,0,f.x)
+  var h:float=.26+.049*float(j%4)
+  var base:Vector3=f*(.07+.021*(j%3));var middle:=base+f*.027+Vector3.UP*h*.57
+  var top:=base+f*.055+Vector3.UP*h
+  for segment in [[base,middle],[middle,top]]:
+   var p:Vector3=segment[0];var q:Vector3=segment[1];var w:float=.007
+   for v in [p-side*w,p+side*w,q+side*w,p-side*w,q+side*w,q-side*w]:
+    st.set_color(Color(.18,.29,.09));st.add_vertex(v)
+  # Two tapered leaves keep the silhouette visibly botanical.
+  for sign_:float in [-1.,1.]:
+   var leaf:=middle+side*sign_*.085+f*.038+Vector3.UP*.038
+   var ridge:=middle.lerp(leaf,.48)+Vector3.UP*.008
+   for v in [middle,ridge-f*.016,leaf,middle,leaf,ridge+f*.016]:
+    st.set_color(Color(.22,.34,.105));st.add_vertex(v)
+  # Petals are curved individual triangles around a small ochre center.
+  # Muted ivory / dusty mauve field flowers, not bright emissive props.
+  var petals:int=6 if j%2==0 else 5
+  var col:Color=Color(.91,.84,.65) if j%2==0 else Color(.66,.42,.46)
+  var radius:float=.060+.009*float(j%3)
+  for k in range(petals):
+   var angle:float=TAU*k/petals+a*.31
+   var d:=Vector3(cos(angle),0,sin(angle));var n:=Vector3(-d.z,0,d.x)
+   var inner:=top+d*.008;var tip:=top+d*radius+Vector3.UP*.011
+   var left:=top+d*radius*.66-n*.019+Vector3.UP*.004
+   var right:=top+d*radius*.66+n*.019+Vector3.UP*.004
+   for v in [inner,left,tip,inner,tip,right]:
+    st.set_color(col.lerp(Color(.95,.85,.66),.12 if v==tip else 0.));st.add_vertex(v)
+   var e:=top+d*.014+Vector3.UP*.004
+   var e2:=top+Vector3(cos(angle+TAU/petals),.30,sin(angle+TAU/petals))*.014
+   for v in [top+Vector3.UP*.009,e,e2]:
+    st.set_color(Color(.57,.38,.13));st.add_vertex(v)
+ st.generate_normals();return st.commit()
