@@ -89,3 +89,23 @@ func set_enabled(on:bool)->void:
   for rec in b.members:
    if is_instance_valid(rec.mesh):rec.mesh.visible=not on
  if on:sync(true)
+
+
+## Existing imported native LOD indices only. Preserve every close
+## tree and all independent eye/lid transforms; opt in on mobile.
+func update_mobile_lod(viewer:Vector3,quality:String,mobile:bool,perf_tier:int)->void:
+ for group in groups:
+  var n:MultiMeshInstance3D=group.batch
+  if not is_instance_valid(n):continue
+  var desired:float=1.
+  if enabled and mobile and quality!="high":
+   var distance:float=INF
+   for rec in group.members:
+    if not is_instance_valid(rec.tree) or not rec.tree.is_visible_in_tree():continue
+    var d:Vector3=rec.tree.global_position-viewer
+    distance=minf(distance,Vector2(d.x,d.z).length())
+   # Hysteresis prevents oscillation as player nears a living face tree.
+   var boundary:float=19. if quality=="low" else (24. if perf_tier>=1 else 30.)
+   if n.lod_bias<.99:boundary-=3.
+   if distance>boundary:desired=.15 if quality=="low" else (.42 if perf_tier>=1 else .65)
+  if not is_equal_approx(n.lod_bias,desired):n.lod_bias=desired

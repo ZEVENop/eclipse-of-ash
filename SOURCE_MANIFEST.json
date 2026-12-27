@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C59-Weathered-Story-Scout",
-  "native_regressions": "115/115 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C60-Distant-Living-Tree-LOD",
+  "native_regressions": "116/116 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 10275,
-      "sha256": "22b0b8e08596220a1d52afebf2feae8a0bf3e43520e4007268ffcb6fae83197e"
+      "size": 10510,
+      "sha256": "85d78728f95cfcd16cfd728b00aea122e357cb1768926b7554c2cef147362468"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19143,8 +19143,8 @@
       "sha256": "aa6536d2976eff5c4dbf090025098b63ebc686d6578547553f492e763f1adcf2"
     },
     "world/face_tree_batches_v22.gd": {
-      "size": 3929,
-      "sha256": "a4ce6c0031e24c0e74a291b39ad49ec827ba48d39e91811b5d620527b6f64598"
+      "size": 4905,
+      "sha256": "9fb978be333abb5c9dc1ea4a76972025507d528443fc74af682727ebed30c5fe"
     },
     "world/faction_war.gd": {
       "size": 13495,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 92302,
-      "sha256": "5cc2bdb6ec38384dbe26e354b35701c4c97c110d3bceecdcb928dbd43ef48eac"
+      "size": 92393,
+      "sha256": "2032ac8d44b21d65c054ae47bcd30dacab1be00cc65c619b3996522718e9bc65"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -19605,6 +19605,10 @@
     "assets/actors/scout_skin_pores_v111.png.import": {
       "size": 810,
       "sha256": "153e07fd0b6384bff82ed5af384ec657d4c5395041c0900ed36e69f35fd49b7e"
+    },
+    "tests/story_face_tree_mobile_lod_v112.gd": {
+      "size": 2607,
+      "sha256": "44cf4127b9e7fddff9f2620d24dc292e1b36eeddea18d1a2abdae25b059f6d50"
     }
   }
 }

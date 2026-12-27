@@ -1529,7 +1529,9 @@ func update_realm(dt: float, camera_pos: Vector3) -> void :
 	if cull_clock >= (0.18 if mobile_scene and quality != "high" else 0.1) or cull_camera.distance_squared_to(camera_pos) > 16.0:
 		cull_clock = 0.0;cull_camera = camera_pos
 		_cull_nearby(camera_pos)
-		if is_instance_valid(face_tree_draw_batches):face_tree_draw_batches.sync(true)
+		if is_instance_valid(face_tree_draw_batches):
+			face_tree_draw_batches.sync(true)
+			face_tree_draw_batches.update_mobile_lod(camera_pos,quality,mobile_scene,perf_tier)
 	face_tick+=dt
 	if not mobile_scene or quality=="high" or face_tick>=.033:
 		var face_dt:=face_tick;face_tick=0.0
