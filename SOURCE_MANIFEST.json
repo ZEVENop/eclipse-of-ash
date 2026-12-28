@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C73-Simple-Optional-Witness-Journey",
-  "native_regressions": "129/129 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C74-Fallen-Subdued-Darksteel",
+  "native_regressions": "130/130 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 14488,
-      "sha256": "5fa6a41004b60847e547555ac042739026c8661745e2215619eaefa70559aeaa"
+      "size": 14895,
+      "sha256": "f7e840ee7d618393eaa99cf6f9aa57bd370da2f030095f09134fd0c4dbc4d116"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19511,8 +19511,8 @@
       "sha256": "7fad52c9173d93370929823ea83d4f865f7bfd6ccce4cadb88489c6852196770"
     },
     "combat/fallen_finish_v101.gd": {
-      "sha256": "48109743a273e4085db60f0c9f589d8156bb55d1b279c31c203f469daed7739f",
-      "size": 3105
+      "size": 3238,
+      "sha256": "600b14ec46eac011926933963ec90821f4d870f98713b8645780e5046eb77870"
     },
     "assets/actors/player_v22/fallen_ash_wool.png": {
       "size": 312124,
@@ -19745,6 +19745,10 @@
     "tests/story_witness_journey_v125.gd": {
       "size": 6354,
       "sha256": "326919fb29966cde07973dd50fb172e1218e5d65663f78907120c216ec0e2ada"
+    },
+    "tests/story_fallen_darksteel_v126.gd": {
+      "size": 3423,
+      "sha256": "1f59ca4ad59f4231a2d53ce151e492b79981da16ca979138c3acb1a3125f341e"
     }
   }
 }

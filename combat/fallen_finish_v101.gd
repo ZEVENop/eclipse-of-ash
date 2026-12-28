@@ -4,18 +4,20 @@ static func apply(visual:Node3D)->int:
 	# Preserve the original imported skin, skeleton, cape morphs, meshes and
 	# texture maps. Only the alternate guided Knight's active materials are
 	# duplicated/regraded; legacy Cobalt and all other models stay exact.
+	# Muted forged steel and tarnished brass: keep the imported scan,
+	# but reduce the toy-like bright blue glare under daylight and moonlight.
 	# Values from linear material factors converted as glTF import does.
 	var palette:Dictionary={
-		"Knight steel":[Color(.40,.43,.48),.74,.94,.28],
-		"Knight edge":[Color(.61,.65,.70),.76,.91,.36],
-		"Knight trim":[Color(.51,.43,.30),.70,.93,.31],
-		"Knight mail":[Color(.69,.69,.72),.63,.88,.34],
+		"Knight steel":[Color(.30,.31,.32),.60,.98,.24],
+		"Knight edge":[Color(.49,.52,.55),.70,.94,.28],
+		"Knight trim":[Color(.34,.29,.21),.72,.98,.27],
+		"Knight mail":[Color(.52,.53,.54),.61,.94,.30],
 		"Knight cloth":[Color.WHITE,0.,.98,.20],
 		"Knight Forged Longsword Bevel":[Color(.79,.81,.84),.84,.83,.45],
 		"Knight Recessed Steel Fuller":[Color(.65,.67,.70),.79,.92,.38],
-		"Fallen Knight · CC0 plate armor":[Color(.31,.35,.40),.82*.78,.98,.22],
-		"Fallen Knight · tempered scanned steel":[Color(.38,.42,.47),.89*.78,.98,.25],
-		"Fallen Knight · worn brass gilding":[Color(.39,.25,.095),.83,.82,.30],
+		"Fallen Knight · CC0 plate armor":[Color(.19,.20,.21),.52,.99,.18],
+		"Fallen Knight · tempered scanned steel":[Color(.40,.41,.42),.67,.99,.23],
+		"Fallen Knight · worn brass gilding":[Color(.29,.20,.10),.69,.94,.23],
 		"Fallen Knight · muted oxblood wool":[Color.WHITE,0.,.99,.17]
 	}
 	var cloth:Texture2D=load("res://assets/actors/player_v22/fallen_ash_wool.png")
