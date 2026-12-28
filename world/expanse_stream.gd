@@ -28,6 +28,10 @@ var ruin_stone:StandardMaterial3D
 var bark:StandardMaterial3D
 var bark_near:StandardMaterial3D
 var leaf:StandardMaterial3D
+var simple_canopy_requested:=false
+var canopy_wind_material:ShaderMaterial
+const CanopyWind=preload("res://world/forest_canopy_wind_v145.gd")
+
 var rock:StandardMaterial3D
 var mushroom_cap:Mesh
 var mushroom_stem:Mesh
@@ -967,6 +971,19 @@ func tick(p:Vector3)->void:
 
 # Only the current tile and directly adjacent tile edges get detailed
 # crowns; each tile uses the same three instanced surfaces and exact positions.
+func set_simple_canopy(enabled:bool)->void:
+	simple_canopy_requested=enabled
+	if enabled and canopy_wind_material==null and is_instance_valid(leaf):
+		canopy_wind_material=CanopyWind.make(leaf)
+	if not enabled:
+		for item in tiles.values():
+			var l:MultiMeshInstance3D=item.node.get_node_or_null("AncientWildernessCanopy")
+			if l!=null:l.material_override=leaf
+
+func update_canopy_wind_time(t:float)->void:
+	if CanopyWind.permitted(realm,simple_canopy_requested):
+		CanopyWind.clock(canopy_wind_material,leaf,t,float(realm.day_night.daylight) if is_instance_valid(realm.day_night) else 1.)
+
 func _update_tree_lod(p:Vector3)->void:
 	for item in tiles.values():
 		if not bool(item.near):continue
@@ -986,7 +1003,10 @@ func _update_tree_lod(p:Vector3)->void:
 		var chosen_bark:Material=bark_near if detail_bark else bark
 		if t.material_override!=chosen_bark:t.material_override=chosen_bark
 		var l:MultiMeshInstance3D=n.get_node_or_null("AncientWildernessCanopy")
-		if l!=null and l.multimesh.mesh!=crown:l.multimesh.mesh=crown
+		if l!=null:
+			if l.multimesh.mesh!=crown:l.multimesh.mesh=crown
+			var chosen:Material=canopy_wind_material if near and CanopyWind.permitted(realm,simple_canopy_requested) else leaf
+			if l.material_override!=chosen:l.material_override=chosen
 
 
 func stats()->Dictionary:

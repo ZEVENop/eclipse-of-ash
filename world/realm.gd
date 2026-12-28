@@ -1569,6 +1569,8 @@ func _adaptive_mobile_scale(dt: float) -> void :
 func update_realm(dt: float, camera_pos: Vector3) -> void :
 	if is_instance_valid(bridge_water_v14): bridge_water_v14.update_water(dt)
 	time += dt
+	if is_instance_valid(terrain_fill):terrain_fill.update_canopy_wind_time(time)
+	if is_instance_valid(expanse):expanse.update_canopy_wind_time(time)
 	_adaptive_mobile_scale(dt)
 	cull_clock += dt;effect_clock += dt
 
@@ -1728,6 +1730,10 @@ func batch_road_visuals() -> void :
 	road_visual_rows.clear()
 	road_visual_stats = {"rows": source_rows, "batched_rows": removable.size(), "original_meshes": source_meshes, "instances": instances, "batch_calls": groups.size()}
 	print("ROAD_BATCH ", road_visual_stats)
+
+func set_simple_canopy(enabled:bool)->void:
+	if is_instance_valid(terrain_fill):terrain_fill.set_simple_canopy(enabled)
+	if is_instance_valid(expanse):expanse.set_simple_canopy(enabled)
 
 func set_simple_face_bark(enabled:bool)->void:
 	if enabled and mature_face_bark==null:

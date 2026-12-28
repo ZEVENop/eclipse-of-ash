@@ -46,6 +46,10 @@ var low_stem_mesh: Mesh
 const ForestArt=preload("res://world/forest_art_v31.gd")
 var tree_templates: Array[Array] = []
 var tree_leaf_material:StandardMaterial3D
+var simple_canopy_requested:=false
+var canopy_wind_material:ShaderMaterial
+const CanopyWind=preload("res://world/forest_canopy_wind_v145.gd")
+
 var groups: Array[Dictionary] = []
 var branch_meshes: Array[MeshInstance3D] = []
 var cobble_underlays: Array[MeshInstance3D] = []
@@ -505,7 +509,7 @@ func _multi(mesh: Mesh, material: Material, trans: Array[Transform3D], tag: Stri
 	for i in range(trans.size()): mm.set_instance_transform(i, trans[i])
 	var n: = MultiMeshInstance3D.new()
 	n.name = tag;n.multimesh = mm;n.material_override = material;n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(n);groups.append({"node": n, "center": center, "count": trans.size(), "tier": tier,"tree_near":mesh if far_mesh!=null else null,"tree_far":far_mesh})
+	add_child(n);groups.append({"node": n, "center": center, "count": trans.size(), "tier": tier,"tree_near":mesh if far_mesh!=null else null,"tree_far":far_mesh,"canopy":material==tree_leaf_material})
 
 func _forest_patch(z0: float, z1: float, side: float, near_min: float, near_max: float, count: int, tier: int) -> void :
 	var transforms: Array[Transform3D] = []
@@ -1104,6 +1108,18 @@ func _update_story_meadow(camera:Vector3)->void:
 
 var woodland_surface_requested:=false
 var woodland_surface_amount:=0.
+func set_simple_canopy(enabled:bool)->void:
+	simple_canopy_requested=enabled
+	if enabled and canopy_wind_material==null and is_instance_valid(tree_leaf_material):
+		canopy_wind_material=CanopyWind.make(tree_leaf_material)
+	if not enabled:
+		for g in groups:
+			if g.get("canopy",false):g.node.material_override=tree_leaf_material
+
+func update_canopy_wind_time(t:float)->void:
+	if CanopyWind.permitted(realm,simple_canopy_requested):
+		CanopyWind.clock(canopy_wind_material,tree_leaf_material,t,float(realm.day_night.daylight) if is_instance_valid(realm.day_night) else 1.)
+
 func set_simple_woodland_surface(enabled:bool)->void:
 	woodland_surface_requested=enabled
 	update_simple_woodland_surface()
@@ -1173,5 +1189,8 @@ func update_visibility(camera: Vector3) -> void :
 			var use_near:bool=quality!="low" and not pressured and d<r+(7.0 if n.multimesh.mesh==g.tree_near else -5.0)
 			var wanted:Mesh=g.tree_near if use_near else g.tree_far
 			if n.multimesh.mesh!=wanted:n.multimesh.mesh=wanted
+		if g.get("canopy",false):
+			var material:Material=canopy_wind_material if n.visible and n.multimesh.mesh==g.tree_near and CanopyWind.permitted(realm,simple_canopy_requested) else tree_leaf_material
+			if n.material_override!=material:n.material_override=material
 	for n in branch_meshes: n.visible = absf(camera.z - clampf(camera.z, -109.0, 76.0)) < 80.0
 	for n in stream_meshes: n.visible = absf(camera.z - clampf(camera.z, -105.0, 8.0)) < 88.0

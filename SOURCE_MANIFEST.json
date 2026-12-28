@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C92-Mature-Living-Tree-Bark",
-  "native_regressions": "148/148 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C93-Living-Canopy-Wind",
+  "native_regressions": "149/149 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 23752,
-      "sha256": "0b4bf0fb3c0d5f9683e46f22a93be155569defabb2455afe01c6cae5031236c2"
+      "size": 24276,
+      "sha256": "887544f3da4133962ab5b87fa3bf993a22f3ca3ee9d31c7364402f96926fe228"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 147106,
-      "sha256": "3fee7272f58021f44a024a142c6e2ab587c879e6a4a9fc4b87c315b198b34290"
+      "size": 147262,
+      "sha256": "0a3b969a897ee5f311f60fdf9c0b439eadb9ee6ca342ecaa2cd7268237588fe8"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19135,8 +19135,8 @@
       "sha256": "4a9021d4606ea8b858a0672492e242351bbd923a4151e176a7f76de6fcc4eb01"
     },
     "world/expanse_stream.gd": {
-      "size": 53243,
-      "sha256": "ad1bcf0c38916c1e8c257d2db4b137daab66e36e9df4911525b36fd5d84b94f5"
+      "size": 54161,
+      "sha256": "03126b1982267246b90a6f9788ad5cf0d3c21f6a3860ba9c96b4565b931a3916"
     },
     "world/expanse_stream.gd.uid": {
       "size": 20,
@@ -19259,8 +19259,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 61340,
-      "sha256": "b485f4396f666acf2bd85e23ecfb5f0ac41bb0ba04429641c514ef680a32c722"
+      "size": 62361,
+      "sha256": "3729d150b9f83815590941882923abdaa05d2d597610a5262d65effa28802236"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 96468,
-      "sha256": "39fb8a0e74ad3708f5feb5c1b1c1ce7e8a2811377214177212d86aa242db0ed3"
+      "size": 96803,
+      "sha256": "4e358c55c48d9cb659b5d2a8d4f533669dc3b63c9b77919fbfa1d6a2c4669678"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -20221,6 +20221,22 @@
     "assets/cosmic/mature_face_bark/mature_moss_color.jpg.import": {
       "size": 815,
       "sha256": "0225517dee662f52d8eade967aac5fc855a5ddd8e5412a553cbd6d43725c0de4"
+    },
+    "world/forest_canopy_wind_v145.gd": {
+      "size": 1023,
+      "sha256": "4204a310db31ddee5c25f10dfabf54809bbc6c924560104a402e0d630774ddd7"
+    },
+    "world/shaders/forest_canopy_wind_v145.gdshader": {
+      "size": 2061,
+      "sha256": "92c95740bb378170b742273a2f67e819ba7833c5e6a5a8fb57c44cbbb0073613"
+    },
+    "tests/story_canopy_wind_v145.gd": {
+      "size": 6918,
+      "sha256": "7ee30da8255f36677f56c6abff5fd17006d3faac490dfc7b6101a302fac5674d"
+    },
+    "art/forest_canopy_wind_v145/PROVENANCE.md": {
+      "size": 615,
+      "sha256": "ccfc44f474e9c98ed1c9399f1e1af058f2c902573cafebf4b7a39662e64ae465"
     }
   }
 }
