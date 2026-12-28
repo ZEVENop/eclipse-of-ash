@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C78-Independent-Story-Chill-Checkpoints",
-  "native_regressions": "134/134 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C79-Atomic-Checkpoint-Recovery",
+  "native_regressions": "135/135 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 16784,
-      "sha256": "24036e07774ceec60371dc7e709c1eb9256d568c19bae25c353e753cf4ef502a"
+      "size": 17226,
+      "sha256": "23e21f4fb1254e0a33095d1dbd61bc877c00cffa9539e5e6fb622be24734bbad"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 140660,
-      "sha256": "bc98415a104342cefc4294dd2a294fb08588817df69876e5665804324ab8a0eb"
+      "size": 140801,
+      "sha256": "19a9e5ea238764c2e30ac7c6efa8964a4e9b03d80ef812e9cb927a8e02d9083e"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -18915,8 +18915,8 @@
       "sha256": "92cc8a8985893cf1435cad9ea688934574a91117b082f828baf91d11a171d3a9"
     },
     "ui/hud.gd": {
-      "size": 70221,
-      "sha256": "defa53026731c416ff21bcfc43705cd04dac0faeafa56708886a4413f0a0bfde"
+      "size": 70197,
+      "sha256": "a822dc4bac2871af0e334e48dcb469cf52a32d078916141786a40e692de0a545"
     },
     "ui/hud.gd.uid": {
       "size": 20,
@@ -19763,12 +19763,16 @@
       "sha256": "70b3593e316d47938034b6cb89143621f0c86c6230465a8cbdfa0307c79b0202"
     },
     "core/checkpoint_slots.gd": {
-      "size": 1955,
-      "sha256": "4f901fbb6d93d081a8381c655fb09cd93d110ac83c8d1dbd85a7193e0bf3bc33"
+      "size": 3499,
+      "sha256": "18a64f27ab7bc606f4ed60c95fd6e12d53874df65afe4543544a7c0445de8b99"
     },
     "tests/story_chill_checkpoint_v130.gd": {
-      "size": 7519,
-      "sha256": "ec6c70350efd733044c4804caf8b1dae3bbaa3b0ed518101dfa4770921037692"
+      "size": 7687,
+      "sha256": "e57c7e94b92aadeb4c898325241541bf342397e17590732ddf1ea290ca0353d9"
+    },
+    "tests/story_atomic_checkpoint_v131.gd": {
+      "size": 5756,
+      "sha256": "21cb10783233e8bc99449d64618764eb1e7c56c4b40d5e9cb560911359e87c8e"
     }
   }
 }

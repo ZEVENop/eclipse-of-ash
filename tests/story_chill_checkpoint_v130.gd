@@ -104,6 +104,8 @@ func run():
  # Simulate the old single slot using the ACTUAL Chill checkpoint generated above.
  # Only this test's isolated user directory is affected.
  DirAccess.remove_absolute(ProjectSettings.globalize_path(Slots.CHILL))
+ for slot in [Slots.STORY,Slots.CHILL]:
+  if FileAccess.file_exists(slot+Slots.PREVIOUS):DirAccess.remove_absolute(ProjectSettings.globalize_path(slot+Slots.PREVIOUS))
  put(Slots.STORY,chill)
  await scene()
  check(g.ui.continue_button.disabled and not g.ui.chill_continue_button.disabled and Slots.legacy_chill(),"Old shared Chill save is correctly recognized on title")

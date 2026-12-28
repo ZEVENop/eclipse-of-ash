@@ -1078,7 +1078,7 @@ func _refresh_continue() -> void :
 	if is_instance_valid(continue_button):
 		continue_button.disabled = not CheckpointSlots.has_story()
 	if is_instance_valid(chill_continue_button):chill_continue_button.disabled=not CheckpointSlots.has_chill()
-	if is_instance_valid(survival_continue_button): survival_continue_button.disabled = not FileAccess.file_exists("user://eclipse_survival.save")
+	if is_instance_valid(survival_continue_button): survival_continue_button.disabled = not CheckpointSlots.has_survival()
 
 func switch(m: String) -> void :
 	mode = m

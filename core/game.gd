@@ -2739,8 +2739,6 @@ func _save_checkpoint(keep_position:bool=false) -> bool:
 	if path.is_empty():
 		push_warning("Checkpoint not written: earlier Chill save could not be preserved.")
 		return false
-	var f: = FileAccess.open(path, FileAccess.WRITE)
-	if not f: return false
 	var checkpoint: Dictionary = {"x": p.x, "y": p.y, "z": p.z, "class": current_class, "chill": campaign.chill, "keeper": campaign.tavernkeeper, "riel": campaign.riel, "fiend": campaign.fiend, "sigil": campaign.sigil, "scouts": campaign.scouts, "warriors": campaign.warriors, "undead": campaign.undead, "elites": campaign.elites, "rode": campaign.rode_storm, "beacon": campaign.beacon, "warden": campaign.warden, "regent": campaign.regent, "vespera": campaign.vespera, "marrow": campaign.marrow, "kaelen": campaign.kaelen, "ending": campaign.ending, "side_defeats": campaign.side_defeats, "world_hour": realm.day_night.get_hour(), "world_day": realm.day_night.day_count, "curse": cursed_colossi.save_state() if is_instance_valid(cursed_colossi) else {}, "health": battle.health, "mana": battle.mana, "max_mana": battle.max_mana, "coins": battle.coins, "xp": battle.experience, "flasks": battle.flasks, "weapon": battle.weapon_level, "armor": battle.armor_level, "loot": economy.save_state() if is_instance_valid(economy) else {}, "survival": survival.save_state() if in_survival else {}}
 	for field in ["demon_ignis", "demon_king", "roster_defeats"]:
 		if field in campaign: checkpoint[field] = campaign.get(field)
@@ -2749,11 +2747,7 @@ func _save_checkpoint(keep_position:bool=false) -> bool:
 	checkpoint["demon_realm"] = is_instance_valid(demon_realm) and demon_realm.active
 	if checkpoint["demon_realm"] and saved_surface_checkpoint.is_finite():
 		checkpoint["surface_checkpoint"] = {"x": saved_surface_checkpoint.x, "y": saved_surface_checkpoint.y, "z": saved_surface_checkpoint.z}
-	f.store_string(JSON.stringify(checkpoint))
-	f.flush()
-	var written:bool=f.get_error()==OK
-	f.close()
-	return written
+	return CheckpointSlots.write_checkpoint(path,checkpoint)
 
 func _load_checkpoint(in_survival: bool = false, in_chill:bool=false) -> void :
 	var path:String=CheckpointSlots.read_path(in_survival,in_chill)
@@ -2765,6 +2759,8 @@ func _load_checkpoint(in_survival: bool = false, in_chill:bool=false) -> void :
 		ui.request_start(in_chill, in_survival, in_survival, not in_survival and not in_chill)
 		return
 	var raw_save:String=f.get_as_text()
+	f.close()
+	var recovered_checkpoint:bool=path.ends_with(CheckpointSlots.PREVIOUS)
 	var d=JSON.parse_string(raw_save)
 	if not d is Dictionary or (in_chill and d.get("chill",false)!=true):
 		ui.request_start(in_chill, in_survival, in_survival, not in_survival and not in_chill)
@@ -2852,9 +2848,12 @@ func _load_checkpoint(in_survival: bool = false, in_chill:bool=false) -> void :
 	loading_checkpoint=false
 	if campaign.story.simple_knight and campaign.story.guided_start and campaign.story.awakening_stage==1 and not campaign.chill and not in_survival:
 		_begin_nameless_awakening()
+		if recovered_checkpoint:
+			message="Previous checkpoint recovered · Rise."
+			message_timer=5.0
 	else:
-		message = "Checkpoint loaded"
-		message_timer = 3
+		message = "Previous checkpoint recovered" if recovered_checkpoint else "Checkpoint loaded"
+		message_timer = 4 if recovered_checkpoint else 3
 
 
 func _shadow_afterimage(at: Vector3) -> void :
