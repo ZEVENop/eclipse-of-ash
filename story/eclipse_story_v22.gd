@@ -2,10 +2,13 @@ extends RefCounted
 ## The Debt of Heaven. Original Eclipse Blade campaign writing and persistent
 ## character choices. No dependence on Creator, difficulty, economy, or scene
 ## nodes: Game performs the explicit rewards and checkpoints returned here.
-const VERSION:int=3
+const VERSION:int=4
 const Debt=preload("res://story/debt_of_heaven_mission.gd")
 var debt_phase:int=Debt.INACTIVE
 var guided_start:bool=false
+var simple_knight:bool=false
+# 0 = previous save/legacy (no new awakening), 1 = awakening at fire, 2 = stood up.
+var awakening_stage:int=0
 const OATHS:Array[String]=["protect","expose"]
 const WITNESSES:Dictionary={
  "keeper":"Mara · the burned muster-roll",
@@ -25,15 +28,21 @@ func reset()->void:
  witnesses.clear()
  debt_phase=Debt.INACTIVE
  guided_start=false
+ simple_knight=false
+ awakening_stage=0
 
 func save_state()->Dictionary:
- return {"version":VERSION,"oath":oath,"witnesses":witnesses.duplicate(true),"debt_phase":debt_phase,"guided_start":guided_start}
+ return {"version":VERSION,"oath":oath,"witnesses":witnesses.duplicate(true),"debt_phase":debt_phase,"guided_start":guided_start,"simple_knight":simple_knight,"awakening_stage":awakening_stage}
 
 func load_state(data)->void:
  reset()
  if not data is Dictionary:return
  debt_phase=Debt.sanitize(data.get("debt_phase",Debt.INACTIVE))
  guided_start=data.get("guided_start",false)==true
+ simple_knight=data.get("simple_knight",false)==true
+ var awake=data.get("awakening_stage",0)
+ if simple_knight and guided_start and (awake is float or awake is int):
+  if awake==1 or awake==2:awakening_stage=int(awake)
  var saved_oath:String=str(data.get("oath",""))
  if saved_oath in OATHS:oath=saved_oath
  var found=data.get("witnesses",{})
@@ -51,7 +60,7 @@ func origin(class_id:String)->String:
   "mage":return "The court struck your name from its college."
   "elf":return "Your bow guarded the road the court abandoned."
   "dwarf":return "Your forge refused the crown's cursed iron."
-  _:return "Your shield bore a crown that abandoned its own."
+  _:return "Your crest is scorched. The crown named you a deserter before the moon took your name." if simple_knight and guided_start else "Your shield bore a crown that abandoned its own."
 
 func lesson(class_id:String)->String:
  match class_id:
@@ -105,13 +114,13 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
    elif c.beacon:line="The seal answered your beacon. The Hollow Winged Knight guards the breach. He tore the king’s ledger apart. The moon bound him in chains."
    elif c.sigil:line="That is not a demon mark. It bears Aurelian's seal. The dead in the cave guard the second half of his bargain."
    elif c.riel:line="The road patrols carry orders in royal ink. Break their line and face the watcher. Its seal will tell us what the crown hid."
-   else:line="I turned a card for my brother and found no name at all. The moon took it. Let me teach you to fight what erased him."
+   else:line="I turned a card for my brother and found no name. Now another bears your crest and no name. The moon took more than the dead. Let me teach you to resist it." if simple_knight and guided_start else "I turned a card for my brother and found no name at all. The moon took it. Let me teach you to fight what erased him."
    if c.riel and oath.is_empty() and c.ending.is_empty():
     options.append(["story_oath_protect","Protect the living · healing gift"])
     options.append(["story_oath_expose","Expose the crown · 15 gold"])
   "gnome":
    who="Ivo";role="Returned soldier · Bell keeper of the old bridge"
-   line="When I came home, my mother shut the door. I still remember her. Each night I ring this bell, in case some other soldier finds his way home."
+   line="When I came home, my mother shut the door. I still remember her. If your name is gone too, do not believe the crown when it says you never existed." if simple_knight and guided_start else "When I came home, my mother shut the door. I still remember her. Each night I ring this bell, in case some other soldier finds his way home."
    if c.fiend:line="The watcher has fallen, but the bells still toll. I counted the soldiers when they crossed. None were deserters."
   "upgrade_forge":
    who="Brann";role="Smith of Thornwick"

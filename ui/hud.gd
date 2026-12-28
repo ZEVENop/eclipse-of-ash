@@ -46,6 +46,7 @@ var pending_start: = false
 var pending_chill: = false
 var pending_intro: = true
 var pending_guided_story:bool=false
+var pending_simple_knight:bool=false
 var pending_survival: = false
 var survival_continue_button: Button
 var class_begin: Button
@@ -884,6 +885,7 @@ func build_class_selector() -> void :
 
 
 func cycle_class(direction: int) -> void :
+	if pending_simple_knight:return
 	var current: int = ClassProfiles.ORDER.find(preview_class)
 	preview_selected_class(ClassProfiles.ORDER[posmod(current + direction, ClassProfiles.ORDER.size())])
 
@@ -1119,11 +1121,12 @@ func set_class(name: String) -> void :
 		action_buttons["ultimate"].caption = words[0];action_buttons["ultimate"].secondary = words[1]
 		action_buttons["ultimate"].queue_redraw()
 func preview_selected_class(name: String) -> void :
+	if pending_simple_knight:name="swordsman"
 	if not ClassProfiles.ORDER.has(name): return
 	preview_class = name
 	var p: Dictionary = ClassProfiles.get_profile(name)
 	if is_instance_valid(class_preview):
-		var visual_key:String="fallen_knight" if name=="swordsman" and pending_guided_story and ResourceLoader.exists("res://assets/actors/player_v22/fallen_knight.glb") else name
+		var visual_key:String="fallen_knight" if name=="swordsman" and (pending_guided_story or pending_simple_knight) and ResourceLoader.exists("res://assets/actors/player_v22/fallen_knight.glb") else name
 		class_preview.show_class(visual_key)
 	if is_instance_valid(class_title):
 		class_title.text = str(p.name)
@@ -1132,7 +1135,13 @@ func preview_selected_class(name: String) -> void :
 		class_description.text = str(p.description)
 		class_weapon.text = "⚔  " + str(p.weapon)
 		class_ability.text = "ULTIMATE · " + str(p.ability) + " (30 MP)"
-		class_counter.text = "%d / %d  ·  LIVE 3D" % [ClassProfiles.ORDER.find(name) + 1, ClassProfiles.ORDER.size()]
+		class_counter.text = "1 / 1  ·  LIVE 3D" if pending_simple_knight else "%d / %d  ·  LIVE 3D" % [ClassProfiles.ORDER.find(name) + 1, ClassProfiles.ORDER.size()]
+		if pending_simple_knight and pending_guided_story:
+			class_title.text="The Nameless Knight"
+			class_modal.get_node("HeroSubtitle").text="An exile with a name stolen by the moon"
+			class_description.text="The crown burned your name. You return with an iron arm and a broken oath. Learn why the kingdom forgot you."
+		elif pending_simple_knight and pending_chill:
+			class_modal.get_node("HeroSubtitle").text="The forgotten realm, at your own pace"
 		var values: = [float(p.hp), float(p.damage), float(p.agility), float(p.mana)]
 		var maxima: = [120.0, 43.7, 1.18, 140.0]
 		var keys: = ["HP", "DMG", "AGI", "MANA"]
@@ -1145,7 +1154,13 @@ func preview_selected_class(name: String) -> void :
 				class_stat_cells[key][j].color = colors[i] if j < filled else Color("#373633")
 		class_begin.text = "BEGIN AS " + str(p.name).to_upper() + "  ▶"
 	for n in class_options:
-		class_options[n].set_pressed_no_signal(n == name)
+		var opt:Button=class_options[n]
+		opt.visible=not pending_simple_knight or n=="swordsman"
+		opt.set_pressed_no_signal(n == name)
+		var i:int=ClassProfiles.ORDER.find(n)
+		place(opt,Vector2(373 if pending_simple_knight else 42+i*221,423),Vector2(213,53),.5,.5)
+	class_left.visible=not pending_simple_knight
+	class_right.visible=not pending_simple_knight
 func choose_class(name: String) -> void :
 	set_class(name)
 	action.emit("class_" + selected_class)
@@ -1157,7 +1172,8 @@ func request_start(chill: bool, intro: bool, survival_mode: bool = false, guided
 	pending_intro = intro
 	pending_survival = survival_mode
 	pending_guided_story=guided_story and not chill and not survival_mode
-	class_mode_label.text = "CHOOSE YOUR CLASS" + (" · SURVIVAL" if survival_mode else (" · CHILL" if chill else (" · STORY" if pending_guided_story else "")))
+	pending_simple_knight=pending_guided_story or (chill and not survival_mode)
+	class_mode_label.text = ("THE NAMELESS KNIGHT" if pending_guided_story else "KNIGHT · CHILL") if pending_simple_knight else ("CHOOSE YOUR CLASS" + (" · SURVIVAL" if survival_mode else ""))
 	open_overlay("class")
 
 func confirm_class() -> void :
@@ -1169,8 +1185,11 @@ func begin_class() -> void :
 	var intro: = pending_intro
 	var outbreak: = pending_survival
 	var guided:bool=pending_guided_story
+	if pending_simple_knight:
+		action.emit("simple_knight_story" if guided else "simple_knight_chill")
+	else:action.emit("legacy_class_start")
 	if guided:action.emit("story_guided_start")
-	choose_class(preview_class)
+	choose_class("swordsman" if pending_simple_knight else preview_class)
 	if outbreak: action.emit("survival_start")
 	else: start_game.emit(chill, intro)
 func set_flasks(count: int) -> void :

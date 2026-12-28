@@ -65,6 +65,7 @@ func quest_id()->String:
 
 func goal() -> String:
 	if not chill and not survival and ending.is_empty():
+		if story.awakening_stage==1:return "I · THE NAMELESS · Rise beside the old fire"
 		var debt_goal:String=story.Debt.goal(story.debt_phase)
 		if not debt_goal.is_empty():return debt_goal
 	match quest_id():
@@ -91,8 +92,20 @@ func goal() -> String:
 		_:return "THE ECLIPSE HAS ENDED · Explore the kingdom"
 func quest_lore()->String:
 	if not chill and not survival and ending.is_empty():
+		if story.awakening_stage==1:return "You survived the betrayal. Your name is gone, and your arm feels like iron. Rise; Mara saw the soldiers return."
 		var debt_clue:String=story.Debt.lore(story.debt_phase)
 		if not debt_clue.is_empty():return debt_clue
+		if story.simple_knight and story.guided_start:
+			match quest_id():
+				"keeper":return "Your crest is burned, your name erased. Mara kept the names of the crown's missing soldiers."
+				"riel":return "Mara remembers the coat, not the face. Riel keeps cards that once held the names of the living."
+				"scouts":return "The patrols carry the crown's orders. Dismount before them; lock onto one scout at blade's reach. Guard or use Riel's Rune Burst if surrounded."
+				"warriors","watcher":return "The watcher guards the iron seal. The mark may reveal who betrayed the soldiers, including you."
+				"seal","dead","guards":return "The seal bears Aurelian's mark. The dead in the cave guard the rest of the bargain that erased your name."
+				"ascent","beacon":return "Ride home to Obsidian Keep. The beacon remembers what the crown burned."
+				"warden":return "The Oathkeeper once tore the ledger apart. Free him to learn where the living names went."
+				"banshee","plague","reaper","archangel","general","demon_king":return "The keepers hold the stolen names. Survive their trials; the truth is beyond the throne."
+				"final":return "Your name was only one of many. Decide whether to restore them, end the bargain, or inherit its burden."
 		if story.guided_start and quest_id()=="scouts":
 			return "The road patrols guard the seal. Dismount before the patrol; lock onto one scout and strike at blade's reach. Guard and counter, or use Riel's Rune Burst if surrounded."
 	match quest_id():

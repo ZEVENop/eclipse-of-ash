@@ -3,6 +3,7 @@ const Roster = preload("res://world/monster_roster_v13.gd")
 const BOSS_KINDS = ["abyssal_wyrm", "giant_king_slime", "cave_spider_queen", "demon_general_ignis", "demon_king", "dragon_emerald", "fiend", "warden", "vespera", "marrow", "kaelen", "regent", "goblin_king", "dragon", "dragon_frost", "dragon_onyx"]
 const Actor = preload("res://combat/actor.gd")
 const PowerFX = preload("res://combat/class_power_fx.gd")
+const GoldenSweep=preload("res://combat/story_golden_sweep_v120.gd")
 const FactionWar = preload("res://world/faction_war.gd")
 const AstralWings = preload("res://world/astral_wings.gd")
 const DragonBreath = preload("res://world/dragon_breath.gd")
@@ -535,15 +536,21 @@ func _contact_sparks(p:Vector3,direction:Vector3,heavy:bool)->void:
 		burst=preload("res://combat/impact_sparks_v22.gd").new();add_child(burst);impact_pool.append(burst)
 	burst.burst(p,direction,heavy,Color(1.,.68,.28))
 
+func _guided_golden_sweep()->bool:
+	return campaign.story.guided_start and not campaign.chill and not survival_mode
+
 func launch(p: Vector3, d: Vector3, friendly: bool, power: float, kind: String, source_actor:Node3D=null) -> void :
 	var ball: = MeshInstance3D.new()
+	var guided_gold:bool=kind=="golden_slash" and _guided_golden_sweep()
 	var exact_arrow:bool=false
 	var m: = SphereMesh.new()
 	m.radius = 0.18 if kind == "bomb" else (0.13 if kind in ["poison","slime_bolt"] else (.065 if kind=="magic" else (.13 if kind!="bolt" else .055)))
 	m.height = m.radius * 2
 	m.radial_segments = 12
 	m.rings = 8
-	if kind in ["slash", "golden_slash"]:
+	if guided_gold:
+		ball.mesh=GoldenSweep.wave_mesh()
+	elif kind in ["slash", "golden_slash"]:
 		var surf: = SurfaceTool.new()
 		surf.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for idx in range(14):
@@ -583,6 +590,7 @@ func launch(p: Vector3, d: Vector3, friendly: bool, power: float, kind: String, 
 		material.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
 		material.albedo_color.a=.55
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if guided_gold:material=GoldenSweep.material()
 	if not exact_arrow:ball.material_override = material
 	ball.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(ball)
@@ -1725,6 +1733,9 @@ func heal_flask() -> bool:
 	return true
 
 func _power_fx(kind: String, pos: Vector3, facing: Vector3) -> void :
+	if kind=="swordsman" and _guided_golden_sweep():
+		var sweep:=GoldenSweep.new();add_child(sweep);sweep.configure(pos,facing)
+		return
 	var fx: = PowerFX.new();add_child(fx);fx.configure(kind, pos, facing, realm)
 
 func skill(index: int) -> bool:
@@ -1940,8 +1951,8 @@ func ultimate(class_name_: String, target: Vector3) -> bool:
 			_power_fx("swordsman", origin, facing)
 			for angle in [ - 0.45, - 0.23, 0.0, 0.23, 0.45]:
 				launch(origin + Vector3.UP * 1.1 + facing * 1.2, facing.rotated(Vector3.UP, angle), true, 105, "golden_slash")
-			arc_timer = 0.65
-			_ring(origin, Color(1.0, 0.76, 0.16))
+			arc_timer = 0.0 if _guided_golden_sweep() else 0.65
+			if not _guided_golden_sweep():_ring(origin, Color(1.0, 0.76, 0.16))
 		"mage":
 			hero.trigger_anim("spell")
 			_power_fx("mage", target, facing)

@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C67-Guided-Clear-Duel-Navigation",
-  "native_regressions": "123/123 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C69-Simple-Nameless-Knight-Story",
+  "native_regressions": "125/125 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 12686,
-      "sha256": "3e44730b008cd33240850cbc252e4412d3d1b64ed906dc714c6b202f838c9ff0"
+      "size": 13254,
+      "sha256": "4d7d64f83287f2c81aeed2d9024de9267fcb50c0aa67c7ed21732228b7a636cb"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16939,8 +16939,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 134705,
-      "sha256": "4cd331e50a99fd7e098c45dbef751ea8ea995de7bda342384a62aac17088383f"
+      "size": 135264,
+      "sha256": "d598174b99e898e072d1043695c4793476799a6fe238a8e025afaa8786b24031"
     },
     "combat/battle.gd.uid": {
       "size": 19,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 136473,
-      "sha256": "6c983159ebc4eb1de58b245657a9207159bbebd2b3508fa142313e5dc2564557"
+      "size": 138311,
+      "sha256": "f0ea230a9db68fb591707fc1249e0ab5bfa82bc5b4ad20ae7f1a88a349a51571"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -17067,8 +17067,8 @@
       "sha256": "afd414c5a82b56547618a61310a0a3a4468effd6928d4a6a6c17a2639cba1f01"
     },
     "story/campaign.gd": {
-      "size": 9912,
-      "sha256": "cb373d981a439f225b927f3c525553cf74e429184b16389096f19ac508fd7715"
+      "size": 11392,
+      "sha256": "6fc8941d977ccf3775538e2a16b81f60a6e7a5cac95f7122476d3256fddcb6b4"
     },
     "story/campaign.gd.uid": {
       "size": 20,
@@ -17079,8 +17079,8 @@
       "sha256": "f8cd8bfd97656e42673746fd4e556bbdd0bbbe1c25376d95c357ff0d6571812a"
     },
     "story/eclipse_story_v22.gd": {
-      "size": 15168,
-      "sha256": "dc58cfb7034c1836a76a56b22d24d3d8eacc04315e8a27197fcd2265bca266a9"
+      "size": 16146,
+      "sha256": "e0b066354b53525d6cfafab8ed54d254f090480850fec8a6fab701da189983c9"
     },
     "story/survival.gd": {
       "size": 14766,
@@ -18155,8 +18155,8 @@
       "sha256": "e63b05452c63603ea12f61a414a00dedda67859c38d4fb942f7a4706e921bf58"
     },
     "tests/simple_story_entry.gd": {
-      "size": 3170,
-      "sha256": "0982e9fabe92b3c57cd7d057baf352f116589ef83714d571a7dc832cb00039e5"
+      "size": 3601,
+      "sha256": "815007e03dda9ac4abc91738849d9c71d1612c236ddbeeaea706b08a8fc7e362"
     },
     "tests/sky_contact_v22.gd": {
       "size": 2938,
@@ -18915,8 +18915,8 @@
       "sha256": "92cc8a8985893cf1435cad9ea688934574a91117b082f828baf91d11a171d3a9"
     },
     "ui/hud.gd": {
-      "size": 67769,
-      "sha256": "ffb2ad6747291ba0eb8e7b0430018094b2b48cd236a1e202dbafaca72b202a86"
+      "size": 69007,
+      "sha256": "2a741fe545b309817ff65bb4ef91a379104d9612eb0dcd28bc0e919789f44c86"
     },
     "ui/hud.gd.uid": {
       "size": 20,
@@ -19717,6 +19717,18 @@
     "tests/story_duel_navigation_v119.gd": {
       "size": 2958,
       "sha256": "976fc2bc9d172b43f07714a6f36fc13797be33040a482e2d450dc06fce0f5734"
+    },
+    "combat/story_golden_sweep_v120.gd": {
+      "size": 3145,
+      "sha256": "45a37b4b0adee75262de291ea5c402610dc5fdc842993f4aceca7d1d1dcbaaa1"
+    },
+    "tests/story_golden_sweep_v120.gd": {
+      "size": 4790,
+      "sha256": "bc93e5b25eea0b10a74f0b4f50e7ab448d5db9386c95c303c4afcc96862cf1df"
+    },
+    "tests/story_nameless_awakening_v121.gd": {
+      "size": 4924,
+      "sha256": "771951d9f29b509911f4af51f062f74c4ca75fa6f1442352cf138a259a88f8a4"
     }
   }
 }

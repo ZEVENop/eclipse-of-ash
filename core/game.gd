@@ -135,6 +135,8 @@ var fpp_melee:Node3D
 var camera_probe: = SphereShape3D.new()
 var last_nav_update: = 0.0
 var guided_duel_guide_hidden:=false
+var fresh_simple_awakening:=false
+var loading_checkpoint:=false
 var hud_clock: = 1.0
 const WALK_SPEED: = 1.85
 const SPRINT_SPEED: = 5.5
@@ -507,6 +509,19 @@ func enter_world() -> void :
 	if camera.get_parent() != camera_arm: camera.reparent(camera_arm, true)
 	if is_instance_valid(survival): survival.update_world(0.4)
 	if is_instance_valid(creator_editor): creator_editor.restore_edits()
+	if fresh_simple_awakening:
+		fresh_simple_awakening=false
+		if campaign.story.simple_knight and campaign.story.guided_start and not campaign.chill and not campaign.survival:
+			campaign.story.awakening_stage=1
+			_begin_nameless_awakening()
+func _begin_nameless_awakening()->void:
+	if bonfires.is_empty():return
+	# Original authored Thornwick bonfire, actual existing seated rig/wardrobe.
+	# The player now chooses when to stand and enter the existing world.
+	_rest_at(bonfires[0])
+	message="THE NAMELESS · The crown burned your name. Rise."
+	message_timer=6.0
+	last_nav_update=.19
 func choose_ending(ch: String) -> void :
 	if mode!="ending":return
 	if ch=="return" and campaign.ending.is_empty() and campaign.all_lords_defeated():
@@ -527,7 +542,14 @@ func action(n: String) -> void :
 		if is_instance_valid(ui):ui.set_aiming(false)
 		return
 	if is_instance_valid(npc_dialogue) and npc_dialogue.is_open(): return
+	if n in ["simple_knight_story","simple_knight_chill","legacy_class_start"] and mode=="menu":
+		campaign.story.simple_knight=n!="legacy_class_start"
+		campaign.story.guided_start=n=="simple_knight_story"
+		campaign.story.awakening_stage=0
+		fresh_simple_awakening=n=="simple_knight_story"
+		return
 	if n.begins_with("class_"):
+		if campaign.story.simple_knight and ClassProfiles.normalize(n.trim_prefix("class_"))!="swordsman":return
 		_select_class(n.trim_prefix("class_"))
 		return
 	if n=="story_guided_start" and mode=="menu":
@@ -1179,6 +1201,8 @@ func _physics_process(dt: float) -> void :
 		if not debt_target.is_empty():
 			goal_pos=debt_target.position
 			local_story_pin=debt_target.get("local",Vector3.INF)
+		if campaign.story.awakening_stage==1:
+			goal_pos=hero.position;local_story_pin=Vector3.INF
 		if is_instance_valid(survival) and survival.active:
 			goal_pos = survival.target_position()
 			ui.set_survival_map(true,survival.map_encounter_pins())
@@ -1192,7 +1216,7 @@ func _physics_process(dt: float) -> void :
 			ui.set_navigation(interiors.exit_spawn(interior_kind) if not interior_kind.is_empty() else hero.position, goal_pos, realm, hero.rotation.y)
 		if ui.has_method("has_waypoint") and ui.has_waypoint(): goal_pos = ui.get_waypoint()
 		navigation_marker.position = local_story_pin if local_story_pin.is_finite() else goal_pos
-		navigation_marker.visible = not hide_duel_guide and not ui.overlay_open() and ((local_story_pin.is_finite() and hero.position.distance_to(local_story_pin)>3.5) or (interior_kind.is_empty() and (not campaign.chill or ui.has_waypoint()) and hero.position.distance_to(goal_pos)>2.0 and hero.position.distance_to(goal_pos)<85.0))
+		navigation_marker.visible = campaign.story.awakening_stage!=1 and not hide_duel_guide and not ui.overlay_open() and ((local_story_pin.is_finite() and hero.position.distance_to(local_story_pin)>3.5) or (interior_kind.is_empty() and (not campaign.chill or ui.has_waypoint()) and hero.position.distance_to(goal_pos)>2.0 and hero.position.distance_to(goal_pos)<85.0))
 	message_timer = maxf(0, message_timer - dt)
 	# A native map/waygate teleport can move out of Thornwick before the
 	# initial welcome fades. Never present a false safe-zone banner in combat.
@@ -2150,6 +2174,12 @@ func _end_rest() -> void :
 	if hero.rig:
 		hero.rig.release_action()
 		hero.rig.play_state("idle", 0.0, 0.18, true)
+	if not loading_checkpoint and campaign.story.simple_knight and campaign.story.awakening_stage==1:
+		campaign.story.awakening_stage=2
+		message="Your name is gone. Find Mara at the Embered Flagon."
+		message_timer=6.0
+		last_nav_update=.19
+		_save_checkpoint(true)
 
 func _build_beacon() -> void :
 	beacon = Beacon.new()
@@ -2598,7 +2628,7 @@ func _player_model_path(n:String)->String:
 	var basename:String=names.get(ClassProfiles.normalize(n),"hero_rigged")
 	# Guided Simple Story uses the realistic alternate armour; the original
 	# Cobalt Knight remains the intact default in legacy/open-world modes.
-	if basename=="hero_rigged" and campaign!=null and campaign.story.guided_start:
+	if basename=="hero_rigged" and campaign!=null and (campaign.story.guided_start or (campaign.story.simple_knight and (campaign.chill or mode=="menu"))):
 		var fallen_path:String="res://assets/actors/player_v22/fallen_knight.glb"
 		if ResourceLoader.exists(fallen_path):return fallen_path
 	var tailored:String="res://assets/actors/player_v22/"+basename+".glb"
@@ -2700,6 +2730,7 @@ func _load_checkpoint(in_survival: bool = false) -> void :
 			var legacy_copy:=FileAccess.open(backup_path,FileAccess.WRITE)
 			if legacy_copy!=null:legacy_copy.store_string(raw_save)
 	if in_survival: survival.activate();ui.set_creator_one_hit(creator_build)
+	loading_checkpoint=true;fresh_simple_awakening=false
 	start_game(bool(d.get("chill", false)), false)
 	campaign.tavernkeeper = d.get("keeper", false)
 	campaign.riel = d.get("riel", false)
@@ -2748,7 +2779,7 @@ func _load_checkpoint(in_survival: bool = false) -> void :
 	battle.flasks = int(d.get("flasks", 3))
 	battle.weapon_level = int(d.get("weapon", 0))
 	battle.armor_level = int(d.get("armor", 0))
-	_select_class(str(d.get("class", "swordsman")))
+	_select_class("swordsman" if campaign.story.simple_knight else str(d.get("class", "swordsman")))
 	battle.max_mana = maxf(battle.max_mana, float(d.get("max_mana", battle.max_mana)))
 	battle.mana = clampf(float(d.get("mana", battle.max_mana)), 0.0, battle.max_mana)
 	var loaded_health:float=float(d.get("health",battle.max_health))
@@ -2770,8 +2801,12 @@ func _load_checkpoint(in_survival: bool = false) -> void :
 	elif _legal_position(p):
 		saved_checkpoint = p
 		_teleport(p)
-	message = "Checkpoint loaded"
-	message_timer = 3
+	loading_checkpoint=false
+	if campaign.story.simple_knight and campaign.story.guided_start and campaign.story.awakening_stage==1 and not campaign.chill and not in_survival:
+		_begin_nameless_awakening()
+	else:
+		message = "Checkpoint loaded"
+		message_timer = 3
 
 
 func _shadow_afterimage(at: Vector3) -> void :
