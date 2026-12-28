@@ -1061,6 +1061,7 @@ func _physics_process(dt: float) -> void :
 		elif not player_body.is_on_floor() or player_body.velocity.y > 0: player_body.velocity.y -= GRAVITY * dt
 		else: player_body.velocity.y = -0.2
 		var before_y: float = player_body.position.y
+		var descending_speed:float=-player_body.velocity.y
 		player_body.move_and_slide()
 		_sync_swimming()
 		grounded = player_body.is_on_floor() and not swimming
@@ -1085,6 +1086,10 @@ func _physics_process(dt: float) -> void :
 			falling = false
 			fall_peak_y = player_body.position.y
 			if _apply_fall_impact(drop):return
+			# A real downward-to-ground transition; not teleport, floor snap,
+			# horseback, swimming or a climb. No altered movement/damage rules.
+			if campaign.story.simple_knight and not campaign.survival and not riding and not resting and drop>=.45 and descending_speed>=2.0:
+				sound.grounded_landing(_simple_foot_contact_surface(player_body.global_position),drop)
 		else:
 			fall_peak_y = player_body.position.y
 		var ground: float = _water_bed(player_body.position) if swimming else _floor_y(player_body.position)

@@ -3,6 +3,7 @@ extends Node3D
 ## to the player's own body, and must stay audible in either FPP/TPP camera mode.
 ## Reuse a tiny voice pool rather than allocate/free a node for every step.
 signal movement_cue_played(cue_name:String,voice:AudioStreamPlayer)
+signal landing_cue_played(surface:String,drop:float,voice:AudioStreamPlayer)
 var movement_voices:Array[AudioStreamPlayer]=[]
 var movement_voice_index:=0
 var combat_voices:Array[AudioStreamPlayer]=[]
@@ -35,6 +36,8 @@ func _ready() -> void:
 		var path:String="res://assets/sound/"+str(cue)+".wav"
 		if ResourceLoader.exists(path):files[cue]=load(path)
 	for surface in ["stone","earth"]:
+		var landing_path:String="res://assets/sound/ground_contacts/landing_"+surface+".wav"
+		if ResourceLoader.exists(landing_path):files["landing_"+surface]=load(landing_path)
 		for i in range(1,4):
 			var cue_name:="sole_%s%d"%[surface,i]
 			var path:="res://assets/sound/ground_contacts/"+cue_name+".wav"
@@ -126,6 +129,21 @@ func _play_movement(cue_name:String,riding:bool,surface:String="default")->void:
 	movement_phase+=1
 	a.play()
 	movement_cue_played.emit(cue_name,a)
+
+func grounded_landing(surface:String,drop:float)->void:
+	# Reuse the existing fixed movement pool. Suppress duplicate immediate
+	# gait sounds after the actual impact, without altering horse or legacy gait.
+	var clip:="landing_"+surface
+	if not enabled or movement_voices.is_empty() or not files.has(clip):return
+	var a:AudioStreamPlayer=movement_voices[movement_voice_index]
+	movement_voice_index=(movement_voice_index+1)%movement_voices.size()
+	a.stop();a.stream=files[clip];a.pitch_scale=1.
+	a.volume_db=lerpf(-5.,-1.5,clampf((drop-.45)/2.8,0.,1.))
+	a.set_meta("movement_surface",surface)
+	a.play()
+	was_moving=true;was_riding=false;movement_idle=0.
+	movement_timer=maxf(.25,movement_timer)
+	landing_cue_played.emit(surface,drop,a)
 
 func cue(name:String,p:Vector3,volume:float=0.0) -> void:
 	if not enabled:return

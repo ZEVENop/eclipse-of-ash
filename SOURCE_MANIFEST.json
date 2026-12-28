@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C96-Original-Ground-Contact-Foley",
-  "native_regressions": "152/152 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C97-Original-Physical-Landing-Foley",
+  "native_regressions": "153/153 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 25851,
-      "sha256": "d31b75b4b7efe26b1c78e62bad408ea02f65dae9f65a3471eca69a9e949bf364"
+      "size": 26367,
+      "sha256": "008e6d6aadfeab92167303ff3cb9d4ac6169553dd145339dd8bbb2957d18c00e"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16911,8 +16911,8 @@
       "sha256": "444b81cf6be5e108f72190e111429b8da042237b1ecbc9fb3ca5331dafc5a23b"
     },
     "audio/soundscape.gd": {
-      "size": 10503,
-      "sha256": "d879adf2baa99377eae30356059e47f670f9351a0bbba37756f7597748373b73"
+      "size": 11489,
+      "sha256": "b5e2686143856beea1bb494a1c838ef2eb113829b996e0d8296250b18f394618"
     },
     "audio/soundscape.gd.uid": {
       "size": 20,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 148628,
-      "sha256": "ff36fe7de293729ccb933a5661e6cd73a8fc0d80a499a4791c3aff041b2cf0cb"
+      "size": 149045,
+      "sha256": "bb39d8e38b16094e627ff46eb6a4e032bf819ec6db17faa7c61d57f30ec5a43f"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -20337,6 +20337,38 @@
     "tests/story_ground_contacts_v148.gd": {
       "size": 6475,
       "sha256": "d39b3c110506c9b404df422b2d08456d69bebfa41d3b4a090ac4c15595bf3d10"
+    },
+    "art/landing_contact_v149/AUDIO_METRICS.json": {
+      "size": 314,
+      "sha256": "6ac242edeb958cafb2ebafe8078256bdd95c6623c8a88776ab707002343511b2"
+    },
+    "art/landing_contact_v149/PROVENANCE.md": {
+      "size": 370,
+      "sha256": "83c18289262ae31924cbd8f5cda604811c957dfdf977fe675fbf6541dc3f77bb"
+    },
+    "art/landing_contact_v149/author_landings.py": {
+      "size": 1779,
+      "sha256": "786f039b5a876f4ddfc9e0e6d169f8a5548653ddf96e926a88b58426725073ae"
+    },
+    "assets/sound/ground_contacts/landing_earth.wav": {
+      "size": 15038,
+      "sha256": "56aa69f697798dd945d45f885b6900bd0f9a38eb88b0eb401d7f3e358f194cbb"
+    },
+    "assets/sound/ground_contacts/landing_earth.wav.import": {
+      "size": 525,
+      "sha256": "067bcfe3563fcfb47b4a19fdbdb14b22083bde3bb18659994c56afc653c512fb"
+    },
+    "assets/sound/ground_contacts/landing_stone.wav": {
+      "size": 15038,
+      "sha256": "37a1d2f65d19c9e89c9ab92c3fe512a88f7a52a7d93127108d90ac6c676efdc5"
+    },
+    "assets/sound/ground_contacts/landing_stone.wav.import": {
+      "size": 526,
+      "sha256": "be6e01b444e66c8510abac5c9b5a7f367ba6827544620aeec8343845bf21ed67"
+    },
+    "tests/story_landing_contact_v149.gd": {
+      "size": 6907,
+      "sha256": "d8ead08d5f3095ea23f615bd733ce24f88851c74958a2e55d0dd393bb5e3f0d5"
     }
   }
 }

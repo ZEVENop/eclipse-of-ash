@@ -1,0 +1,14 @@
+{
+  "landing_stone.wav": {
+    "duration_seconds": 0.34,
+    "peak": 0.78,
+    "rms": 0.09630819604622552,
+    "high_energy_ratio": 0.06814633020867626
+  },
+  "landing_earth.wav": {
+    "duration_seconds": 0.34,
+    "peak": 0.78,
+    "rms": 0.09736299488667383,
+    "high_energy_ratio": 0.001931396232712193
+  }
+}
