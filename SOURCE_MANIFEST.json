@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C83-Original-Shield-Heraldry",
-  "native_regressions": "139/139 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C84-Emberbrand-Exploration",
+  "native_regressions": "140/140 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 19084,
-      "sha256": "1f5d680d43844ccae0fdd3c33c69dc9236eaf3a3e3fca36e5e3ea2782e5f17b1"
+      "size": 19436,
+      "sha256": "9bf3d4a3b36c550abb046ad369d6554fcb38839b6d82974fa5c38b9234583477"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16931,8 +16931,8 @@
       "sha256": "b7091acc2e8e14f31e54bb245bac3e93af8d3ad33242b8cf7d91d6b54eeca9bb"
     },
     "combat/actor.gd": {
-      "size": 14779,
-      "sha256": "3752c162c5e063f65fb1cd3f614bd7eba76be5068f982235869b1372ba21bb38"
+      "size": 15370,
+      "sha256": "253b50f0697fc78537661e778ff07564938898eb66fb96388b383c01214c678a"
     },
     "combat/actor.gd.uid": {
       "size": 19,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 141066,
-      "sha256": "5571b39cf27d37be82d1859a955b21f4e3b4add991e8f58c3cb5c79c1a34e740"
+      "size": 142553,
+      "sha256": "afac00141ef47ef62d1737cd439fd2af27efc1662dd360ccc63eba7c849fddf6"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -18915,8 +18915,8 @@
       "sha256": "92cc8a8985893cf1435cad9ea688934574a91117b082f828baf91d11a171d3a9"
     },
     "ui/hud.gd": {
-      "size": 76745,
-      "sha256": "8be34d9af0f8fec0f8fcadf3cd4aada0888877d5e4cfaec86014b5cefa2c9523"
+      "size": 77304,
+      "sha256": "7d47e76eab91a781d4ef050dee4cebd77af7a446608312e27d791d0c904d00e9"
     },
     "ui/hud.gd.uid": {
       "size": 20,
@@ -19849,6 +19849,74 @@
     "assets/actors/player_v22/fallen_knight_fallen_crest_roughness.png.import": {
       "size": 932,
       "sha256": "a32d861c50c02fc5f6e5ea28beebd01085dd8a9dc9fc544ce78ae9710f86da11"
+    },
+    "combat/hero_attention_v136.gd": {
+      "size": 3304,
+      "sha256": "25fa9fcf1fb4ae50a3f5e069a34d4df9dd9b564dd4eccad5b5178d9f45c425f9"
+    },
+    "combat/hero_torch_pose_v136.gd": {
+      "size": 7762,
+      "sha256": "025c90a9c78d7be578e7188cb786ab35e05a8bf2ae4b921064200bdf7a5672b4"
+    },
+    "tests/story_hero_exploration_v136.gd": {
+      "size": 5578,
+      "sha256": "ed0e46ddbb7a7451996c2da86aa51f993ea4065a3af2f49b626816227b417e61"
+    },
+    "art/emberbrand_v136/build_emberbrand.py": {
+      "size": 6365,
+      "sha256": "641c80aa6d2f2055b2d0d35c3dda9f19726a1f9760dbaf774f6a9543a5b0e9a6"
+    },
+    "art/emberbrand_v136/PROVENANCE.md": {
+      "size": 385,
+      "sha256": "43cf1dd9194a6018b87c2e5be35e1996c7a809057cab4336715c55c45e6d1a88"
+    },
+    "assets/actors/player_v22/emberbrand.glb": {
+      "size": 177200,
+      "sha256": "47acc5f5c3c4ca47e2a327a15b30b5c694471c1dbf79cf7dbed1b2cb7a99518d"
+    },
+    "assets/actors/player_v22/emberbrand.glb.import": {
+      "size": 902,
+      "sha256": "66e050e432a8cf049e571ce39de2c84df13e5fad9f5f0b10c2f3ce29405461e3"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand charred wick original grain.png": {
+      "size": 12387,
+      "sha256": "98fbe9ee26863b9b6d474fba6edb9aa2f5c45c16423efaa57f2e93709756ef61"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand charred wick original grain.png.import": {
+      "size": 972,
+      "sha256": "571322a5b0c377739862c52179f8bd63a14ef8ecfb2114928692473a32b31079"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand dark bound leather original grain.png": {
+      "size": 14269,
+      "sha256": "920e2009b201e7c703d3a9a478ac269b908ccb331dd3af4be03c5c2d09eeab6c"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand dark bound leather original grain.png.import": {
+      "size": 990,
+      "sha256": "3c9bd35928d539f693e99a0e5b50299a2c43d2885607de05fe9fd5bc8c6ca2e8"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand forged black iron original grain.png": {
+      "size": 15778,
+      "sha256": "4b2a051b843d0903fc732338d843f9ace627c2541959a47b987f113bd0bd6670"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand forged black iron original grain.png.import": {
+      "size": 987,
+      "sha256": "b542e4a39c2376e977307d776fe8fe9b3fcd828bc3885b5f83c1453de70f06a7"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand weathered oak original grain.png": {
+      "size": 16790,
+      "sha256": "7da5e2e5833a4dbc013ef3165c8fb9f726b235ff3369bc105a5000d8bafdc41a"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand weathered oak original grain.png.import": {
+      "size": 975,
+      "sha256": "50e280c664f70d441325ee8595b53f0ef7f0c33fa44e75c19062ae2a326eff7b"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand worn brass original grain.png": {
+      "size": 19711,
+      "sha256": "0d96ac92e541e65355e6a910d11b674b1a7579a7ecb67cc9579c4f5edafb1d25"
+    },
+    "assets/actors/player_v22/emberbrand_Emberbrand worn brass original grain.png.import": {
+      "size": 966,
+      "sha256": "6d17a53374fbd64b75fdd6fff664a29baa77632676a18b08d0a9366a351e16c8"
     }
   }
 }

@@ -160,6 +160,7 @@ var action_menu_title: Label
 var creator_panel_open := false
 const MAIN_ACTIONS := ["strike", "guard", "roll", "jump", "arm_menu"]
 const QUICK_ACTIONS := ["mount","view"]
+var torch_available:=false
 const GEAR_ACTIONS := ["flask", "sprint_lock", "crew", "lock", "sheathe", "heavy", "bolt", "cannon"]
 const POWER_ACTIONS := ["skill1", "skill2", "skill3", "ultimate"]
 
@@ -403,7 +404,7 @@ func add_action(name: String, caption: String, pos: Vector2, diameter: float, fs
 			_sync_sprint_lock()
 			set_arm_menu(false)
 		)
-	elif name in ["crew", "hero_party", "lock", "sheathe", "heavy", "bolt", "cannon", "flask", "view"]:
+	elif name in ["crew", "hero_party", "lock", "sheathe", "heavy", "bolt", "cannon", "flask", "view", "torch"]:
 		b.activated.connect( func():
 			action.emit(name)
 			set_arm_menu(false)
@@ -587,6 +588,7 @@ func make_play() -> void :
 	action_menu_title=label(controls_layer,"Gear",Vector2(727,168),Vector2(144,21),14,HORIZONTAL_ALIGNMENT_LEFT,1,1)
 	action_menu_title.add_theme_font_override("font",SELECTOR_SERIF)
 	action_menu_title.add_theme_color_override("font_color",Color("#ddc8a6"))
+	add_action("torch","TORCH",Vector2(780,158),43,9,"OFF",1.0,true,1.0)
 	add_action("hero_party","PARTY",Vector2(843,158),43,9,"4 HEROES",1.0,true,1.0)
 	add_action("power_menu","SKILLS",Vector2(901,161),43,9,"",1.0,true,1.0)
 	var gear_labels:Dictionary={"flask":"HEAL","sprint_lock":"SPRINT","crew":"CREW","lock":"LOCK","sheathe":"STOW","heavy":"HEAVY","bolt":"BOLT","cannon":"CANNON"}
@@ -644,6 +646,7 @@ func _sync_control_visibility()->void:
 	for name in GEAR_ACTIONS:
 		_set_action_visible(name,menu_open and arm_open)
 	for name in POWER_ACTIONS:_set_action_visible(name,menu_open and power_open)
+	_set_action_visible("torch",menu_open and arm_open and torch_available)
 	_set_action_visible("hero_party",menu_open and arm_open and not indoors_context)
 	_set_action_visible("power_menu",menu_open)
 	_set_action_visible("talk",near_interaction and not creator_panel_open and not menu_open)
@@ -659,6 +662,16 @@ func _sync_control_visibility()->void:
 		action_buttons["power_menu"].caption="GEAR" if power_open else "SKILLS"
 		action_buttons["power_menu"].set_selected(power_open)
 		action_buttons["power_menu"].queue_redraw()
+
+func set_torch_state(available:bool,wanted:bool)->void:
+	if not action_buttons.has("torch"):return
+	var b:Control=action_buttons["torch"]
+	var changing:bool=torch_available!=available
+	torch_available=available
+	var value:String="ON" if wanted else "OFF"
+	if b.secondary!=value:
+		b.secondary=value;b.set_selected(wanted);b.queue_redraw()
+	if changing:_sync_control_visibility()
 
 func set_sword_ready(fallen:bool,stowed:bool)->void:
 	if not action_buttons.has("sheathe"):return

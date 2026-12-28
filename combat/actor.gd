@@ -7,6 +7,8 @@ var weighted_melee:RefCounted
 var knight_mantle:RefCounted
 var ranged_motion:RefCounted
 var foot_plant:SkeletonModifier3D
+var hero_attention:SkeletonModifier3D
+var hero_torch_pose:SkeletonModifier3D
 var foot_plant_enabled:=false
 var last_attack: = 0.0
 var using_mount_pose: = false
@@ -35,6 +37,7 @@ func configure(model_path: String, type: String, hp: float, p: Vector3, s: float
 	kind = type
 	fallen_ready_visual=kind=="hero" and model_path.ends_with("/fallen_knight.glb")
 	empty_scabbard=null
+	hero_attention=null;hero_torch_pose=null
 	if fallen_ready_visual:sword_sheathed=true
 	if ranged_motion!=null:ranged_motion.dispose()
 	weighted_melee=null;ranged_motion=null;knight_mantle=null
@@ -87,6 +90,15 @@ func configure(model_path: String, type: String, hp: float, p: Vector3, s: float
 			foot_plant=preload("res://combat/foot_plant_v22.gd").new()
 			foot_plant.configure(self)
 			rig.skeleton.add_child(foot_plant)
+		if fallen_ready_visual and has_skeleton():
+			var attention:SkeletonModifier3D=preload("res://combat/hero_attention_v136.gd").new()
+			if attention.configure(self):
+				hero_attention=attention;rig.skeleton.add_child(attention)
+			else:attention.free()
+			var torch_pose:SkeletonModifier3D=preload("res://combat/hero_torch_pose_v136.gd").new()
+			if torch_pose.configure(self):
+				hero_torch_pose=torch_pose;rig.skeleton.add_child(torch_pose)
+			else:torch_pose.free()
 func anim(t: float, moving: bool, speed: float = 1.0, mounted: bool = false, ground_speed: float = -1.0) -> void :
 	if not visual: return
 	if knight_mantle:knight_mantle.tick(t,maxf(0.,ground_speed),mounted,seated_wardrobe)

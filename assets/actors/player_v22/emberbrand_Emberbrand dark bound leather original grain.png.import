@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dsihxhdsh1yy4"
+path="res://.godot/imported/emberbrand_Emberbrand dark bound leather original grain.png-81c836f49b24b023977e058ffaa4eaa4.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "37ae271a1bb840340bb1febaa5c2e556"
+}
+
+[deps]
+
+source_file="res://assets/actors/player_v22/emberbrand_Emberbrand dark bound leather original grain.png"
+dest_files=["res://.godot/imported/emberbrand_Emberbrand dark bound leather original grain.png-81c836f49b24b023977e058ffaa4eaa4.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

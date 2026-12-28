@@ -66,6 +66,7 @@ var creator_editor: Node3D
 var hoof_dust: GPUParticles3D
 var bonfires: Array[Node3D] = []
 var resting: = false
+var torch_wanted:=false
 var rest_fire: Node3D
 var interiors: Node3D
 var interior_kind: = ""
@@ -609,6 +610,12 @@ func action(n: String) -> void :
 			aiming = false
 		return
 	match n:
+		"torch":
+			if hero.fallen_ready_visual and is_instance_valid(hero.hero_torch_pose):
+				torch_wanted=not torch_wanted
+				ui.set_torch_state(true,torch_wanted)
+				message="Emberbrand · torch ready" if torch_wanted else "Emberbrand · extinguished"
+				message_timer=1.8
 		"hero_party":
 			if is_instance_valid(survival) and survival.active:
 				message = "You are the last living soul.";message_timer = 2.5;return
@@ -901,6 +908,8 @@ func _physics_process(dt: float) -> void :
 		elif not cursed_colossi.active: curse_last_stage = -1
 	if interior_kind.is_empty() and not _in_demon_realm() and realm.has_method("stream_world_at"): realm.stream_world_at(player_body.position)
 	if fall_death_timer > 0.0:
+		if is_instance_valid(hero.hero_torch_pose):hero.hero_torch_pose.set_holding(false)
+		if is_instance_valid(hero.hero_attention):hero.hero_attention.set_attention(Vector3.ZERO,false)
 		fall_death_timer = maxf(0, fall_death_timer - dt)
 		if fall_death_timer <= 0.0: _respawn_after_fall()
 		else:
@@ -915,6 +924,8 @@ func _physics_process(dt: float) -> void :
 		if is_instance_valid(navigation_marker):navigation_marker.hide()
 		last_nav_update=.19
 		if ui.modal=="dialogue":
+			if is_instance_valid(hero.hero_torch_pose):hero.hero_torch_pose.set_holding(false)
+			if is_instance_valid(hero.hero_attention):hero.hero_attention.set_attention(Vector3.ZERO,false)
 			var speaking:bool=is_instance_valid(sound) and sound.has_active_dialogue()
 			NPCPresentation.tick_dialogue(npc_focused_actor,sound.dialogue_mouth_amount() if speaking else 0.0,dt,speaking,sound.dialogue_playback_time() if speaking else -1.0)
 		if ui.modal == "map" and ui.full_map.has_method("set_hostiles"):
@@ -1187,6 +1198,7 @@ func _physics_process(dt: float) -> void :
 	lightning = maxf(0, lightning - dt)
 	realm.storm_light.light_energy = lightning * 18
 	_update_camera(dt)
+	_update_hero_exploration()
 	# Keep the map route, but do not project a gold column through a
 	# close locked enemy during guided combat. Restore promptly on unlock.
 	var hide_duel_guide:bool=campaign.story.guided_start and not campaign.chill and not campaign.survival and not ui.has_waypoint() and not riding and is_instance_valid(lock_target) and not lock_target.dead and hero.position.distance_to(lock_target.position)<4.6
@@ -1455,6 +1467,15 @@ func _face_guided_guard(weight:float)->bool:
 	else:return false
 	hero.rotation.y=lerp_angle(hero.rotation.y,target_yaw,clampf(weight,0.,1.))
 	return true
+
+func _update_hero_exploration()->void:
+	if not is_instance_valid(hero) or not hero.fallen_ready_visual:return
+	var free_foot:bool=not first_person and not riding and not swimming and not resting and not battle.guard and dodge<=0. and battle.melee_phase()<0. and battle.ranged_phase()<0. and fall_death_timer<=0. and battle.health>0.
+	if is_instance_valid(hero.hero_attention):
+		hero.hero_attention.set_attention(-camera.global_basis.z,free_foot)
+	if is_instance_valid(hero.hero_torch_pose):
+		var can_hold:bool=free_foot and not hero.rig.action_locked and hero.rig.current_state in ["idle","walk","run","ready"]
+		hero.hero_torch_pose.set_holding(torch_wanted and can_hold)
 
 func _update_camera(dt: float) -> void :
 	if is_instance_valid(lock_target):
@@ -2714,6 +2735,8 @@ func _select_class(n: String) -> void :
 	_make_view_weapon()
 	if ui.has_method("set_class"): ui.set_class(n)
 	ui.set_sword_ready(hero.fallen_ready_visual,hero.sword_sheathed)
+	torch_wanted=false
+	ui.set_torch_state(hero.fallen_ready_visual and is_instance_valid(hero.hero_torch_pose),false)
 	if mode == "play":
 		message = "Class: " + str(profile.name)
 		message_timer = 2
