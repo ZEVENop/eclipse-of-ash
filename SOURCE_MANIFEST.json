@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C84-Emberbrand-Exploration",
-  "native_regressions": "140/140 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C85-Ashwood-Witness",
+  "native_regressions": "141/141 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 19436,
-      "sha256": "9bf3d4a3b36c550abb046ad369d6554fcb38839b6d82974fa5c38b9234583477"
+      "size": 19896,
+      "sha256": "090689809b42aa766c3b46b623d9814bec0487e2c54e3d70dd0e9e1ab66fc789"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 142553,
-      "sha256": "afac00141ef47ef62d1737cd439fd2af27efc1662dd360ccc63eba7c849fddf6"
+      "size": 143466,
+      "sha256": "070d820068ff500b73be51094437dd4d4859b0248a48196505d016a6a05b53a9"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19917,6 +19917,94 @@
     "assets/actors/player_v22/emberbrand_Emberbrand worn brass original grain.png.import": {
       "size": 966,
       "sha256": "6d17a53374fbd64b75fdd6fff664a29baa77632676a18b08d0a9366a351e16c8"
+    },
+    "world/ashwood_witness_v137.gd": {
+      "size": 6289,
+      "sha256": "a5d8b205f08d01bce93d6f21c141e750447e3e84f304ed02cb803f335d6b2692"
+    },
+    "tests/story_ashwood_witness_v137.gd": {
+      "size": 4975,
+      "sha256": "a90a0292fd3862eba4e292ee9e4cf20767d6bc3e4098fcd14cadf86d079e2024"
+    },
+    "art/ashwood_witness_v137/INTEGRATION.md": {
+      "size": 4990,
+      "sha256": "af52ad89c18a4765ab7cec52be6b46f64a931f339cf68771295cd36b7fcc4db2"
+    },
+    "art/ashwood_witness_v137/build_ashwood_witness.py": {
+      "size": 28354,
+      "sha256": "c00d317669c7c1a8e0c8fa0805dc5226ee197f74da6adbb8f730093c3c149a1b"
+    },
+    "art/ashwood_witness_v137/make_witness_bark.py": {
+      "size": 2777,
+      "sha256": "980ae8af92df99fa49494245f50fd0ef4c61dc490f2c933293016ba59d098dfa"
+    },
+    "art/ashwood_witness_v137/validate_ashwood.py": {
+      "size": 2557,
+      "sha256": "dac745fe58aeba46f54545548143a98eed1e80f5b36c049f766509cc75278bd8"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod0.glb": {
+      "size": 3321004,
+      "sha256": "54d153b7d258d0eb9cd7324f857be24259168fa318277d32b8f77cb587e5b610"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod0.glb.import": {
+      "size": 938,
+      "sha256": "7f226fa29598d89fb376dbe8e3cc3f140d0e2452d5c7437dc541f10031bd8e72"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod0_witness_bark_color.jpg": {
+      "size": 463986,
+      "sha256": "b506a691369c31b64382ee6b9f74b9ad54aa6f72712e4da6367ae2c848ffbd45"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod0_witness_bark_color.jpg.import": {
+      "size": 946,
+      "sha256": "385df7d5c83a9bbf5e8d61436411b73af60aa86f845e5385c7fbcdf05ef84119"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod0_witness_bark_normal.jpg": {
+      "size": 1084035,
+      "sha256": "dca4df5ca21a078dabee9b7ef25b230d574771f6f6859f459d3ac04b81ba61a2"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod0_witness_bark_normal.jpg.import": {
+      "size": 950,
+      "sha256": "0535a5130dd7ebe1ad4db1363bcbe5e217fab1d4d56fbc50cb8c8860f1dd1046"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod1.glb": {
+      "size": 2325144,
+      "sha256": "e409c875e719c82b4827d66e9d4233ed99d9a2f83febb46e7d9f91b089925c70"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod1.glb.import": {
+      "size": 938,
+      "sha256": "690bbdbf69a5084b950c3a08920ac30804733b72ccbda9ba4fa0724ed24791ca"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod1_witness_bark_color.jpg": {
+      "size": 463986,
+      "sha256": "b506a691369c31b64382ee6b9f74b9ad54aa6f72712e4da6367ae2c848ffbd45"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod1_witness_bark_color.jpg.import": {
+      "size": 947,
+      "sha256": "de49ec0edd052aee9bda83ff78d21a0d45b015991e1da5b40e67a20e8e7fb416"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod1_witness_bark_normal.jpg": {
+      "size": 1084035,
+      "sha256": "dca4df5ca21a078dabee9b7ef25b230d574771f6f6859f459d3ac04b81ba61a2"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod1_witness_bark_normal.jpg.import": {
+      "size": 949,
+      "sha256": "b58ab07350269345648f9fe549250c796a6020575890595a9f3bf9ab7dba9793"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod2.glb": {
+      "size": 975028,
+      "sha256": "100172f60bd549088bae8aabae82bdc6050d707ad9b626d1e9b90d5d51b8ae45"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod2.glb.import": {
+      "size": 937,
+      "sha256": "1e50ac5f01d80136eecac8821caf49fa8fe6d98ec510a98e52b195b9c9f3e946"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod2_witness_bark_color.jpg": {
+      "size": 463986,
+      "sha256": "b506a691369c31b64382ee6b9f74b9ad54aa6f72712e4da6367ae2c848ffbd45"
+    },
+    "assets/actors/ashwood_witness/ashwood_witness_lod2_witness_bark_color.jpg.import": {
+      "size": 947,
+      "sha256": "e7b4ae06bd4dfde847a16dd8cca04634721103c109fd1d67b570910d4852d362"
     }
   }
 }

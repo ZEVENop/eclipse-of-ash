@@ -39,6 +39,8 @@ var saved_surface_checkpoint: = Vector3.ZERO
 var saved_demon_checkpoint:=Vector3.INF
 var demon_bonfire:Node3D
 var lairs: Node3D
+var ashwood_witness:Node3D
+var ashwood_build_attempted:=false
 var cursed_colossi: Node3D
 var curse_last_stage: = -1
 var settlement_life: Node3D
@@ -883,6 +885,7 @@ func _physics_process(dt: float) -> void :
 
 
 	if mode == "intro":
+		if is_instance_valid(ashwood_witness):ashwood_witness.set_active(false)
 		if intro.update_intro(dt): enter_world()
 		return
 	if _in_demon_realm():
@@ -891,10 +894,21 @@ func _physics_process(dt: float) -> void :
 		realm.update_realm(dt, camera.global_position)
 		if is_instance_valid(lairs): lairs.update_visibility(camera.global_position)
 	if mode == "menu":
+		if is_instance_valid(ashwood_witness):ashwood_witness.set_active(false)
 		camera.position = Vector3(sin(elapsed * 0.18) * 1.2, 3.2, 11.4)
 		camera.look_at(Vector3(-1.0, 3.6, -25.0))
 		return
-	if mode != "play" or creator_warp_pending: return
+	if mode != "play" or creator_warp_pending:
+		if is_instance_valid(ashwood_witness):ashwood_witness.set_active(false)
+		return
+	var witness_enabled:bool=campaign.story.simple_knight and not campaign.survival and interior_kind.is_empty() and not _in_demon_realm() and not _in_castle(player_body.position) and Vector2(player_body.position.x-22.,player_body.position.z-35.).length()<240.
+	if witness_enabled and not ashwood_build_attempted:
+		ashwood_build_attempted=true
+		var w=load("res://world/ashwood_witness_v137.gd").new()
+		w.name="AshwoodWitness";add_child(w)
+		if w.configure(realm):ashwood_witness=w
+		else:w.queue_free()
+	if is_instance_valid(ashwood_witness):ashwood_witness.tick(dt,player_body.position,camera.global_position,witness_enabled)
 	if creator_build:
 		battle.creator_allowed = true
 		battle.health = battle.max_health
