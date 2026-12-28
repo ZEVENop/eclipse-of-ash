@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C65-Portrait-Navigation-Clearance",
-  "native_regressions": "121/121 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C66-Guided-Ivo-Felt-Hat",
+  "native_regressions": "122/122 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 11961,
-      "sha256": "bc7ed235d2a9c7a9c8854a2e833bdfce9e33e4cab2790fd2bda1c2d1e57969fa"
+      "size": 12325,
+      "sha256": "225b24a292b06aa22befdfd50a0f0e5f8a1f64ec6c4c2c85b1ded118f60d32da"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -1175,8 +1175,8 @@
       "sha256": "680f8db74d04e3782772c5ddb0b9fabef4d6e546f891455c6ba91c9bf4e11a3d"
     },
     "art/story_npc_v22/LICENSE.md": {
-      "size": 1718,
-      "sha256": "530ee7a3a66f576a73f372c6fa88dffd72f7ea35adeccb6d03a11635e0f8ceb1"
+      "sha256": "04966485aa2c0f3361daedd2f1af5111e2f61504d9e3271448e2391b0dedeac9",
+      "size": 2725
     },
     "art/story_npc_v22/build_ivo_speech_morph.py": {
       "size": 3294,
@@ -13279,8 +13279,8 @@
       "sha256": "7a85aa2ec3c4c99389e03501500fe1f8682927446a306da077205e7a7dc215fb"
     },
     "assets/actors/story_npc_v22/ivo_story.glb": {
-      "size": 2635468,
-      "sha256": "37d621430b90c9a1d52eb59e63e0101e9313f0afdfa6476b23d35b3401d0789d"
+      "sha256": "41b14a16ae8c307d68bb8efb42cda6206dadd52e75e666fddbc94e109bbb3af2",
+      "size": 3479120
     },
     "assets/actors/story_npc_v22/ivo_story.glb.import": {
       "size": 902,
@@ -19705,6 +19705,14 @@
     "tests/story_portrait_navigation_v117.gd": {
       "sha256": "03de47d39f54288d4a282fb2a715be46bddcfc9cb5f32837edac2dd7690fe68e",
       "size": 2782
+    },
+    "art/story_npc_v22/refine_ivo_hat_v118.py": {
+      "sha256": "0ec5ca6df7c4d40d74defc79f5ae2ba48391f24157c6c1675ca9c9d56a5e3dae",
+      "size": 6505
+    },
+    "tests/story_ivo_felt_hat_v118.gd": {
+      "sha256": "c0b7b940f7904fc1a772d3000da2fbcf1ec5c8a2a57227ea0d276f36d950d1cd",
+      "size": 3790
     }
   }
 }
