@@ -9,6 +9,7 @@ uniform float substrate_strength=1.0;
 uniform float village_stone=0.0;
 // Guided-story art profile; existing world modes retain the exact original.
 uniform float story_stone_realism=0.0;
+uniform float simple_day_mineral=0.0;
 varying vec3 wp;
 varying vec3 wn;
 varying vec4 tile;
@@ -59,7 +60,8 @@ void fragment(){
 	base=mix(base,weathered,grounded);
 	ALBEDO=mix(base,village,village_stone)*(.85+.15*tile.r)*mix(.73,1.0,top)*substrate_strength;
 	ALBEDO+=hue*rim*.038*road;
-	EMISSION=(base*.17+hue*rim*.23*mix(1.0,.64,grounded)+mix(hue,vec3(.65,.85,1.0),.45)*core*.57*mix(1.0,.78,grounded))*road;
+	ALBEDO+=col*vec3(.047,.05,.054)*simple_day_mineral*road;
+	EMISSION=(base*.17+hue*rim*.23*mix(1.0,.64,grounded)+mix(hue,vec3(.65,.85,1.0),.45)*core*.57*mix(1.0,.78,grounded))*road*mix(1.,.46,simple_day_mineral);
 	float grain=texture(rough,uv).r;
 	ROUGHNESS=mix(clamp(grain*.14+.82,.82,.96),clamp(grain*.17+.62,.62,.91),village_stone);
 	SPECULAR=mix(.13,.25,village_stone);

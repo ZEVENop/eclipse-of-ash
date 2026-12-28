@@ -87,6 +87,14 @@ func existing_or_new_sky() -> Sky:
 	return Sky.new()
 
 var story_chiaroscuro:bool=false
+var simple_day_grade:=false
+## Only daylight illumination on the actual ground/characters. Existing
+## celestial sky shader, solar/lunar orbit, fog and night lighting unchanged.
+func set_simple_day_grade(on:bool)->void:
+	if simple_day_grade==on:return
+	simple_day_grade=on
+	_apply_state()
+
 ## In the guided story, hold a darker, readable night ground-light grade.
 ## The original moon, sun, stars, fog, lanterns and legacy daylight stay intact.
 func set_story_chiaroscuro(enabled:bool)->void:
@@ -165,6 +173,9 @@ func _apply_state() -> void :
 
 		environment.ambient_light_color = Color(0.53, 0.58, 0.69).lerp((Color(0.59,0.64,0.72) if daylight_art_v45 else Color(0.66,0.68,0.67)), daylight)
 		environment.ambient_light_energy = lerpf((0.56 if story_chiaroscuro else 0.73), (0.43 if daylight_art_v45 else 0.55), daylight)
+		if simple_day_grade and daylight_art_v45:
+			environment.ambient_light_color=environment.ambient_light_color.lerp(Color(.69,.73,.79),daylight)
+			environment.ambient_light_energy=lerpf(environment.ambient_light_energy,.66,daylight)
 
 
 		environment.fog_light_color = Color(0.067, 0.085, 0.121).lerp((Color(0.34,0.40,0.49) if daylight_art_v45 else Color(0.43,0.46,0.45)), daylight)
@@ -192,6 +203,10 @@ func _apply_state() -> void :
 
 		fill.light_color = Color(0.62, 0.67, 0.77).lerp(Color(0.72, 0.76, 0.80), daylight)
 		fill.light_energy = lerpf((0.28 if story_chiaroscuro else 0.43), (0.19 if daylight_art_v45 else 0.24), daylight)
+		if simple_day_grade and daylight_art_v45:fill.light_energy=lerpf(fill.light_energy,.36,daylight)
+	var world:=get_parent()
+	if world and "terrain_fill" in world and is_instance_valid(world.terrain_fill):
+		world.terrain_fill.set_simple_road_daylight(daylight if simple_day_grade and daylight_art_v45 else 0.)
 	if is_instance_valid(sun_node) and sun_node.has_method("set_atmospheric_state"): sun_node.set_atmospheric_state(solar_direction.y, day_count, hour)
 	if is_instance_valid(moon_node) and moon_node.has_method("set_atmospheric_state"): moon_node.set_atmospheric_state(lunar_direction.y, day_count, hour)
 

@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C87-MoonLake-Fresnel-Shore",
-  "native_regressions": "143/143 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C88-Woodland-Daylight",
+  "native_regressions": "144/144 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 20921,
-      "sha256": "cf7ab0e6ce220cf7b53df787f4cee1d753e109114f7e132a5af4c1f46e71fec2"
+      "size": 21412,
+      "sha256": "7190339aa98b628dc7d7396af8e5781b10d83f2d8083a1b785d36cc3c48f857f"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 145501,
-      "sha256": "2520c2dacbab31287c10d239c424060b80e938fb2e7055e2633968c76f85ec65"
+      "size": 146500,
+      "sha256": "3dc98878eb6e6db14eb9408fae8cc97d52130e87b7559dacc5269db512ca458a"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19075,8 +19075,8 @@
       "sha256": "d210f465a6a94d0a837a81514dca8755adf190ca9726bf62577fac4ba1f04c13"
     },
     "world/day_night.gd": {
-      "size": 10314,
-      "sha256": "f20406390174b937fc912e96424121d53aa4971fe8035338de904326e288673c"
+      "size": 11148,
+      "sha256": "f09652af3862d1594b67f9e162f698594d732ef30406ea9bf2742f0c2bac1dae"
     },
     "world/day_night.gd.uid": {
       "size": 18,
@@ -19259,8 +19259,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 60397,
-      "sha256": "f0d668aad83a45aca061781a98f57c013dbd656ceaacd46197dec1bd260ac139"
+      "size": 60645,
+      "sha256": "49924dc86e712615ee4c236b90571c9e2e02a2e852711e5877737c378b340bc1"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -19367,8 +19367,8 @@
       "sha256": "e6144452e45389a9de3a207ab9fbaf7b4e2843ec144967812fe4fba2ce752606"
     },
     "world/shaders/galaxy_road_v19.gdshader": {
-      "size": 3954,
-      "sha256": "1ca3890eb7f6ee5bc37fcb746ebfcee917f00ef51f43acff395508efc3babe0d"
+      "size": 4081,
+      "sha256": "9c23f03c928a7b66b548e47113629cbe8d2a3eaea91225328ada442ee31ac6c5"
     },
     "world/shaders/terrain_detail_v23.gdshader": {
       "size": 7125,
@@ -20093,6 +20093,14 @@
     "tests/story_lake_shore_v139.gd": {
       "size": 3033,
       "sha256": "b3328a01839b41b54db1b5e66c687d90a64117437f845effdd29427cf64fd09a"
+    },
+    "world/story_woodland_floor_v140.gd": {
+      "size": 6308,
+      "sha256": "6c73f314c3bf8f644eace738f6f151fad7ec9198e69d596d487f7bf8e9f0f405"
+    },
+    "tests/story_woodland_floor_v140.gd": {
+      "size": 4590,
+      "sha256": "fe5102b3322c1595551144b7eb8a1904862336fc5a0d15784dbffc6698af83d7"
     }
   }
 }

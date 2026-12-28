@@ -41,6 +41,7 @@ var demon_bonfire:Node3D
 var lairs: Node3D
 var moonwake:Node3D
 var moonwake_build_attempted:=false
+var woodland_floor:Node3D
 var ashwood_witness:Node3D
 var ashwood_build_attempted:=false
 var cursed_colossi: Node3D
@@ -436,6 +437,7 @@ func start_game(chill: bool, with_intro: bool) -> void :
 	_set_swimming(false)
 	campaign.chill = chill
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not chill and not campaign.survival)
+	if is_instance_valid(realm.day_night):realm.day_night.set_simple_day_grade(campaign.story.simple_knight and not campaign.survival)
 	if is_instance_valid(realm.terrain_fill):realm.terrain_fill.set_story_stone_realism(campaign.story.guided_start and not chill and not campaign.survival)
 	realm.set_guided_ashlar(campaign.story.guided_start and not chill and not campaign.survival)
 	realm.set_story_gate_detail(campaign.story.guided_start and not chill and not campaign.survival)
@@ -891,6 +893,7 @@ func _physics_process(dt: float) -> void :
 
 	if mode == "intro":
 		if is_instance_valid(ashwood_witness):ashwood_witness.set_active(false)
+		if is_instance_valid(woodland_floor):woodland_floor.set_active(false)
 		if intro.update_intro(dt): enter_world()
 		return
 	if _in_demon_realm():
@@ -900,11 +903,13 @@ func _physics_process(dt: float) -> void :
 		if is_instance_valid(lairs): lairs.update_visibility(camera.global_position)
 	if mode == "menu":
 		if is_instance_valid(ashwood_witness):ashwood_witness.set_active(false)
+		if is_instance_valid(woodland_floor):woodland_floor.set_active(false)
 		camera.position = Vector3(sin(elapsed * 0.18) * 1.2, 3.2, 11.4)
 		camera.look_at(Vector3(-1.0, 3.6, -25.0))
 		return
 	if mode != "play" or creator_warp_pending:
 		if is_instance_valid(ashwood_witness):ashwood_witness.set_active(false)
+		if is_instance_valid(woodland_floor):woodland_floor.set_active(false)
 		return
 	var witness_enabled:bool=campaign.story.simple_knight and not campaign.survival and interior_kind.is_empty() and not _in_demon_realm() and not _in_castle(player_body.position) and Vector2(player_body.position.x-22.,player_body.position.z-35.).length()<240.
 	if witness_enabled and not ashwood_build_attempted:
@@ -914,6 +919,10 @@ func _physics_process(dt: float) -> void :
 		if w.configure(realm):ashwood_witness=w
 		else:w.queue_free()
 	if is_instance_valid(ashwood_witness):ashwood_witness.tick(dt,player_body.position,camera.global_position,witness_enabled)
+	var woodland_enabled:bool=campaign.story.simple_knight and not campaign.survival and interior_kind.is_empty() and not _in_demon_realm() and not _in_castle(player_body.position)
+	if woodland_enabled and not is_instance_valid(woodland_floor) and player_body.position.z<10.:
+		woodland_floor=load("res://world/story_woodland_floor_v140.gd").new();add_child(woodland_floor);woodland_floor.setup(realm)
+	if is_instance_valid(woodland_floor):woodland_floor.tick(dt,player_body.position,woodland_enabled)
 	if creator_build:
 		battle.creator_allowed = true
 		battle.health = battle.max_health
@@ -2861,6 +2870,7 @@ func _load_checkpoint(in_survival: bool = false, in_chill:bool=false) -> void :
 	campaign.ending = str(d.get("ending", ""))
 	campaign.load_story(d.get("story", {}) if not in_survival else {})
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not campaign.chill and not in_survival)
+	if is_instance_valid(realm.day_night):realm.day_night.set_simple_day_grade(campaign.story.simple_knight and not in_survival)
 	if is_instance_valid(realm.terrain_fill):realm.terrain_fill.set_story_stone_realism(campaign.story.guided_start and not campaign.chill and not in_survival)
 	realm.set_guided_ashlar(campaign.story.guided_start and not campaign.chill and not in_survival)
 	realm.set_story_gate_detail(campaign.story.guided_start and not campaign.chill and not in_survival)

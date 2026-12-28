@@ -1101,6 +1101,10 @@ func _update_story_meadow(camera:Vector3)->void:
 		var count:int=maxi(1,roundi(float(group.count)*(.26 if low else (.53 if quality=="medium" else 1.))))
 		if node.multimesh.visible_instance_count!=count:node.multimesh.visible_instance_count=count
 
+func set_simple_road_daylight(amount:float)->void:
+	if ascent_road_material:ascent_road_material.set_shader_parameter("simple_day_mineral",amount)
+	if ascent_mortar is ShaderMaterial:ascent_mortar.set_shader_parameter("simple_day_mineral",amount)
+
 func set_story_stone_realism(enabled:bool)->void:
 	story_meadow_enabled=enabled
 	if enabled and story_meadow_groups.is_empty():_build_story_meadow()
