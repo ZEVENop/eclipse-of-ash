@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C66-Guided-Ivo-Felt-Hat",
-  "native_regressions": "122/122 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C67-Guided-Clear-Duel-Navigation",
+  "native_regressions": "123/123 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 12325,
-      "sha256": "225b24a292b06aa22befdfd50a0f0e5f8a1f64ec6c4c2c85b1ded118f60d32da"
+      "size": 12686,
+      "sha256": "3e44730b008cd33240850cbc252e4412d3d1b64ed906dc714c6b202f838c9ff0"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "sha256": "938167f74f02a4f301ac34d68f86e1d72dcad3f88cc675fd8cb8bec093122539",
-      "size": 135858
+      "size": 136473,
+      "sha256": "6c983159ebc4eb1de58b245657a9207159bbebd2b3508fa142313e5dc2564557"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -17067,8 +17067,8 @@
       "sha256": "afd414c5a82b56547618a61310a0a3a4468effd6928d4a6a6c17a2639cba1f01"
     },
     "story/campaign.gd": {
-      "size": 9862,
-      "sha256": "1f429ba7c0eb484f010b312cee4888a518613d5042d812c0b643f725f1b44926"
+      "size": 9912,
+      "sha256": "cb373d981a439f225b927f3c525553cf74e429184b16389096f19ac508fd7715"
     },
     "story/campaign.gd.uid": {
       "size": 20,
@@ -19713,6 +19713,10 @@
     "tests/story_ivo_felt_hat_v118.gd": {
       "sha256": "c0b7b940f7904fc1a772d3000da2fbcf1ec5c8a2a57227ea0d276f36d950d1cd",
       "size": 3790
+    },
+    "tests/story_duel_navigation_v119.gd": {
+      "size": 2958,
+      "sha256": "976fc2bc9d172b43f07714a6f36fc13797be33040a482e2d450dc06fce0f5734"
     }
   }
 }

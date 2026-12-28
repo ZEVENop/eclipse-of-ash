@@ -134,6 +134,7 @@ var view_weapon: Node3D
 var fpp_melee:Node3D
 var camera_probe: = SphereShape3D.new()
 var last_nav_update: = 0.0
+var guided_duel_guide_hidden:=false
 var hud_clock: = 1.0
 const WALK_SPEED: = 1.85
 const SPRINT_SPEED: = 5.5
@@ -1140,6 +1141,13 @@ func _physics_process(dt: float) -> void :
 	lightning = maxf(0, lightning - dt)
 	realm.storm_light.light_energy = lightning * 18
 	_update_camera(dt)
+	# Keep the map route, but do not project a gold column through a
+	# close locked enemy during guided combat. Restore promptly on unlock.
+	var hide_duel_guide:bool=campaign.story.guided_start and not campaign.chill and not campaign.survival and not ui.has_waypoint() and not riding and is_instance_valid(lock_target) and not lock_target.dead and hero.position.distance_to(lock_target.position)<4.6
+	if hide_duel_guide!=guided_duel_guide_hidden:
+		guided_duel_guide_hidden=hide_duel_guide
+		last_nav_update=.19
+	if hide_duel_guide:navigation_marker.hide()
 	last_nav_update += dt
 	if last_nav_update > 0.18 and ui.has_method("set_navigation"):
 		last_nav_update = 0.0
@@ -1184,7 +1192,7 @@ func _physics_process(dt: float) -> void :
 			ui.set_navigation(interiors.exit_spawn(interior_kind) if not interior_kind.is_empty() else hero.position, goal_pos, realm, hero.rotation.y)
 		if ui.has_method("has_waypoint") and ui.has_waypoint(): goal_pos = ui.get_waypoint()
 		navigation_marker.position = local_story_pin if local_story_pin.is_finite() else goal_pos
-		navigation_marker.visible = not ui.overlay_open() and ((local_story_pin.is_finite() and hero.position.distance_to(local_story_pin)>3.5) or (interior_kind.is_empty() and (not campaign.chill or ui.has_waypoint()) and hero.position.distance_to(goal_pos)>2.0 and hero.position.distance_to(goal_pos)<85.0))
+		navigation_marker.visible = not hide_duel_guide and not ui.overlay_open() and ((local_story_pin.is_finite() and hero.position.distance_to(local_story_pin)>3.5) or (interior_kind.is_empty() and (not campaign.chill or ui.has_waypoint()) and hero.position.distance_to(goal_pos)>2.0 and hero.position.distance_to(goal_pos)<85.0))
 	message_timer = maxf(0, message_timer - dt)
 	# A native map/waygate teleport can move out of Thornwick before the
 	# initial welcome fades. Never present a false safe-zone banner in combat.

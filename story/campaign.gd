@@ -94,7 +94,7 @@ func quest_lore()->String:
 		var debt_clue:String=story.Debt.lore(story.debt_phase)
 		if not debt_clue.is_empty():return debt_clue
 		if story.guided_start and quest_id()=="scouts":
-			return "The road patrols guard the seal. Lock onto a scout, guard its blow, then counter. Use Riel's Rune Burst if surrounded."
+			return "The road patrols guard the seal. Dismount before the patrol; lock onto one scout and strike at blade's reach. Guard and counter, or use Riel's Rune Burst if surrounded."
 	match quest_id():
 		"keeper","riel":return "Exiled from the royal order, seek the two people who remember the missing soldiers."
 		"scouts","warriors","watcher":return "The road patrols guard Aurelian's seal. Break their line, then challenge the valley watcher."
