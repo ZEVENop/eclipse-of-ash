@@ -1,0 +1,33 @@
+{
+  "original_sha256": "12922a92e74b527f4777303eafb65838f24a9ab28debf5eba0855e5baacf4696",
+  "final_sha256": "029428645e52700dfaf70c0d0eb998756990372597503cd784e0e23a6c20de73",
+  "bytes": 12358148,
+  "metrics": [
+    {
+      "factor": 1.4,
+      "pinned_vertices": 48,
+      "old_world_max_m": 0.26016212314030657,
+      "new_world_max_m": 0.3642269723964291,
+      "min_triangle_area2": 0.0009562395718727371,
+      "old_normal_recompute_error": 1.3889017274870954
+    },
+    {
+      "factor": 2.25,
+      "pinned_vertices": 48,
+      "old_world_max_m": 0.10183610102165792,
+      "new_world_max_m": 0.22913122729873045,
+      "min_triangle_area2": 0.0009562395718727371,
+      "old_normal_recompute_error": 0.2899563671431823
+    },
+    {
+      "factor": 2.25,
+      "pinned_vertices": 48,
+      "old_world_max_m": 0.09302295048969932,
+      "new_world_max_m": 0.20930163860182346,
+      "min_triangle_area2": 0.0007037288059856496,
+      "old_normal_recompute_error": 0.3325383401259045
+    }
+  ],
+  "changed_accessor_count": 6,
+  "base_binary_bytes_unchanged_except_target_ranges": true
+}

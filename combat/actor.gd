@@ -73,7 +73,7 @@ func configure(model_path: String, type: String, hp: float, p: Vector3, s: float
 				base[label] = n.rotation
 		set_seated_wardrobe(false)
 		if kind=="hero" and model_path in ["res://assets/actors/player_v22/hero_rigged.glb","res://assets/actors/player_v22/fallen_knight.glb"]:
-			knight_mantle=preload("res://combat/knight_mantle_v38.gd").new()
+			knight_mantle=(preload("res://combat/fallen_mantle_motion_v142.gd") if fallen_ready_visual else preload("res://combat/knight_mantle_v38.gd")).new()
 			if not knight_mantle.bind(visual):knight_mantle=null
 		_update_weapon_visibility(false)
 		_apply_appearance(original_path, witch_variant)
@@ -101,7 +101,9 @@ func configure(model_path: String, type: String, hp: float, p: Vector3, s: float
 			else:torch_pose.free()
 func anim(t: float, moving: bool, speed: float = 1.0, mounted: bool = false, ground_speed: float = -1.0) -> void :
 	if not visual: return
-	if knight_mantle:knight_mantle.tick(t,maxf(0.,ground_speed),mounted,seated_wardrobe)
+	if knight_mantle:
+		if fallen_ready_visual:knight_mantle.set_motion(global_position,rotation.y)
+		knight_mantle.tick(t,maxf(0.,ground_speed),mounted,seated_wardrobe)
 	_update_weapon_visibility(mounted)
 	if rig and rig.is_skeletal():
 		rig.frame_dt=t
@@ -232,6 +234,7 @@ func _update_weapon_visibility(mounted: bool) -> void :
 	if is_instance_valid(empty_scabbard):empty_scabbard.visible=drawn.visible
 
 func set_seated_wardrobe(seated: bool) -> void :
+	if seated_wardrobe!=seated and fallen_ready_visual and knight_mantle!=null:knight_mantle.reset_motion()
 	seated_wardrobe = seated
 	if not is_instance_valid(visual): return
 	var normal: = visual.find_child("ThickTatteredCloak", true, false)

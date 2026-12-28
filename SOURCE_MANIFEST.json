@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C89-Mature-Mossvale",
-  "native_regressions": "145/145 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C90-Fallen-Mantle-Inertia",
+  "native_regressions": "146/146 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 21964,
-      "sha256": "67e8800c50a9403458ade24601254eb65670109a3a06a0458155d24b1d14ee52"
+      "size": 22469,
+      "sha256": "2b709632893267fa7e0bff9797b2b411f7776425410e5470dad7b7a17bcae679"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -9815,8 +9815,8 @@
       "sha256": "f550472b492f6f8785ed45a136f6bee6ed3a02715dd63b2a173b1686bc9a5123"
     },
     "assets/actors/player_v22/fallen_knight.glb": {
-      "size": 12358140,
-      "sha256": "12922a92e74b527f4777303eafb65838f24a9ab28debf5eba0855e5baacf4696"
+      "size": 12358148,
+      "sha256": "029428645e52700dfaf70c0d0eb998756990372597503cd784e0e23a6c20de73"
     },
     "assets/actors/player_v22/fallen_knight.glb.import": {
       "size": 911,
@@ -16931,8 +16931,8 @@
       "sha256": "b7091acc2e8e14f31e54bb245bac3e93af8d3ad33242b8cf7d91d6b54eeca9bb"
     },
     "combat/actor.gd": {
-      "size": 15370,
-      "sha256": "253b50f0697fc78537661e778ff07564938898eb66fb96388b383c01214c678a"
+      "size": 15639,
+      "sha256": "a2b50fe09769e23c26a9b199d521e77adab129e457984aa96f6bd17c501e3a77"
     },
     "combat/actor.gd.uid": {
       "size": 19,
@@ -20161,6 +20161,22 @@
     "tests/story_mossvale_mature_v141.gd": {
       "size": 6674,
       "sha256": "8904e2d72bc07ce947a5ba6dddb1ddd3e9902e14c775b6db72396d3d71fee896"
+    },
+    "combat/fallen_mantle_motion_v142.gd": {
+      "size": 3135,
+      "sha256": "2dd518549ec8251408c97e7d7afdf0ef32377bbd9acd9d60d25190b7a9e19c33"
+    },
+    "tests/story_fallen_mantle_motion_v142.gd": {
+      "size": 3869,
+      "sha256": "5c30ba01a4da9d32d5a983fc21fc146643926233090ae1eed2c5575b7c7f60cd"
+    },
+    "art/fallen_mantle_motion_v142/amplify_cloth_morphs.py": {
+      "size": 3911,
+      "sha256": "92ecb9c429bdb5b2bae52923d8e68ec59ceb0e548890ed2fe82ead37b04ad313"
+    },
+    "art/fallen_mantle_motion_v142/MORPH_METRICS.json": {
+      "size": 1093,
+      "sha256": "259a9c23d171f44d56bfbd90f865a61840ee8ee9889e4615231ae49edffad85a"
     }
   }
 }
