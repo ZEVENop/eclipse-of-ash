@@ -264,9 +264,13 @@ func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
    return {"line":"Find him at the old bridge. He said his name was Ivo. I am frightened that he might be telling the truth.","changed":true}
   if choice=="debt_ivo" and key=="gnome" and debt_phase==Debt.FIND_IVO:
    debt_phase=Debt.RECOVER_PATCH
+   if simple_knight and guided_start:
+    return {"line":"[Ivo remembers.] Mother! I said I'd be home. ... Mum... The patch tore away on the bridge road. Three crooked red stitches. Please find it.","changed":true,"voice":"ivo_recalled_homecoming"}
    return {"line":"[Ivo remembers the moment he returned.] Mother! I said I'd be home. ... The patch tore away on the bridge road. Three crooked red stitches. Please find it.","changed":true,"voice":"09_soldier"}
   if choice=="debt_return" and key=="tavernkeep" and debt_phase==Debt.RETURN_MARA:
    debt_phase=Debt.VISIT_BRANN
+   if simple_knight and guided_start:
+    return {"line":"I... I made that patch. I remember making it. ... [Recalling Ivo:] Who did you say you were? I still cannot remember him. Take word to Brann.","changed":true,"voice":"mara_recalled_homecoming"}
    return {"line":"I... I made that patch. I remember making it. ... I still cannot remember him. Take word to Brann at the Ironblood Forge.","changed":true,"voice":"10_mara"}
   if choice=="debt_brann" and key=="upgrade_forge" and debt_phase==Debt.VISIT_BRANN:
    debt_phase=Debt.COMPLETE
@@ -291,6 +295,9 @@ func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
    "king":
     proof="I told their children they would come home. I gave them my word. ... I spared my own name. Bear witness to what I chose."
     testimony_voice="04_king"
+    if simple_knight and guided_start:
+     proof="I told their children they would come home. I gave them my word. ... [He recalls the bargain:] Not mine. Take theirs. Bear witness to what I chose."
+     testimony_voice="king_recalled_bargain"
   return {"line":"%s  ·  Witness %d/3 recorded."%[proof,mini(witness_count(),3)],"changed":true,"voice":testimony_voice}
  if choice!="talk":return {}
  var lore:String=""

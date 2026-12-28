@@ -1,4 +1,4 @@
-"""Analyze the five existing, user-approved story voice cues at 50 Hz.
+"""Analyze the original user-approved story voice cues and exact recollection edits at 50 Hz.
 Exports a compact speech-energy track for the NPC jaw blend shape.
 Audio files remain byte-for-byte unchanged. No music/font/model download.
 """
@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np, subprocess
 ROOT=Path(__file__).resolve().parent.parent.parent
 files=sorted((ROOT/'assets/sound/story').glob('*.ogg'))
-assert len(files)==5
+assert {p.stem for p in files}=={"04_king","09_soldier","10_mara","17_brann","19_brann","ivo_recalled_homecoming","mara_recalled_homecoming","king_recalled_bargain"}
 lines=['extends RefCounted','## Derived from existing original dialogue audio; 20 ms speech envelopes.','const RATE:float=50.0','const CUES:Dictionary={']
 for p in files:
     raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-f','f32le','-ac','1','-ar','16000','-'])

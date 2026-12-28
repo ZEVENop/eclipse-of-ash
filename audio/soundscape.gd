@@ -17,7 +17,7 @@ var was_riding:=false
 var loops: AudioStreamPlayer
 # Original V5 approved actor cues, reused only where the story dialogue
 # actually matches. One bounded non-positional voice and gentle music duck.
-const NPC_DIALOGUE_IDS:Array[String]=["09_soldier","10_mara","17_brann","19_brann","04_king"]
+const NPC_DIALOGUE_IDS:Array[String]=["09_soldier","10_mara","17_brann","19_brann","04_king","ivo_recalled_homecoming","mara_recalled_homecoming","king_recalled_bargain"]
 const VoiceEnvelope=preload("res://audio/story_voice_envelopes.gd")
 var dialogue_voice:AudioStreamPlayer
 var dialogue_streams:Dictionary={}
