@@ -9,6 +9,8 @@ uniform float detail_gain=1.0;
 uniform sampler2D hamlet_grass: source_color,repeat_enable,filter_linear_mipmap;
 uniform sampler2D hamlet_normal: hint_normal,repeat_enable,filter_linear_mipmap;
 uniform float story_meadow_surface=0.0;
+// Close flat woodland floor from existing licensed scans in Simple modes.
+uniform float simple_woodland_surface=0.0;
 varying vec4 weights;
 varying vec3 world_pos;
 varying vec3 world_normal;
@@ -96,13 +98,34 @@ void fragment(){
      vec3 meadow_tone=leafy*mix(vec3(.22,.35,.21),vec3(.30,.28,.22),worn);
      terrain=mix(terrain,meadow_tone,meadow*(.65+.26*turf_patch));
     }
+    // Original forest locations only: close natural dry woodland benches,
+    // excluding the physical road, steep cliffs and existing river banks.
+    // One extra diffuse read for medium/high only; low retains legacy cost.
+    float mossvale=smoothstep(-114.,-108.,world_pos.z)*(1.-smoothstep(-80.,-75.,world_pos.z));
+    float thornwood=smoothstep(-46.,-37.,world_pos.z)*(1.-smoothstep(6.,16.,world_pos.z));
+    float forest_surface=simple_woodland_surface*max(mossvale,thornwood)
+      *(1.-smoothstep(35.,54.,abs(world_pos.x)))
+      *(1.-smoothstep(.05,.38,vertical))*(1.-smoothstep(.06,.45,weights.b))
+      *(1.-ravine*.80)*near_detail;
+    if(detail_gain>.55&&forest_surface>.001){
+     vec2 ground_uv=world_pos.xz*.49;
+     vec3 leafy=texture(hamlet_grass,ground_uv).rgb;
+     float natural_patch=.5+.5*sin(world_pos.x*.31+world_pos.z*.17+earth.r*5.)
+        *sin(world_pos.z*.39-world_pos.x*.19+rocky.g*3.);
+     float cover=smoothstep(.18,.78,.40*weights.g+.35*natural_patch+.25*leafy.g);
+     vec3 moist_loam=earth*vec3(.39,.35,.30);
+     vec3 worn_turf=leafy*vec3(.42,.50,.34);
+     vec3 scanned= mix(moist_loam,worn_turf,.30+.62*cover);
+     terrain=mix(terrain,scanned,forest_surface*.88);
+    }else{forest_surface=0.;}
     if(detail_gain>.55&&near_detail>.01&&vertical<.95){
-     vec3 mapped=stone>.55?texture(rock_normal,world_pos.xz*.30).rgb:
-     (meadow>.55?texture(hamlet_normal,world_pos.xz*.54).rgb:texture(soil_normal,UV*1.7).rgb);
-     NORMAL_MAP=mix(vec3(.5,.5,1.),mapped,near_detail*(1.-vertical)*.38);
+     vec3 mapped=forest_surface>.35?texture(hamlet_normal,world_pos.xz*.49).rgb:
+     (stone>.55?texture(rock_normal,world_pos.xz*.30).rgb:
+     (meadow>.55?texture(hamlet_normal,world_pos.xz*.54).rgb:texture(soil_normal,UV*1.7).rgb));
+     NORMAL_MAP=mix(vec3(.5,.5,1.),mapped,near_detail*(1.-vertical)*mix(.38,.43,forest_surface));
      NORMAL_MAP_DEPTH=1.0;
     }
     ALBEDO=terrain;EMISSION=vec3(.008,.028,.007)*grass_ring+vec3(.004,.014,.008)*moss;
     ROUGHNESS=clamp(.92-detail_gain*stone*.11-wet*.17,.65,.96);
-    SPECULAR=.18+detail_gain*stone*.12+wet*.09;
+    SPECULAR=mix(.18+detail_gain*stone*.12+wet*.09,.10,forest_surface*.70);
 }

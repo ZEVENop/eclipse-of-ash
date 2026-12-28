@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C90-Fallen-Mantle-Inertia",
-  "native_regressions": "146/146 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C91-Scanned-Woodland",
+  "native_regressions": "147/147 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 22469,
-      "sha256": "2b709632893267fa7e0bff9797b2b411f7776425410e5470dad7b7a17bcae679"
+      "size": 23186,
+      "sha256": "de5347688c60fb44dcc95ac7c92941442740357d5140e64ae1aefc3f84f74668"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 146660,
-      "sha256": "6f8776a3d06ad4ecd37bb1a8bc19b456e0b1506012d73a52e694822429a8ed3c"
+      "size": 146944,
+      "sha256": "8336f5f3db92ed21fb6f6d62f4d98c70feac247bf4a50163e8a2d6c10b56aeb7"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19259,8 +19259,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 60645,
-      "sha256": "49924dc86e712615ee4c236b90571c9e2e02a2e852711e5877737c378b340bc1"
+      "size": 61340,
+      "sha256": "b485f4396f666acf2bd85e23ecfb5f0ac41bb0ba04429641c514ef680a32c722"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 96047,
-      "sha256": "311f121132f13b602b931693bba738d5bcadf9508e293d1c2cad205ffc6fa690"
+      "size": 96129,
+      "sha256": "dce53aa92f0011428f0581b458755eed6cacca98addb6b59200c3b4f25e157cf"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -19371,8 +19371,8 @@
       "sha256": "9c23f03c928a7b66b548e47113629cbe8d2a3eaea91225328ada442ee31ac6c5"
     },
     "world/shaders/terrain_detail_v23.gdshader": {
-      "size": 7125,
-      "sha256": "426a3d624dd535eb8fc355eebd87d4cfc62f344238f443ad12c65fab326e3cba"
+      "size": 8604,
+      "sha256": "163a0473c408c77fcfbc035d637dd334042392c0c2124c6a2248e919e1ccfb0d"
     },
     "world/sky_crew_v19.gd": {
       "size": 9757,
@@ -20177,6 +20177,10 @@
     "art/fallen_mantle_motion_v142/MORPH_METRICS.json": {
       "size": 1093,
       "sha256": "259a9c23d171f44d56bfbd90f865a61840ee8ee9889e4615231ae49edffad85a"
+    },
+    "tests/story_woodland_surface_v143.gd": {
+      "size": 4922,
+      "sha256": "8ac84a0e114c84251a7c4b2faf0448710dbab3438b2cbcc6574692caec6b1281"
     }
   }
 }

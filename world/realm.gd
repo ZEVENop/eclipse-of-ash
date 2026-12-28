@@ -1484,6 +1484,7 @@ func _cull_nearby(camera_pos: Vector3) -> void :
 
 
 	if is_instance_valid(central_footings):central_footings.update_visibility(camera_pos,draw)
+	if is_instance_valid(terrain_fill):terrain_fill.update_simple_woodland_surface()
 	if mossvale_giant_detail!=null:mossvale_giant_detail.tick()
 	for group in scenery_batches:
 		var n: MultiMeshInstance3D = group.node

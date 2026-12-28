@@ -130,6 +130,7 @@ func build_ground(owner: Node3D) -> void :
 	terrain_material.set_shader_parameter("soil_normal",load("res://assets/pbr/forest_ground_04_nor_gl.jpg"))
 	terrain_material.set_shader_parameter("rock_normal",load("res://assets/pbr/rocks_ground_02_nor_gl.jpg"))
 	terrain_material.set_shader_parameter("story_meadow_surface",0.0)
+	terrain_material.set_shader_parameter("simple_woodland_surface",0.0)
 	terrain_material.set_shader_parameter("hamlet_grass",load("res://assets/pbr/wilderness_v53/leafy_grass_diff_1k.jpg"))
 	terrain_material.set_shader_parameter("hamlet_normal",load("res://assets/pbr/wilderness_v53/leafy_grass_nor_gl_1k.jpg"))
 	_prepare_outer_grade()
@@ -1100,6 +1101,19 @@ func _update_story_meadow(camera:Vector3)->void:
 		node.visible=story_meadow_enabled and Vector2(camera.x,camera.z).distance_squared_to(group.center)<reach*reach
 		var count:int=maxi(1,roundi(float(group.count)*(.26 if low else (.53 if quality=="medium" else 1.))))
 		if node.multimesh.visible_instance_count!=count:node.multimesh.visible_instance_count=count
+
+var woodland_surface_requested:=false
+var woodland_surface_amount:=0.
+func set_simple_woodland_surface(enabled:bool)->void:
+	woodland_surface_requested=enabled
+	update_simple_woodland_surface()
+
+func update_simple_woodland_surface()->void:
+	if terrain_material==null or not is_instance_valid(realm):return
+	var desired:float=1.0 if woodland_surface_requested and realm.quality!="low" and not (realm.mobile_scene and realm.quality=="medium" and realm.perf_tier>=2) else 0.0
+	if desired==woodland_surface_amount:return
+	woodland_surface_amount=desired
+	terrain_material.set_shader_parameter("simple_woodland_surface",desired)
 
 func set_simple_road_daylight(amount:float)->void:
 	if ascent_road_material:ascent_road_material.set_shader_parameter("simple_day_mineral",amount)
