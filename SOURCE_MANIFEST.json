@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C82-Recollection-Performance-Staging",
-  "native_regressions": "138/138 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C83-Original-Shield-Heraldry",
+  "native_regressions": "139/139 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 18611,
-      "sha256": "bb6cd8c46870870cb68938c53a534774951a00fb65e55c1ee9028723b98f7177"
+      "size": 19084,
+      "sha256": "1f5d680d43844ccae0fdd3c33c69dc9236eaf3a3e3fca36e5e3ea2782e5f17b1"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -31,8 +31,8 @@
       "sha256": "bec7f1fe046e8c7a128744cae27d09a46b3d8349a7e3ecbca7148e81055a2a3a"
     },
     "art/FALLEN_KNIGHT_PROVENANCE.md": {
-      "sha256": "d27432d99bb70dfdfdbee990adbc32627dd0477fc1c48433c00d20bce8535d46",
-      "size": 2754
+      "size": 3890,
+      "sha256": "46371ea04372cc704454f11e1edc2c23b3081de0ac77639a5f0e5086082c49cc"
     },
     "art/HERO_FACE_V22_LICENSE.md": {
       "size": 1114,
@@ -9815,8 +9815,8 @@
       "sha256": "f550472b492f6f8785ed45a136f6bee6ed3a02715dd63b2a173b1686bc9a5123"
     },
     "assets/actors/player_v22/fallen_knight.glb": {
-      "size": 11375528,
-      "sha256": "1459c91b75764baba56b7c254462b39df9697adb6d7e8b97aa1611ae111c29e8"
+      "size": 12358140,
+      "sha256": "12922a92e74b527f4777303eafb65838f24a9ab28debf5eba0855e5baacf4696"
     },
     "assets/actors/player_v22/fallen_knight.glb.import": {
       "size": 911,
@@ -19813,6 +19813,42 @@
     "tests/story_recollection_staging_v134.gd": {
       "size": 9707,
       "sha256": "33de2b48ffd689a06c4bf86a4fb8ab7016f4101058129b3138687b57f5441409"
+    },
+    "art/fallen_shield_v135/build_heraldic_texture.py": {
+      "size": 5388,
+      "sha256": "02e40fcdffbc579387b623e224587ec3ca69c5a96a2cb873620bbb2a5152fb7e"
+    },
+    "art/fallen_shield_v135/build_shield_glb.py": {
+      "size": 4796,
+      "sha256": "75062e14fa600aecf924f809ceff77b3a55526cc428a9435babd02e669ab8f7d"
+    },
+    "tests/story_fallen_shield_heraldry_v135.gd": {
+      "size": 4697,
+      "sha256": "798689fd06f1046182dfa83519312a19bef5df14ced530b6513009d7a527444d"
+    },
+    "assets/actors/player_v22/fallen_knight_fallen_crest_atlas.png": {
+      "size": 588851,
+      "sha256": "02a769e58aa88a17466ad8763b907bc71226e4b2cd62455ded443c3b825a3df3"
+    },
+    "assets/actors/player_v22/fallen_knight_fallen_crest_atlas.png.import": {
+      "size": 921,
+      "sha256": "5a085fa2c27df99dc372819554e9ae47658ae621ce826b70662a76462854b8d5"
+    },
+    "assets/actors/player_v22/fallen_knight_fallen_crest_normal.png": {
+      "size": 279149,
+      "sha256": "d5ace1d8e4ad9b7899147e917ea81d589526070f0c11cad01e17a0b1f35bb6dd"
+    },
+    "assets/actors/player_v22/fallen_knight_fallen_crest_normal.png.import": {
+      "size": 924,
+      "sha256": "983be7eb0873f96bcc28fb2e80f6b0f2478d1914d2037c97e3021d2e7ebeb30e"
+    },
+    "assets/actors/player_v22/fallen_knight_fallen_crest_roughness.png": {
+      "size": 112613,
+      "sha256": "b25ae566643fe7092272c08a7bdd0567e3c181496ac0ee10e74fbf44a963e554"
+    },
+    "assets/actors/player_v22/fallen_knight_fallen_crest_roughness.png.import": {
+      "size": 932,
+      "sha256": "a32d861c50c02fc5f6e5ea28beebd01085dd8a9dc9fc544ce78ae9710f86da11"
     }
   }
 }
