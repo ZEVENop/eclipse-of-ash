@@ -1153,7 +1153,10 @@ func _physics_process(dt: float) -> void :
 			hoof_dust.rotation.y = hero.rotation.y
 		var contact_motion: Vector3 = player_body.get_position_delta()
 		var contact_speed: = Vector2(contact_motion.x, contact_motion.z).length() / maxf(dt, 0.0001)
-		sound.update_movement(dt, contact_speed, grounded and not resting, riding, sprint)
+		var step_surface:="default"
+		if campaign.story.simple_knight and not campaign.survival and grounded and not resting and not riding and contact_speed>.40 and (sound.movement_timer<=dt or not sound.was_moving or sound.was_riding):
+			step_surface=_simple_foot_contact_surface(player_body.global_position)
+		sound.update_movement(dt, contact_speed, grounded and not resting, riding, sprint,step_surface)
 	battle.update(dt)
 	if is_instance_valid(economy): economy.update_nearby(dt)
 	if is_instance_valid(survival): survival.update_world(dt)
@@ -1786,6 +1789,19 @@ func _set_swimming(enabled: bool, surface: float = NAN) -> void :
 		falling = false
 		message = "ON SHORE"
 		message_timer = 1.2
+
+# Called only at actual contact cadence; no per-frame physics probes.
+# Match original rendered stone ribbons/courts and ground height rather
+# than labeling an entire safe town as stone when walking on its grass.
+func _simple_foot_contact_surface(p:Vector3)->String:
+	if not interior_kind.is_empty() or _in_castle(p):return "stone"
+	if is_instance_valid(sky_waygates) and sky_waygates.is_visiting():return "stone"
+	if _in_demon_realm():return "earth"
+	var bridge:float=realm.bridge_surface_at(p.x,p.z)
+	if is_finite(bridge) and absf(p.y-bridge)<.65:return "stone"
+	if p.z>=-205.2 and p.z<=86. and absf(p.x-realm.path_x(p.z))<=realm.pavement_half(p.z)*realm.tangent_factor(p.z) and absf(p.y-realm.road_y(p.z))<.75:return "stone"
+	if is_instance_valid(villages) and villages.safe_zone(p) and villages.contact_on_paving(p):return "stone"
+	return "earth"
 
 func _legal_position(p: Vector3) -> bool:
 	if _in_demon_realm(): return demon_realm.legal_position(p)

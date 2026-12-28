@@ -9,6 +9,7 @@ var combat_voices:Array[AudioStreamPlayer]=[]
 var combat_voice_index:=0
 var combat_streams:Dictionary={}
 var movement_phase:=0
+var last_movement_surface:="default"
 var movement_timer:=0.0
 var movement_idle:=0.0
 const CONTACT_PITCHES:=[.98,1.05,.94,1.02]
@@ -33,6 +34,11 @@ func _ready() -> void:
 	for cue in ["ambience","sword","cannon","parry","thunder","hoof","footstep","footstep2","footstep3","bell","coin","wind","heartbeat","spell","crackle"]:
 		var path:String="res://assets/sound/"+str(cue)+".wav"
 		if ResourceLoader.exists(path):files[cue]=load(path)
+	for surface in ["stone","earth"]:
+		for i in range(1,4):
+			var cue_name:="sole_%s%d"%[surface,i]
+			var path:="res://assets/sound/ground_contacts/"+cue_name+".wav"
+			if ResourceLoader.exists(path):files[cue_name]=load(path)
 	for i in range(3):
 		var voice:=AudioStreamPlayer.new()
 		voice.name="MovementVoice_%d"%i
@@ -64,7 +70,7 @@ func _ready() -> void:
 			if personal_bgm:personal_bgm.loop=true
 		loops.volume_db=-12
 		loops.play()
-func update_movement(dt:float,speed:float,grounded:bool,riding:bool,sprint:bool) -> void:
+func update_movement(dt:float,speed:float,grounded:bool,riding:bool,sprint:bool,surface:String="default") -> void:
 	# speed comes from actual CharacterBody displacement, not the input vector:
 	# no footsteps while pushing against a wall, suspended in air or standing still.
 	var advancing:=grounded and speed>0.40
@@ -93,9 +99,9 @@ func update_movement(dt:float,speed:float,grounded:bool,riding:bool,sprint:bool)
 		interval=clampf(.74-speed*.087,.25,.65)
 		if sprint:interval=minf(interval,.34)
 	movement_timer=interval
-	_play_movement("hoof" if riding else "footstep",riding)
+	_play_movement("hoof" if riding else "footstep",riding,surface)
 
-func _play_movement(cue_name:String,riding:bool)->void:
+func _play_movement(cue_name:String,riding:bool,surface:String="default")->void:
 	if movement_voices.is_empty() or not files.has(cue_name):return
 	var a:AudioStreamPlayer=movement_voices[movement_voice_index]
 	movement_voice_index=(movement_voice_index+1)%movement_voices.size()
@@ -104,6 +110,12 @@ func _play_movement(cue_name:String,riding:bool)->void:
 	if not riding and movement_phase%3!=0:
 		var alternate:="footstep%d"%(movement_phase%3+1)
 		if files.has(alternate):sample=alternate
+	last_movement_surface="hoof" if riding else "default"
+	if not riding and surface in ["stone","earth"]:
+		var variant:="sole_%s%d"%[surface,movement_phase%3+1]
+		if files.has(variant):
+			sample=variant;last_movement_surface=surface
+	a.set_meta("movement_surface",last_movement_surface)
 	a.stream=files[sample]
 	# Small deterministic left/right/contact variation, no RNG per physics frame.
 	a.pitch_scale=CONTACT_PITCHES[movement_phase%CONTACT_PITCHES.size()]

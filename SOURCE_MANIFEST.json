@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C95-Grounded-Settlement-Daylight",
-  "native_regressions": "151/151 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C96-Original-Ground-Contact-Foley",
+  "native_regressions": "152/152 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 25382,
-      "sha256": "88a75b24d45a87f3d6987d58a9462beb359d6827b2597ed38aa19afc21b8f97d"
+      "size": 25851,
+      "sha256": "d31b75b4b7efe26b1c78e62bad408ea02f65dae9f65a3471eca69a9e949bf364"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16911,8 +16911,8 @@
       "sha256": "444b81cf6be5e108f72190e111429b8da042237b1ecbc9fb3ca5331dafc5a23b"
     },
     "audio/soundscape.gd": {
-      "size": 9894,
-      "sha256": "6b6a3b310f06cc7eb53d810869bf539dc7518744e8dc4cded5db8fe90d36d56c"
+      "size": 10503,
+      "sha256": "d879adf2baa99377eae30356059e47f670f9351a0bbba37756f7597748373b73"
     },
     "audio/soundscape.gd.uid": {
       "size": 20,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 147456,
-      "sha256": "9b16cd9558e61920999bf02b353b49b2f8d1156b41fea96122fefb1b1c109a85"
+      "size": 148628,
+      "sha256": "ff36fe7de293729ccb933a5661e6cd73a8fc0d80a499a4791c3aff041b2cf0cb"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19039,8 +19039,8 @@
       "sha256": "253dcdff1a3763dec6a02a9ba08ac9218f537795f1f402251f1893b688c57ea2"
     },
     "world/compact_villages.gd": {
-      "size": 38577,
-      "sha256": "fa0fa1ad5e137fb7d4bcfa2e0990b260b075b6a9c3c1e6f6cb06a93c35c07ba6"
+      "size": 39518,
+      "sha256": "d2a490671ec5181ba7e72c2ea7a06838e3cecc8f771947e1825c73a871860e49"
     },
     "world/compact_villages.gd.uid": {
       "size": 20,
@@ -20273,6 +20273,70 @@
     "art/settlement_grade_v147/PROVENANCE.md": {
       "size": 700,
       "sha256": "ce44f7e4924c6377bd33d820dd7bd03a97f331cd41908460653368e58e34525c"
+    },
+    "art/ground_contacts_v148/AUDIO_METRICS.json": {
+      "size": 1048,
+      "sha256": "5e2c2d3549b4d67389c1ef2443fa34061844ea7a0c49ced5123e4fbc7ddea244"
+    },
+    "art/ground_contacts_v148/PROVENANCE.md": {
+      "size": 472,
+      "sha256": "dddd89fc1cce26b2efc20e317305ad8d105a6e3a06e46543e6d60ddf98a00ded"
+    },
+    "art/ground_contacts_v148/author_contacts.py": {
+      "size": 2441,
+      "sha256": "d32ebe8dac55abb85fd0e5194630809a2f0b68d90ba309fab992ce37e614cc68"
+    },
+    "assets/sound/ground_contacts/sole_earth1.wav": {
+      "size": 10848,
+      "sha256": "84d2a232133bce01ff83e258d41700166cf23d56b38e392696f63603d4529952"
+    },
+    "assets/sound/ground_contacts/sole_earth1.wav.import": {
+      "size": 520,
+      "sha256": "aa9ff27a60910f3598f8935c1f061647e18bec06d794a4b1ee01fa160f9afc7f"
+    },
+    "assets/sound/ground_contacts/sole_earth2.wav": {
+      "size": 10848,
+      "sha256": "23d1ac3085f57435ed12403398b5bc67c294f3a4c7134971910de8724c78df42"
+    },
+    "assets/sound/ground_contacts/sole_earth2.wav.import": {
+      "size": 520,
+      "sha256": "d14a08197898f9bea2dd7cb725aa839fe6488c50b089311f415c4ca21130c427"
+    },
+    "assets/sound/ground_contacts/sole_earth3.wav": {
+      "size": 10848,
+      "sha256": "81de5a836d131d61f329f9d7620411578008010159734e9091ccb2c71d2e1acf"
+    },
+    "assets/sound/ground_contacts/sole_earth3.wav.import": {
+      "size": 519,
+      "sha256": "32a4f96de729214e0798ce06ad1e0e24158b13880b0f475791ea33ef00effe55"
+    },
+    "assets/sound/ground_contacts/sole_stone1.wav": {
+      "size": 10848,
+      "sha256": "ec3c864b8015913cb48a67657047ef131fb64f2ac68434cdca4561eb048a88fc"
+    },
+    "assets/sound/ground_contacts/sole_stone1.wav.import": {
+      "size": 520,
+      "sha256": "a70d4cdd6d4f96e257af941451ef3a558c94c44a21fcb78e49e8c1d69331236f"
+    },
+    "assets/sound/ground_contacts/sole_stone2.wav": {
+      "size": 10848,
+      "sha256": "b54b8587ee33ab8463c3034d257dbe54e3a0de951c80a35d02fe3caf8d23be2c"
+    },
+    "assets/sound/ground_contacts/sole_stone2.wav.import": {
+      "size": 520,
+      "sha256": "a61f1e28d8ec608d8833d2096d1348ebae20efb2781ea31a350d02d06b1a8ed8"
+    },
+    "assets/sound/ground_contacts/sole_stone3.wav": {
+      "size": 10848,
+      "sha256": "5e3db16eacc223a04cd4ef33ba681cd0a1fb0dc4fc5fe7e4b5c02f3bee6d232e"
+    },
+    "assets/sound/ground_contacts/sole_stone3.wav.import": {
+      "size": 520,
+      "sha256": "90da07a878c2ca747da630017bf5f1346130eb01eb2c5fbd94b0c9fdfb3432ef"
+    },
+    "tests/story_ground_contacts_v148.gd": {
+      "size": 6475,
+      "sha256": "d39b3c110506c9b404df422b2d08456d69bebfa41d3b4a090ac4c15595bf3d10"
     }
   }
 }

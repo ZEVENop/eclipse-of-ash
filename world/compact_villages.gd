@@ -18,6 +18,7 @@ var lamps: Array[Dictionary] = []
 var house_positions: Array[Dictionary] = []
 var villagers: Array[Dictionary] = []
 var street_paths: Array = []
+var street_surface_records:Array[Dictionary]=[]
 var merchant_records: Array[Dictionary] = []
 var guard_records: Array[Dictionary] = []
 var house_mesh_templates: Array = []
@@ -388,6 +389,10 @@ func _plaza(root: Node3D, plan: Dictionary) -> void :
 	var st: = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rows: = 48
+	var paved_center:=PackedVector2Array()
+	for k in range(rows+1):
+		paved_center.append(_sample_street(plan,lerpf(-15.5,15.5,float(k)/rows)).p)
+	_record_paving_surface(paved_center,4.1)
 	for i in range(rows):
 		var a: = _sample_street(plan, lerpf(-15.5, 15.5, float(i) / rows))
 		var b: = _sample_street(plan, lerpf(-15.5, 15.5, float(i + 1) / rows))
@@ -639,8 +644,25 @@ func _district_point(plan: Dictionary, along: float, lateral: float) -> Vector2:
 	var s: = _sample_street(plan, along)
 	return s.p + _normal(s.tangent) * lateral
 
+func _record_paving_surface(points:PackedVector2Array,width:float)->void:
+	if points.size()<2:return
+	var bounds:=Rect2(points[0],Vector2.ZERO)
+	for p in points:bounds=bounds.expand(p)
+	street_surface_records.append({"points":points,"width":width,"bounds":bounds.grow(width)})
+
+func contact_on_paving(p:Vector3)->bool:
+	var pos:=Vector2(p.x,p.z)
+	for rec in street_surface_records:
+		if not rec.bounds.has_point(pos):continue
+		var points:PackedVector2Array=rec.points
+		var width:float=rec.width
+		for i in range(points.size()-1):
+			if pos.distance_squared_to(Geometry2D.get_closest_point_to_segment(pos,points[i],points[i+1]))<=width*width:return true
+	return false
+
 func _street_ribbon(root: Node3D, points: PackedVector2Array, width: float) -> void :
 	if points.size() < 2: return
+	_record_paving_surface(points,width)
 	street_paths.append(points)
 	var st: = SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in range(points.size() - 1):
