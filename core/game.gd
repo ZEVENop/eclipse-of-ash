@@ -2538,7 +2538,7 @@ func _npc_page(response:String="",voice_id:String="") -> void:
 		if not str(story_page.get("who","")).is_empty():who=str(story_page.who)
 		if not str(story_page.get("role","")).is_empty():role=str(story_page.role)
 		options.append_array(story_page.get("options",[]))
-	options.append(["talk","Ask about the kingdom"])
+	options.append(["talk",str(story_page.get("talk_label","Ask about the kingdom"))])
 	options.append(["leave","Leave"])
 	npc_dialogue.show_dialogue(who,role,response if not response.is_empty() else line,options)
 	if is_instance_valid(sound):

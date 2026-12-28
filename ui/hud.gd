@@ -586,7 +586,9 @@ func make_play() -> void :
 	add_action("strike","ATTACK",Vector2(867,373),80,12)
 	add_action("roll","DODGE",Vector2(801,459),57,10)
 	add_action("jump","JUMP",Vector2(879,465),57,10)
-	var talk: = add_action("talk","INTERACT",Vector2(734,448),60,10)
+	# Dedicated, wide contextual touch target, below the prompt and clear of combat.
+	var talk: = add_action("talk","TALK",Vector2(672,475),58,16)
+	place(talk,Vector2(672,475),Vector2(118,58),1.0,1.0)
 	talk.contextual=true
 	set_joystick_size(joystick_size_index,false)
 	_sync_control_visibility()

@@ -137,6 +137,7 @@ class RoundAction extends Control:
 		mouse_filter=Control.MOUSE_FILTER_STOP
 		set_process_input(true)
 	func _has_point(point:Vector2) -> bool:
+		if key_name=="talk":return Rect2(Vector2.ZERO,size).has_point(point)
 		return point.distance_to(size*0.5)<=minf(size.x,size.y)*0.50
 	func local_hit(p:Vector2) -> bool:
 		var local:Vector2=get_global_transform_with_canvas().affine_inverse()*p
@@ -195,6 +196,9 @@ class RoundAction extends Control:
 				release()
 				get_viewport().set_input_as_handled()
 	func _draw() -> void:
+		if key_name=="talk":
+			_draw_talk_button()
+			return
 		var c:=size*.5
 		var r:=minf(size.x,size.y)*.5-2.0
 		if r<3:return
@@ -236,6 +240,21 @@ class RoundAction extends Control:
 			draw_circle(badge_c,10,Color(.025,.023,.02,.87))
 			draw_arc(badge_c,10,0,TAU,24,Color(border,.77),1,true)
 			draw_string(f,badge_c+Vector2(-10,3),badge,HORIZONTAL_ALIGNMENT_CENTER,20,8,Color("#f5e2bb"))
+
+	func _draw_talk_button()->void:
+		# Readable high-contrast only for this contextual action; other controls unchanged.
+		var face:=StyleBoxFlat.new()
+		face.bg_color=Color("#54432c") if held else Color(.055,.045,.032,.94)
+		face.border_color=Color("#fff1c7") if held else Color("#eed29a")
+		face.set_border_width_all(2)
+		face.set_corner_radius_all(11)
+		face.shadow_color=Color(0,0,0,.65)
+		face.shadow_size=3
+		draw_style_box(face,Rect2(Vector2(2,2),size-Vector2(4,4)))
+		var ink:=Color("#fff2d4")
+		_draw_symbol(Vector2(26,size.y*.48),ink)
+		draw_string_outline(ThemeDB.fallback_font,Vector2(43,size.y*.5+6),"TALK",HORIZONTAL_ALIGNMENT_CENTER,int(size.x)-49,16,2,Color(0,0,0,.85))
+		draw_string(ThemeDB.fallback_font,Vector2(43,size.y*.5+6),"TALK",HORIZONTAL_ALIGNMENT_CENTER,int(size.x)-49,16,ink)
 
 	func _line(points:Array,color:Color,w:float=1.6)->void:
 		var p:=PackedVector2Array(points)

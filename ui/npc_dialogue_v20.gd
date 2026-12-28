@@ -6,12 +6,19 @@ signal dismissed
 const INK=Color("#e6dfd1")
 const GOLD=Color("#d9b77e")
 var shade: ColorRect
+var plate: Panel
 var speaker: Label
 var role: Label
 var text: Label
 var buttons: GridContainer
 var choices: Dictionary={}
 var opened:=false
+var close_button:Button
+var touch_pointer:=-1
+var touch_button:Button
+var touch_start:=Vector2.ZERO
+var touch_dragged:=false
+const TOUCH_DRAG_LIMIT:=14.0
 
 func _ready()->void:
  layer=40
@@ -20,7 +27,7 @@ func _ready()->void:
  shade.mouse_filter=Control.MOUSE_FILTER_STOP
  add_child(shade)
  shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
- var plate:=Panel.new()
+ plate=Panel.new()
  plate.name="DialoguePlate"
  shade.add_child(plate)
  plate.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -44,11 +51,12 @@ func _ready()->void:
  role.position=Vector2(54,36)
  role.size=Vector2(676,16)
  var close:=_button("×")
+ close_button=close
  close.name="CloseDialogue"
- close.custom_minimum_size=Vector2(48,36)
+ close.custom_minimum_size=Vector2(48,42)
  plate.add_child(close)
  close.position=Vector2(744,10)
- close.size=Vector2(48,36)
+ close.size=Vector2(48,42)
  close.pressed.connect(func():dismissed.emit())
  var divider:=ColorRect.new()
  divider.color=Color(.60,.46,.30,.56)
@@ -95,7 +103,7 @@ func _button(value:String)->Button:
  var btn:=Button.new()
  btn.text=value
  btn.focus_mode=Control.FOCUS_NONE
- btn.custom_minimum_size=Vector2(362,40)
+ btn.custom_minimum_size=Vector2(362,46)
  btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL
  btn.add_theme_font_size_override("font_size",16)
  btn.add_theme_color_override("font_color",INK)
@@ -106,6 +114,7 @@ func _button(value:String)->Button:
  return btn
 
 func show_dialogue(who:String,subtitle:String,line:String,options:Array)->void:
+ _clear_touch()
  speaker.text=who
  role.text=subtitle.to_upper()
  text.text=line
@@ -123,6 +132,11 @@ func show_dialogue(who:String,subtitle:String,line:String,options:Array)->void:
    if opened and choices.get(id)==btn:
     if id=="leave":dismissed.emit()
     else:choice_selected.emit(id))
+ # Fit all existing story choices in the visible plate; no hidden bottom row.
+ var rows:int=ceili(float(options.size())/float(buttons.columns))
+ var grid_height:float=float(rows)*46.0+float(maxi(0,rows-1))*5.0
+ buttons.size.y=maxf(85.0,grid_height)
+ plate.offset_top=plate.offset_bottom-maxf(237.0,135.0+grid_height+12.0)
  opened=true
  shade.show()
 
@@ -130,6 +144,44 @@ func is_open()->bool:
  return opened
 
 func close_dialogue()->void:
+ _clear_touch()
  opened=false
  choices.clear()
  shade.hide()
+
+# Dialogues accept native screen-touch events directly. They do not depend on
+# Android mouse emulation: one held finger can select only its original button.
+func _clear_touch()->void:
+ touch_pointer=-1
+ touch_button=null
+ touch_dragged=false
+
+func _touch_hit(btn:Button,point:Vector2)->bool:
+ if not is_instance_valid(btn) or btn.disabled or not btn.is_visible_in_tree():return false
+ return Rect2(Vector2.ZERO,btn.size).has_point(btn.get_global_transform_with_canvas().affine_inverse()*point)
+
+func _input(event:InputEvent)->void:
+ if not opened:return
+ if event is InputEventScreenTouch:
+  if event.canceled:
+   if touch_pointer==event.index:_clear_touch()
+  elif event.pressed and touch_pointer==-1:
+   touch_pointer=event.index
+   touch_start=event.position
+   touch_dragged=false
+   if _touch_hit(close_button,event.position):touch_button=close_button
+   else:
+    for btn in choices.values():
+     if _touch_hit(btn,event.position):touch_button=btn;break
+  elif not event.pressed and touch_pointer==event.index:
+   var btn:Button=touch_button
+   var activate:bool=not touch_dragged and touch_start.distance_to(event.position)<=TOUCH_DRAG_LIMIT and _touch_hit(btn,event.position)
+   _clear_touch()
+   if activate:btn.pressed.emit()
+  get_viewport().set_input_as_handled()
+ elif event is InputEventScreenDrag:
+  if event.index==touch_pointer and touch_start.distance_to(event.position)>TOUCH_DRAG_LIMIT:touch_dragged=true
+  get_viewport().set_input_as_handled()
+ elif event is InputEventMouseButton and event.device==InputEvent.DEVICE_ID_EMULATION:
+  # A synthetic mouse event from a touch must never repeat a native choice.
+  get_viewport().set_input_as_handled()

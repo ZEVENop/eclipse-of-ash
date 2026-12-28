@@ -164,14 +164,42 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
     if debt_phase==Debt.FIND_IVO:options.append(["debt_ivo","Ask Ivo about his mother"])
    "upgrade_forge":
     if debt_phase==Debt.VISIT_BRANN:options.append(["debt_brann","Can we recover the names? · Accept iron reinforcement"])
+ # The single knight can ask personal questions as evidence emerges.
+ # These are optional, non-rewarding conversations, not extra grind gates.
+ var talk_label:String="Ask about the kingdom"
+ if simple_knight and guided_start and c.ending.is_empty():
+  var trace:=_name_trace(c,key)
+  if not trace.is_empty():talk_label=str(trace.question)
  var witness:=_witness_for(key)
  if not witness.is_empty() and not witnesses.has(witness) and _eligible(c,key):
   options.append(["story_witness","Record sworn testimony"])
- return {"line":line,"who":who,"role":role,"options":options,"voice":voice}
+ return {"line":line,"who":who,"role":role,"options":options,"voice":voice,"talk_label":talk_label}
+
+func _name_trace(c,key:String)->Dictionary:
+ # The same characters remember different pieces; no name is revealed early.
+ match key:
+  "tavernkeep":
+   if debt_phase==Debt.COMPLETE:return {"question":"Did I leave anyone waiting?","answer":"There were two bowls on the table when you left with the regiment. You always put yours back in the cupboard, even when I told you not to. I remember that much. I wish I could tell you who waited for you."}
+   if c.tavernkeeper:return {"question":"Did you know me before the eclipse?","answer":"You sat by the door once. Your cloak left rain on the floor. I can remember the rain, the empty chair... but not your face. Forgive me."}
+  "riel":
+   if c.beacon:return {"question":"Why does the beacon know me?","answer":"It was lit with a promise, not a name. The moon can erase a person from a ledger. It cannot erase what they chose to do. Follow the promise to the one who broke it."}
+   if c.sigil:return {"question":"Was I meant to die that night?","answer":"Your card was not crossed out. Someone scraped it clean. A death leaves a mark; this was done by a living hand. The seal tells us whose authority allowed it."}
+   if c.riel:return {"question":"What did my card say?","answer":"There is a card with your crest. The ink is hollow where the name should be. I can still see two thumbprints on it. Whoever erased you had to hold the card still."}
+  "gnome":
+   if c.fiend:return {"question":"Did I cross the bridge with you?","answer":"I remember you turning back when the bell rang. Not to save the crown. To carry someone across. I could hear the iron dragging behind you. I am sorry I cannot remember who."}
+  "upgrade_forge":
+   if c.sigil:return {"question":"Who ordered the iron fitted?","answer":"A private warrant came from the palace. It named a soldier only as Number Seven. I kept the blank strip where the name ought to have been. I will not burn it, whatever they threaten."}
+   if debt_phase==Debt.COMPLETE:return {"question":"Whose iron is in my arm?","answer":"That weld is mine. I know the hammer marks as well as my own fingerprints. But I did not fit it to a man, only an empty gauntlet. Someone finished the work after the eclipse."}
+  "king":
+   if c.beacon:return {"question":"Why did you choose my regiment?","answer":"Because you would march when others refused. I thought loyalty made the price bearable. I could not bear to look at the muster-roll after I signed it. Do not mistake my shame for innocence."}
+ return {}
 
 func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
  if not enabled(c):return {}
  var key:=_key(id,merchant)
+ if choice=="talk" and simple_knight and guided_start and c.ending.is_empty():
+  var trace:=_name_trace(c,key)
+  if not trace.is_empty():return {"line":str(trace.answer),"changed":false}
  if choice.begins_with("debt_"):
   if not c.ending.is_empty():return {}
   if choice=="debt_begin" and key=="tavernkeep" and c.tavernkeeper and debt_phase==Debt.INACTIVE and (not guided_start or c.riel):
