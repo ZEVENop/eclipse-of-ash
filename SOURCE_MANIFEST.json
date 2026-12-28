@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C97-Original-Physical-Landing-Foley",
-  "native_regressions": "153/153 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C98-Mature-Obsidian-Keep-Interior",
+  "native_regressions": "154/154 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 26367,
-      "sha256": "008e6d6aadfeab92167303ff3cb9d4ac6169553dd145339dd8bbb2957d18c00e"
+      "size": 27276,
+      "sha256": "5d5ad0f19ce6e2ba73fed34faa1cf895e41d7d6c7c7a07bf15792f9c0c7d3ced"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 149045,
-      "sha256": "bb39d8e38b16094e627ff46eb6a4e032bf819ec6db17faa7c61d57f30ec5a43f"
+      "size": 149221,
+      "sha256": "bfd40922170fcf7566a285163dab5510f9ca6eb0b193e0f23bf24accbb0722b4"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19251,8 +19251,8 @@
       "sha256": "4436bf37e7735de6249926d0622d8b511ba39abe9cb73e90adcf5416bdc681ef"
     },
     "world/obsidian_interior.gd": {
-      "size": 31165,
-      "sha256": "361b3c38b9acfd5f554c690e131d57e8672d0d1d09e34920e243a5af441c6529"
+      "size": 35516,
+      "sha256": "7c8ab6306989620e7b1cb75a8be39fad7ae38282ab0ef1fc1a2a77adf9ea9f50"
     },
     "world/obsidian_interior.gd.uid": {
       "size": 20,
@@ -20369,6 +20369,38 @@
     "tests/story_landing_contact_v149.gd": {
       "size": 6907,
       "sha256": "d8ead08d5f3095ea23f615bd733ce24f88851c74958a2e55d0dd393bb5e3f0d5"
+    },
+    "art/keep_materials_v150/PROVENANCE.md": {
+      "size": 951,
+      "sha256": "3ce41716c58b10cd3369ddee4dffe243b019b383e3cd6085154815e6c447d624"
+    },
+    "art/keep_materials_v150/derive_surfaces.py": {
+      "size": 1215,
+      "sha256": "60d247b3d93afcfa26978b35b8d9400ad77e92da3f482d00fd8982b12d0b0525"
+    },
+    "assets/world/keep_materials_v150/keep_floor_neutral.jpg": {
+      "size": 97732,
+      "sha256": "e8ebaaad4ef5fd60554b114115a177a246924033f8b56990ad4cd79af8011631"
+    },
+    "assets/world/keep_materials_v150/keep_floor_neutral.jpg.import": {
+      "size": 821,
+      "sha256": "31af4869dd9b55ebc49a00f5fc3cf23c2ae7767916e6b2da43f86fbc6d525aa4"
+    },
+    "assets/world/keep_materials_v150/keep_woven_rug.jpg": {
+      "size": 16659,
+      "sha256": "419f2eaaf5fb7f3783cbd38130faf6a782ece41c453d67505858fc82116cd92b"
+    },
+    "assets/world/keep_materials_v150/keep_woven_rug.jpg.import": {
+      "size": 809,
+      "sha256": "9db24f733da26b557ed246e0cbb86819a9444a20289bf57a38918b4972b306a4"
+    },
+    "tests/story_keep_materials_v150.gd": {
+      "size": 8779,
+      "sha256": "ed879abf5dc01de238157d6ddb4e240d279eead796828520977a5840c5a6f2a1"
+    },
+    "world/shaders/keep_flame_v150.gdshader": {
+      "size": 895,
+      "sha256": "97cb6ce8d50ec1841b2a65bf4a33728221b041359366dd88623cc2083d87cc59"
     }
   }
 }

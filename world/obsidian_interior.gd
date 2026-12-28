@@ -39,6 +39,15 @@ var _built:bool=false
 const VISUAL_BATCH=preload("res://world/visual_batch_v22.gd")
 var glass_batches:Array[Dictionary]=[]
 var visual_budget_enabled:bool=true
+var simple_mature_interior:bool=false
+var mature_finish_active:bool=false
+var original_finish:Dictionary={}
+var mature_finish:Dictionary={}
+var original_flame_meshes:Array[Dictionary]=[]
+var mature_flame_mesh:ArrayMesh
+var mature_flame_core:ShaderMaterial
+var mature_flame_outer:ShaderMaterial
+
 
 func build(realm:Node3D) -> void:
 	if _built:return
@@ -169,6 +178,7 @@ func set_visual_budget(on:bool)->void:
 		for f in flame_nodes:f.show()
 
 func _process(dt:float)->void:
+	_update_mature_finish()
 	clock+=dt
 	var camera:=get_viewport().get_camera_3d()
 	var high:bool=is_instance_valid(realm_ref) and realm_ref.quality=="high"
@@ -193,6 +203,74 @@ func _process(dt:float)->void:
 		f.scale.y=0.94+0.08*sin(clock*10.0+float(i)*1.71)
 		f.rotation.z=0.065*sin(clock*5.8+float(i)*0.9)
 	
+
+func set_simple_mature_interior(enabled:bool)->void:
+	simple_mature_interior=enabled
+	_update_mature_finish()
+
+func _update_mature_finish()->void:
+	if not _built or not is_instance_valid(realm_ref):return
+	var desired:bool=simple_mature_interior and realm_ref.quality!="low" and (not realm_ref.mobile_scene or realm_ref.perf_tier<=1 or realm_ref.quality=="high")
+	if desired==mature_finish_active:return
+	if desired and original_finish.is_empty():
+		var ashlar:Texture2D=load("res://assets/world/weathered_ashlar_v113.jpg")
+		var floor_tex:Texture2D=load("res://assets/world/keep_materials_v150/keep_floor_neutral.jpg")
+		var rug_tex:Texture2D=load("res://assets/world/keep_materials_v150/keep_woven_rug.jpg")
+		if ashlar==null or floor_tex==null or rug_tex==null:return
+		mature_finish={
+			"wall":{"albedo_texture":ashlar,"albedo_color":Color(.79,.78,.80),"uv1_scale":Vector3(.77,.72,1.),"roughness":.94},
+			"trim":{"albedo_texture":ashlar,"albedo_color":Color(.95,.86,.70),"uv1_scale":Vector3(.62,.62,1.),"roughness":.9},
+			"dark":{"albedo_texture":ashlar,"albedo_color":Color(.43,.45,.48),"uv1_scale":Vector3(.79,.79,1.),"roughness":.93},
+			"floor":{"albedo_texture":floor_tex,"albedo_color":Color(.80,.82,.85),"uv1_scale":Vector3(.80,.70,1.),"roughness":.89},
+			"rug":{"albedo_texture":rug_tex,"albedo_color":Color(.86,.82,.78),"uv1_scale":Vector3(.65,.48,1.),"roughness":.99},
+			"glass_blue":{"albedo_color":Color(.13,.24,.43),"emission":Color(.10,.19,.37),"emission_energy_multiplier":.40},
+			"glass_violet":{"albedo_color":Color(.26,.13,.36),"emission":Color(.20,.10,.32),"emission_energy_multiplier":.41},
+			"glass_amber":{"albedo_color":Color(.59,.26,.09),"emission":Color(.51,.21,.07),"emission_energy_multiplier":.40}}
+		for key in mature_finish:
+			var m:StandardMaterial3D=mats[key]
+			var old:Dictionary={}
+			for property in mature_finish[key]:old[property]=m.get(property)
+			original_finish[key]=old
+	var source:Dictionary=mature_finish if desired else original_finish
+	for key in source:
+		var m:StandardMaterial3D=mats[key]
+		for property in source[key]:m.set(property,source[key][property])
+	_update_mature_flames(desired)
+	mature_finish_active=desired
+
+func _build_mature_flame_mesh()->ArrayMesh:
+	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const HEIGHTS:=[-.25,-.18,-.07,.06,.18,.25]
+	const RADII:=[.055,.115,.14,.095,.050,.006]
+	const BENDS:=[0.,-.015,.008,.027,.05,.08]
+	for j in range(5):
+		for i in range(8):
+			for corner in [Vector2i(i,j),Vector2i(i+1,j),Vector2i(i+1,j+1),Vector2i(i,j),Vector2i(i+1,j+1),Vector2i(i,j+1)]:
+				var phase:=TAU*float(corner.x)/8.
+				var ring:int=corner.y
+				var r:float=RADII[ring]*(1.+.12*sin(phase*3.+float(ring)*.8))
+				st.set_uv(Vector2(float(corner.x)/8.,float(ring)/5.))
+				st.add_vertex(Vector3(BENDS[ring]+r*cos(phase),HEIGHTS[ring],r*sin(phase)))
+	return st.commit()
+
+func _update_mature_flames(enabled:bool)->void:
+	if enabled and original_flame_meshes.is_empty():
+		mature_flame_mesh=_build_mature_flame_mesh()
+		var shader:Shader=load("res://world/shaders/keep_flame_v150.gdshader")
+		mature_flame_core=ShaderMaterial.new();mature_flame_core.shader=shader;mature_flame_core.set_shader_parameter("core_layer",true)
+		mature_flame_outer=ShaderMaterial.new();mature_flame_outer.shader=shader
+		for node in flame_nodes:
+			for child in node.get_children():
+				var mi:=child as MeshInstance3D
+				if mi==null or not mi.mesh is CylinderMesh:continue
+				var old:=mi.mesh as CylinderMesh
+				original_flame_meshes.append({"node":mi,"mesh":old,"mat":mi.material_override,"scale":mi.scale,"trial_scale":Vector3(old.bottom_radius/.16,old.height/.5,old.bottom_radius/.16),"core":mi.material_override==mats["fire_core"]})
+	for rec in original_flame_meshes:
+		var mi:MeshInstance3D=rec.node
+		if not is_instance_valid(mi):continue
+		mi.mesh=mature_flame_mesh if enabled else rec.mesh
+		mi.material_override=(mature_flame_core if rec.core else mature_flame_outer) if enabled else rec.mat
+		mi.scale=rec.trial_scale if enabled else rec.scale
 
 func _material(key:String,texture:String,color:Color,rough:float=0.84,metal:float=0.0)->StandardMaterial3D:
 	var m:=StandardMaterial3D.new()
