@@ -1,0 +1,36 @@
+Original Blender-only geometry and procedural original color/normal maps; no third-party assets. Derived same three positions and silhouette envelope from user project mushroom.glb via actual connected component bounds. 2 mesh surfaces, detailed rolled rim, radial gills, curved stems. Candidate art ONLY, not in actual game. Use ONLY seven existing giant clusters or existing local high-detail LOD near viewer, retain original lower LOD and static batching, no collider/path/sky changes. Actual Cycles model renders inspected. No AAA or handset claim.
+[
+  {
+    "name": "mushroom__MushroomStemMesh",
+    "triangles": 2004,
+    "bounds": [
+      [
+        -0.6785200238227844,
+        -0.007148014381527901,
+        -0.5136752128601074
+      ],
+      [
+        0.7508199214935303,
+        0.7510054707527161,
+        0.5490562915802002
+      ]
+    ]
+  },
+  {
+    "name": "mushroom__MushroomCapMesh",
+    "triangles": 2760,
+    "bounds": [
+      [
+        -0.6833248734474182,
+        0.3952111601829529,
+        -0.5185281038284302
+      ],
+      [
+        0.7563298344612122,
+        1.090999960899353,
+        0.5546764135360718
+      ]
+    ]
+  }
+]
+Game integration C89: original seven Mossvale giant root placements and fourteen original surface transforms retained; twenty original small surface transforms inside mixed groups remain untouched. Four extra mixed local batches only while Simple medium/high active; Low, high mobile pressure and legacy restore original exact mesh and transforms. Original terrain, obstacle grid, paths, demon sky unchanged. Actual native/GL 11/11 and identical fixture before/after/day/night close under-cap reviewed. No handset FPS proof.

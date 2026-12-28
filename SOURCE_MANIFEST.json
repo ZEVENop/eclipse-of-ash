@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C88-Woodland-Daylight",
-  "native_regressions": "144/144 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C89-Mature-Mossvale",
+  "native_regressions": "145/145 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 21412,
-      "sha256": "7190339aa98b628dc7d7396af8e5781b10d83f2d8083a1b785d36cc3c48f857f"
+      "size": 21964,
+      "sha256": "67e8800c50a9403458ade24601254eb65670109a3a06a0458155d24b1d14ee52"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 146500,
-      "sha256": "3dc98878eb6e6db14eb9408fae8cc97d52130e87b7559dacc5269db512ca458a"
+      "size": 146660,
+      "sha256": "6f8776a3d06ad4ecd37bb1a8bc19b456e0b1506012d73a52e694822429a8ed3c"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "sha256": "ea32a5c68efcfccff64d72a9baccf64d0d268e23e98bb8d0dcfeff647b246257",
-      "size": 94592
+      "size": 96047,
+      "sha256": "311f121132f13b602b931693bba738d5bcadf9508e293d1c2cad205ffc6fa690"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -20101,6 +20101,66 @@
     "tests/story_woodland_floor_v140.gd": {
       "size": 4590,
       "sha256": "fe5102b3322c1595551144b7eb8a1904862336fc5a0d15784dbffc6698af83d7"
+    },
+    "assets/world/mossvale_mature/mature_mushroom.glb.import": {
+      "size": 920,
+      "sha256": "7eac301e298392b66e94c20d768d6fd151502d6247d4d5447866778457bf2e87"
+    },
+    "assets/world/mossvale_mature/mature_mushroom_mature_cap_color.jpg": {
+      "size": 201256,
+      "sha256": "6c53a8a44f6f80206984f4c6165a1f1322a01afb906d5bea676746f0e9267d08"
+    },
+    "assets/world/mossvale_mature/mature_mushroom.glb": {
+      "size": 1283568,
+      "sha256": "b08e4c638434080c19de4923076bcf9496bc1572963359b7a42811a8e650f84a"
+    },
+    "assets/world/mossvale_mature/mature_mushroom_mature_cap_color.jpg.import": {
+      "size": 924,
+      "sha256": "46152efbb91b09a67174181776d79e8b9aaa96ec46f5fac2cab886a7fa1d7ebf"
+    },
+    "assets/world/mossvale_mature/mature_mushroom_mature_stem_color.jpg.import": {
+      "size": 928,
+      "sha256": "3f751466f8d1a93d34104ef39d73ab1b311f067780351f66b4b9bec2a4146ece"
+    },
+    "assets/world/mossvale_mature/mature_mushroom_mature_stem_color.jpg": {
+      "size": 225683,
+      "sha256": "8dd98d3aec0562ebe82dd6fc5ba03cb819182af83bdfa98095214b7c9a1c90a7"
+    },
+    "assets/world/mossvale_mature/mature_mushroom_mature_stem_normal.jpg": {
+      "size": 371471,
+      "sha256": "7f9687eb888c2768e65bf4bf1428de289946a1feacb0f4411db4ca9dbc4cf81d"
+    },
+    "assets/world/mossvale_mature/mature_mushroom_mature_stem_normal.jpg.import": {
+      "size": 931,
+      "sha256": "8e03a2d7fe37255e7b3727a4942f3be12346f624bc295a3157d431a384119ef3"
+    },
+    "assets/world/mossvale_mature/mature_mushroom_mature_cap_normal.jpg.import": {
+      "size": 928,
+      "sha256": "3c3455310eb5862dab0e62719e250e47fd428b5b779fc8e268b3a43ede56d912"
+    },
+    "assets/world/mossvale_mature/mature_mushroom_mature_cap_normal.jpg": {
+      "size": 334406,
+      "sha256": "76f1efb8d4dbaedc1661421c8d22a3b04a3eb93fe3bc4f6072dda08cc8a0c77c"
+    },
+    "art/mossvale_mature_v141/PROVENANCE.txt": {
+      "size": 1676,
+      "sha256": "d5e8b48e3acf2ebc381d1ca193c1ada42fa14af1777e03aaccb9b925e1f18a36"
+    },
+    "art/mossvale_mature_v141/make_textures.py": {
+      "size": 2245,
+      "sha256": "be3e409fb30eb2b97fb980a13bffa34b8b7453256cadcc1574e9fb4be6fa0dde"
+    },
+    "art/mossvale_mature_v141/build_mature_mushroom.py": {
+      "size": 4922,
+      "sha256": "46c93d4086b23ef52e62bf3f4e396e51a5902ad6c9cf44fbe0cd0bb01368adbb"
+    },
+    "world/mossvale_giant_detail_v141.gd": {
+      "size": 4402,
+      "sha256": "a47aac460f56a5e3d0695f10e1152d0c60f92bb1d33cb045f6afad95e983f2d9"
+    },
+    "tests/story_mossvale_mature_v141.gd": {
+      "size": 6674,
+      "sha256": "8904e2d72bc07ce947a5ba6dddb1ddd3e9902e14c775b6db72396d3d71fee896"
     }
   }
 }

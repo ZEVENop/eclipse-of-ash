@@ -60,6 +60,8 @@ var road_visual_rows: Array[Node3D] = []
 var road_visual_stats: Dictionary = {}
 var scenery_batch_stats: Dictionary = {}
 var scenery_batches: Array[Dictionary] = []
+var mossvale_giant_records:Array[Dictionary]=[]
+var mossvale_giant_detail:RefCounted
 var face_tree_draw_batches: Node3D
 var terrain_mesh: MeshInstance3D
 var terrain_fill: Node3D
@@ -1335,7 +1337,8 @@ func build() -> void :
 	for i in range(7):
 		var z: float = -85.0 - i * 3.8
 		var side: float = -1 if i % 2 == 0 else 1
-		land_model("mushroom", path_x(z) + side * 8, z, 2.6 + i % 3 * 0.75, i * 0.7)
+		var giant:=land_model("mushroom", path_x(z) + side * 8, z, 2.6 + i % 3 * 0.75, i * 0.7)
+		if is_instance_valid(giant):giant.set_meta("mossvale_giant",true)
 
 	for i in range(56):
 		var z: = rng.randf_range(-106, 4)
@@ -1481,9 +1484,11 @@ func _cull_nearby(camera_pos: Vector3) -> void :
 
 
 	if is_instance_valid(central_footings):central_footings.update_visibility(camera_pos,draw)
+	if mossvale_giant_detail!=null:mossvale_giant_detail.tick()
 	for group in scenery_batches:
 		var n: MultiMeshInstance3D = group.node
 		var shown: bool = absf(n.position.z - camera_pos.z) < draw + 16.0 and absf(n.position.x - camera_pos.x) < draw + 42.0
+		if group.get("mossvale_detail_only",false):shown=shown and mossvale_giant_detail!=null and mossvale_giant_detail.active
 		if n.visible != shown: n.visible = shown
 		var shadow_mode: int = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if mobile_scene and quality != "high" and bool(group.small) else int(group.shadow)
 		if n.cast_shadow != shadow_mode: n.cast_shadow = shadow_mode
@@ -1721,6 +1726,12 @@ func batch_road_visuals() -> void :
 	road_visual_stats = {"rows": source_rows, "batched_rows": removable.size(), "original_meshes": source_meshes, "instances": instances, "batch_calls": groups.size()}
 	print("ROAD_BATCH ", road_visual_stats)
 
+func set_simple_mossvale(enabled:bool)->void:
+	if enabled and mossvale_giant_detail==null:
+		mossvale_giant_detail=load("res://world/mossvale_giant_detail_v141.gd").new()
+		mossvale_giant_detail.setup(self)
+	if mossvale_giant_detail!=null:mossvale_giant_detail.set_requested(enabled)
+
 func batch_static_scenery() -> void :
 
 
@@ -1747,12 +1758,17 @@ func batch_static_scenery() -> void :
 				if not mat is StandardMaterial3D or mat.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED: safe = false;break
 				materials.append(mat);key += ":%d" % mat.get_instance_id()
 			if not safe or materials.is_empty(): continue
-			if not groups.has(key): groups[key] = {"mesh": mi.mesh, "mats": materials, "origin": origin, "shadow": mi.cast_shadow, "layers": mi.layers, "small": file in ["mushroom.glb", "foliage.glb"], "nodes": [], "transforms": []}
+			if not groups.has(key): groups[key] = {"mesh": mi.mesh, "mats": materials, "origin": origin, "shadow": mi.cast_shadow, "layers": mi.layers, "small": file in ["mushroom.glb", "foliage.glb"], "nodes": [], "transforms": [], "giant_flags": [], "fungus_kind": "cap" if str(mi.name).to_lower().contains("cap") else "stem"}
 			var t: Transform3D = inverse * mi.global_transform;t.origin -= origin
 			groups[key].nodes.append(mi);groups[key].transforms.append(t)
+			groups[key].giant_flags.append(file=="mushroom.glb" and n.get_meta("mossvale_giant",false))
 	var originals: = 0; var calls_saved: = 0
 	for info in groups.values():
-		if info.nodes.size() < 2: continue
+		if info.nodes.size() < 2:
+			if info.giant_flags.has(true):
+				var single:MeshInstance3D=info.nodes[0]
+				mossvale_giant_records.append({"single":single,"kind":info.fungus_kind,"old_mesh":single.mesh,"old_override":single.get_surface_override_material(0)})
+			continue
 		var copy: Mesh = info.mesh.duplicate() as Mesh
 		for i in range(info.mats.size()): copy.surface_set_material(i, info.mats[i])
 		var multi: = MultiMesh.new();multi.transform_format = MultiMesh.TRANSFORM_3D;multi.mesh = copy;multi.instance_count = info.transforms.size()
@@ -1761,6 +1777,13 @@ func batch_static_scenery() -> void :
 		add_child(vis);vis.position = info.origin
 		for n in info.nodes: n.hide()
 		scenery_batches.append({"node": vis, "small": info.small, "shadow": info.shadow})
+		if info.giant_flags.has(true):
+			var giants:Array=[];var little:Array=[]
+			for i in range(info.transforms.size()):
+				if info.giant_flags[i]:giants.append(info.transforms[i])
+				else:little.append(info.transforms[i])
+			mossvale_giant_records.append({"node":vis,"kind":info.fungus_kind,"old_mesh":copy,"all":info.transforms.duplicate(),"small":little,"giant":giants,"shadow":info.shadow})
+
 		originals += info.nodes.size();calls_saved += (info.nodes.size() - 1) * info.mats.size()
 	scenery_batch_stats = {"original_mesh_instances": originals, "batches": scenery_batches.size(), "surface_submissions_saved": calls_saved}
 
