@@ -641,6 +641,14 @@ func _sync_control_visibility()->void:
 		action_buttons["power_menu"].set_selected(power_open)
 		action_buttons["power_menu"].queue_redraw()
 
+func set_sword_ready(fallen:bool,stowed:bool)->void:
+	if not action_buttons.has("sheathe"):return
+	var button:Control=action_buttons["sheathe"]
+	var value:String="DRAW" if fallen and stowed else "STOW"
+	if button.caption!=value:
+		button.caption=value
+		button.queue_redraw()
+
 func set_resting(value: bool) -> void :
 	if rest_context==value:return
 	rest_context=value

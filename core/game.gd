@@ -751,7 +751,14 @@ func action(n: String) -> void :
 		"view":
 			first_person = not first_person
 		"sheathe":
+			if hero.fallen_ready_visual and (battle.melee_phase()>=0.0 or hero.attack>0.0):
+				message="Finish the swing before stowing.";message_timer=1.5;return
 			hero.sword_sheathed = not hero.sword_sheathed
+			if hero.fallen_ready_visual:
+				hero._update_weapon_visibility(riding)
+				ui.set_sword_ready(hero.fallen_ready_visual,hero.sword_sheathed)
+				message="Sword stowed" if hero.sword_sheathed else "Sword ready"
+				message_timer=1.5
 			sound.cue("parry", hero.position, -12)
 		"sound": sound.toggle()
 		"talk": _interact()
@@ -1295,6 +1302,7 @@ func _physics_process(dt: float) -> void :
 	if battle.curse_time > 0.0 and hint.is_empty(): hint = "CURSED · Riel can cleanse the shadow"
 	if battle.feedback_time > 0: hint = battle.feedback
 	if message_timer > 0: hint = message
+	ui.set_sword_ready(hero.fallen_ready_visual,hero.sword_sheathed)
 	ui.refresh(campaign, battle, hint)
 	if is_instance_valid(realm.day_night): ui.set_world_clock(realm.day_night.get_hour(), realm.day_night.get_phase_name())
 	if ui.has_method("set_progress_level"): ui.set_progress_level(battle.player_level, battle.experience, battle.party_capacity())
@@ -2700,6 +2708,7 @@ func _select_class(n: String) -> void :
 	if rebuild_party:companions.summon(3,true)
 	_make_view_weapon()
 	if ui.has_method("set_class"): ui.set_class(n)
+	ui.set_sword_ready(hero.fallen_ready_visual,hero.sword_sheathed)
 	if mode == "play":
 		message = "Class: " + str(profile.name)
 		message_timer = 2

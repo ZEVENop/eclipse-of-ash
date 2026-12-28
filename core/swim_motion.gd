@@ -90,7 +90,7 @@ func begin(a:Node3D)->void:
  actor.sword_sheathed=true
  actor.attack=0.0
  actor._update_weapon_visibility(false)
- for label in ["ThickTatteredCloak","CampfireFoldedCloak","Sword","SheathedSword"]:
+ for label in ["ThickTatteredCloak","CampfireFoldedCloak","Sword","SheathedSword","EmptyScabbard"]:
   var cape:=visual.find_child(label,true,false) as Node3D
   if is_instance_valid(cape):
    old_capes[cape]=cape.visible

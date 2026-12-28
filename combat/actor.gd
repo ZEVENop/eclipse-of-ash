@@ -26,9 +26,16 @@ var pivots: Dictionary = {}
 var base: Dictionary = {}
 var phase: = 0.0
 var sword_sheathed: = false
+# Guided Fallen Knight only: actual drawn/ready presentation, no change to
+# melee hit timing, physics, the original skin, or other classes.
+var fallen_ready_visual:=false
+var empty_scabbard:MeshInstance3D
 var seated_wardrobe: = false
 func configure(model_path: String, type: String, hp: float, p: Vector3, s: float = 1.0) -> void :
 	kind = type
+	fallen_ready_visual=kind=="hero" and model_path.ends_with("/fallen_knight.glb")
+	empty_scabbard=null
+	if fallen_ready_visual:sword_sheathed=true
 	if ranged_motion!=null:ranged_motion.dispose()
 	weighted_melee=null;ranged_motion=null;knight_mantle=null
 	health = hp
@@ -67,6 +74,9 @@ func configure(model_path: String, type: String, hp: float, p: Vector3, s: float
 			if not knight_mantle.bind(visual):knight_mantle=null
 		_update_weapon_visibility(false)
 		_apply_appearance(original_path, witch_variant)
+		if fallen_ready_visual:
+			_install_empty_scabbard()
+			_update_weapon_visibility(false)
 		if kind=="hero" and (pivots.has("Sword") or visual.find_child("StoneforgeWarhammer",true,false)!=null):
 			weighted_melee=preload("res://combat/weighted_melee_v22.gd").new()
 			if not weighted_melee.setup(self):weighted_melee=null
@@ -90,7 +100,10 @@ func anim(t: float, moving: bool, speed: float = 1.0, mounted: bool = false, gro
 			rig.trigger("attack")
 		else:
 			if using_mount_pose: rig.release_action()
-			rig.locomotion((ground_speed if ground_speed >= 0 else (2.0 * speed if moving else 0.0)), 1.85, 5.5)
+			var motion_speed:float=ground_speed if ground_speed>=0. else (2.0*speed if moving else 0.)
+			if fallen_ready_visual and not sword_sheathed and motion_speed<.08 and rig.current_state!="guard" and rig.has("ready") and not rig.action_locked:
+				rig.play_state("ready",0.0,.18)
+			else:rig.locomotion(motion_speed,1.85,5.5)
 		if kind in ["witch", "warlock", "vespera"] and has_meta("broom"):
 			BroomPose.apply(self, rig.action_locked and rig.current_state == "spell")
 		using_mount_pose = mounted
@@ -151,17 +164,60 @@ func has_skeleton() -> bool:
 	return rig != null and rig.is_skeletal()
 
 
+# Original sheath mesh has two disconnected leather components and ten
+# brass components. The lower 36 body triangles and 66 band triangles are
+# the actual scabbard; the upper detached handle/pommel/guard are the
+# stowed sword. Reuse the exact original vertices, weights, UVs and maps,
+# filtering only indices in a separate visual for the drawn state.
+func _install_empty_scabbard()->void:
+	var source:=pivots.get("SheathedSword") as MeshInstance3D
+	if not is_instance_valid(source) or not is_instance_valid(source.mesh) or source.mesh.get_surface_count()!=4:return
+	const CENTER:=Vector3(.00153296,.00232634,.01371855)
+	const AXIS:=Vector3(.5102458,-.09417661,.85485667)
+	const LIMIT:=.00065
+	var subset:=ArrayMesh.new()
+	for i in range(2):
+		var arrays:Array=source.mesh.surface_get_arrays(i)
+		var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+		var original:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+		var kept:=PackedInt32Array()
+		for j in range(0,original.size(),3):
+			if (vertices[original[j]]-CENTER).dot(AXIS)<LIMIT and (vertices[original[j+1]]-CENTER).dot(AXIS)<LIMIT and (vertices[original[j+2]]-CENTER).dot(AXIS)<LIMIT:
+				kept.append(original[j]);kept.append(original[j+1]);kept.append(original[j+2])
+		if kept.size()!=([108,198][i]):return
+		arrays[Mesh.ARRAY_INDEX]=kept
+		subset.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		subset.surface_set_material(i,source.mesh.surface_get_material(i))
+	empty_scabbard=MeshInstance3D.new()
+	empty_scabbard.name="EmptyScabbard"
+	empty_scabbard.mesh=subset
+	empty_scabbard.transform=source.transform
+	empty_scabbard.skin=source.skin
+	empty_scabbard.skeleton=source.skeleton
+	empty_scabbard.cast_shadow=source.cast_shadow
+	empty_scabbard.layers=source.layers
+	empty_scabbard.gi_mode=source.gi_mode
+	for i in range(2):
+		empty_scabbard.set_surface_override_material(i,source.get_surface_override_material(i))
+	source.get_parent().add_child(empty_scabbard)
+	empty_scabbard.hide()
+
 func _update_weapon_visibility(mounted: bool) -> void :
 	if not pivots.has("SheathedSword") or not pivots.has("Sword"): return
 	var drawn: Node3D = pivots["Sword"]
 	var stowed: Node3D = pivots["SheathedSword"]
 	if mounted and is_instance_valid(mounted_driver) and mounted_driver.active:
-		drawn.hide();stowed.hide();return
+		drawn.hide();stowed.hide()
+		if is_instance_valid(empty_scabbard):empty_scabbard.hide()
+		return
 	if seated_wardrobe:
-		drawn.hide();stowed.hide();return
+		drawn.hide();stowed.hide()
+		if is_instance_valid(empty_scabbard):empty_scabbard.hide()
+		return
 	var attack_active: bool = attack > 0.0 or (rig != null and rig.is_skeletal() and rig.action_locked and (rig.current_state in ["attack", "heavy", "mounted_attack"] or rig.current_state.begins_with("melee_")))
-	stowed.visible = not attack_active or sword_sheathed
-	drawn.visible = not stowed.visible
+	stowed.visible=sword_sheathed if fallen_ready_visual else (not attack_active or sword_sheathed)
+	drawn.visible=not stowed.visible
+	if is_instance_valid(empty_scabbard):empty_scabbard.visible=drawn.visible
 
 func set_seated_wardrobe(seated: bool) -> void :
 	seated_wardrobe = seated

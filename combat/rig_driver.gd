@@ -27,7 +27,7 @@ const ALIASES: Dictionary = {
     "mount": ["mounted_idle", "mounted_loop", "horse_riding", "riding_loop", "ride", "driving_loop", "sitting_idle_loop", "sit_chair_idle"],
     "rest": ["campfire_rest", "sit_floor_idle", "idle_eating", "sit_chair_idle", "idle"]
 }
-const LOOPS: PackedStringArray = ["idle", "walk", "run", "guard", "talk", "rest", "mount", "fly"]
+const LOOPS: PackedStringArray = ["idle", "walk", "run", "guard", "talk", "rest", "mount", "fly", "ready"]
 var player: AnimationPlayer
 var skeleton: Skeleton3D
 var root: Node
@@ -99,6 +99,9 @@ func bind(model: Node, actor_role: String = "humanoid") -> RigDriver:
         var resolved := _resolve(ALIASES[state])
         if not resolved.is_empty():
             clips[state] = StringName(resolved)
+    if role=="humanoid" and model_file=="fallen_knight.glb":
+        var ready:=_resolve(["idle_sword","sword_idle"])
+        if not ready.is_empty():clips["ready"]=StringName(ready)
     if role == "humanoid" and clips.has("mount"):
         _install_mounted_clips()
     if role == "dragon":

@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C75-Original-Ending-NPC-Epilogues",
-  "native_regressions": "131/131 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C76-Fallen-Weapon-Ready-Visual",
+  "native_regressions": "132/132 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 15356,
-      "sha256": "9b386db9093b36c9e46bc81904181b57b6305640b4bf4ea3fe66bd6010e39b70"
+      "size": 15881,
+      "sha256": "9c375efc178e40bfaba55ddc13b62cc32bad91251a807a6390f2861ca0464ba4"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16931,8 +16931,8 @@
       "sha256": "b7091acc2e8e14f31e54bb245bac3e93af8d3ad33242b8cf7d91d6b54eeca9bb"
     },
     "combat/actor.gd": {
-      "size": 11914,
-      "sha256": "40ca1a8044a196050961f35e1635641753665b748878f72a9e67f267f64226c4"
+      "size": 14779,
+      "sha256": "3752c162c5e063f65fb1cd3f614bd7eba76be5068f982235869b1372ba21bb38"
     },
     "combat/actor.gd.uid": {
       "size": 19,
@@ -16979,8 +16979,8 @@
       "sha256": "0e81eece7deb0c98ee874ba1800682395ac6a0c132279cdb2f895d694322b00d"
     },
     "combat/rig_driver.gd": {
-      "size": 42712,
-      "sha256": "b586e6d25c3c1b11a4b3c5d4bc8f7b4b68f5eb00bd9a9bd65e973b6bca950719"
+      "size": 42904,
+      "sha256": "b8e5744c7f924d15c60f03fe69fe7c70ac7ddf57bcdead8b2a74c0dc4517d3c7"
     },
     "combat/rig_driver.gd.uid": {
       "size": 20,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 139530,
-      "sha256": "4e4cf4ce1b3eb97834a63c59f7db23e6a1b6565d67c1c3172f65c7c50792f322"
+      "size": 140052,
+      "sha256": "73e86d77b6d1aeba6d145b81052a538e8364578abd7b7c18508ec0935609069d"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -17039,8 +17039,8 @@
       "sha256": "9c648a103bd4df32137e79e126a9a42a85dc9982da93bbe5acfff261e92d1506"
     },
     "core/swim_motion.gd": {
-      "size": 10275,
-      "sha256": "a58d6dcd7ffdd85cbb7084c8f5225fbcad811002c7615484ccbe3c18da2a81c1"
+      "size": 10291,
+      "sha256": "7a71175f3a9395408e55bdeb79c9ec6be96d4bcbc9e35b9372bb04027763d4a6"
     },
     "cutscenes/eclipse_intro.gd": {
       "size": 5758,
@@ -18915,8 +18915,8 @@
       "sha256": "92cc8a8985893cf1435cad9ea688934574a91117b082f828baf91d11a171d3a9"
     },
     "ui/hud.gd": {
-      "size": 69621,
-      "sha256": "e20067f0e27ccbff451f4d7e4c85cf70b0d15bd289f99a90b1f249e0358601a1"
+      "size": 69898,
+      "sha256": "e2bf93b91545388f65bb1eb02a3d9528e9ee805fbb38c128102e9ddd286ad90c"
     },
     "ui/hud.gd.uid": {
       "size": 20,
@@ -19753,6 +19753,10 @@
     "tests/story_epilogue_dialogue_v127.gd": {
       "size": 5949,
       "sha256": "3807b9f98247f54554e0f9b4640ff483a150e8af6b2a743318d0b7e90ece1985"
+    },
+    "tests/story_fallen_weapon_ready_v128.gd": {
+      "size": 6310,
+      "sha256": "ba4ef173f1f5957afda06bc3605b68f246dda73e36955793c614ee0335ad6c9e"
     }
   }
 }
