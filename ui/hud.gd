@@ -105,6 +105,7 @@ var aimed: = false
 var ending_title: Label
 var ending_body: Label
 var ending_covenant_button:Button
+var ending_witness_button:Button
 var ending_explore_button:Button
 var ending_return_button:Button
 var quality_label: Label
@@ -700,6 +701,8 @@ func make_ending() -> void :
 	button(ending_view,"CLAIM THE IRON THRONE",Vector2(316,333),Vector2(328,43),func():ending.emit("throne"),.5,.5)
 	ending_covenant_button=button(ending_view,"RETURN THE STOLEN NAMES",Vector2(316,384),Vector2(328,43),func():ending.emit("covenant"),.5,.5)
 	ending_covenant_button.hide()
+	ending_witness_button=button(ending_view,"SEEK THREE WITNESSES",Vector2(316,384),Vector2(328,43),func():ending.emit("witnesses"),.5,.5)
+	ending_witness_button.hide()
 	ending_explore_button=button(ending_view,"KEEP EXPLORING",Vector2(316,465),Vector2(328,43),func():ending.emit("return"),.5,.5)
 	ending_return_button=button(ending_view,"RETURN TO TITLE",Vector2(316,465),Vector2(328,43),func():get_tree().reload_current_scene(),.5,.5)
 
@@ -979,17 +982,17 @@ func toggle_pause() -> void :
 	if modal == "settings": close_overlay()
 	else: open_overlay("settings")
 
-func set_story_journal(enabled:bool,objective:String,lore:String,witness_count:int,oath:String)->void:
+func set_story_journal(enabled:bool,objective:String,lore:String,witness_count:int,oath:String,witness_goal:int=5)->void:
 	if not is_instance_valid(story_journal_panel):return
 	story_journal_panel.visible=enabled
 	if not enabled:return
-	var state:Dictionary={"goal":objective,"lore":lore,"witnesses":witness_count,"oath":oath}
+	var state:Dictionary={"goal":objective,"lore":lore,"witnesses":witness_count,"oath":oath,"witness_goal":witness_goal}
 	if state==story_journal_state:return
 	story_journal_state=state
 	story_journal_objective.text=objective
 	story_journal_lore.text=lore if not lore.is_empty() else "Your story remains in your hands."
 	var vow:String="Unsworn" if oath.is_empty() else ("Protect the living" if oath=="protect" else "Expose the crown")
-	story_journal_witnesses.text="Testimonies %d/5\nOath: %s"%[witness_count,vow]
+	story_journal_witnesses.text="Testimonies %d/%d\nOath: %s"%[mini(witness_count,witness_goal),witness_goal,vow]
 
 func open_overlay(kind: String) -> void :
 	if mode != "menu" and mode != "play": return
@@ -1056,6 +1059,7 @@ func finish(dead: bool, choice: String = "",story_text:Dictionary={}) -> void :
 	for n in ending_view.get_children():
 		if n is Button and n.text!="RETURN TO TITLE":n.visible=not dead and choice.is_empty()
 	if is_instance_valid(ending_covenant_button):ending_covenant_button.visible=not dead and choice.is_empty() and bool(story_text.get("covenant",false))
+	if is_instance_valid(ending_witness_button):ending_witness_button.visible=not dead and choice.is_empty() and bool(story_text.get("seek_witnesses",false)) and not bool(story_text.get("covenant",false))
 	if is_instance_valid(ending_explore_button):ending_explore_button.visible=not dead and choice.is_empty()
 	if is_instance_valid(ending_return_button):ending_return_button.visible=dead or not choice.is_empty()
 

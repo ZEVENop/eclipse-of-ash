@@ -524,7 +524,20 @@ func _begin_nameless_awakening()->void:
 	last_nav_update=.19
 func choose_ending(ch: String) -> void :
 	if mode!="ending":return
+	if ch=="witnesses" and campaign.story.witness_offer(campaign):
+		campaign.story.witness_journey=true
+		mode="play"
+		ui.switch("play")
+		last_nav_update=.19
+		_save_checkpoint()
+		message="LIVING TESTIMONY · Follow the road to the sworn voices."
+		message_timer=4.0
+		return
 	if ch=="return" and campaign.ending.is_empty() and campaign.all_lords_defeated():
+		if campaign.story.witness_journey:
+			campaign.story.witness_journey=false
+			_save_checkpoint()
+			last_nav_update=.19
 		mode="play"
 		ui.switch("play")
 		message="The beacon awaits your oath. Seek sworn witnesses, or return to choose."
@@ -896,7 +909,7 @@ func _physics_process(dt: float) -> void :
 			NPCPresentation.tick_dialogue(npc_focused_actor,sound.dialogue_mouth_amount() if speaking else 0.0,dt,speaking)
 		if ui.modal == "map" and ui.full_map.has_method("set_hostiles"):
 			ui.full_map.set_hostiles(battle.enemies if not campaign.chill else [])
-			ui.set_story_journal(campaign.story.guided_start and not campaign.chill and not campaign.survival,campaign.goal(),campaign.quest_lore(),campaign.story.witness_count(),campaign.story.oath)
+			ui.set_story_journal(campaign.story.guided_start and not campaign.chill and not campaign.survival,campaign.goal(),campaign.quest_lore(),campaign.story.witness_count(),campaign.story.oath,3 if campaign.story.simple_knight and campaign.story.guided_start and campaign.quest_id()=="final" else 5)
 		return
 	if is_instance_valid(creator_editor) and creator_editor.flying:
 		creator_editor.flight_tick(dt)
@@ -1201,6 +1214,10 @@ func _physics_process(dt: float) -> void :
 		if not debt_target.is_empty():
 			goal_pos=debt_target.position
 			local_story_pin=debt_target.get("local",Vector3.INF)
+		var testimony_target:Dictionary=_witness_navigation()
+		if not testimony_target.is_empty():
+			goal_pos=testimony_target.position
+			local_story_pin=testimony_target.get("local",Vector3.INF)
 		if campaign.story.awakening_stage==1:
 			goal_pos=hero.position;local_story_pin=Vector3.INF
 		if is_instance_valid(survival) and survival.active:
@@ -2246,6 +2263,17 @@ func _debt_navigation()->Dictionary:
 					if str(pin.id)==pin_id:result["local"]=pin.position;break
 			return result
 	return {}
+
+func _witness_navigation()->Dictionary:
+	var witness:String=campaign.story.witness_target(campaign)
+	if witness.is_empty():return {}
+	if _in_demon_realm():return {"position":demon_realm.return_point()}
+	var room:String="blacksmith" if witness=="upgrade_forge" else "tavern"
+	var result:Dictionary={"position":interiors.exit_spawn(room)}
+	if interior_kind==room:
+		for pin in interiors.interaction_pins(room):
+			if str(pin.id)==witness:result["local"]=pin.position;break
+	return result
 
 func _interact() -> void :
 	if ui.overlay_open() or (is_instance_valid(npc_dialogue) and npc_dialogue.is_open()): return

@@ -9,6 +9,8 @@ var guided_start:bool=false
 var simple_knight:bool=false
 # 0 = previous save/legacy (no new awakening), 1 = awakening at fire, 2 = stood up.
 var awakening_stage:int=0
+# Optional final chapter detour; never changes the required story or world.
+var witness_journey:bool=false
 const OATHS:Array[String]=["protect","expose"]
 const WITNESSES:Dictionary={
  "keeper":"Mara · the burned muster-roll",
@@ -30,9 +32,10 @@ func reset()->void:
  guided_start=false
  simple_knight=false
  awakening_stage=0
+ witness_journey=false
 
 func save_state()->Dictionary:
- return {"version":VERSION,"oath":oath,"witnesses":witnesses.duplicate(true),"debt_phase":debt_phase,"guided_start":guided_start,"simple_knight":simple_knight,"awakening_stage":awakening_stage}
+ return {"version":VERSION,"oath":oath,"witnesses":witnesses.duplicate(true),"debt_phase":debt_phase,"guided_start":guided_start,"simple_knight":simple_knight,"awakening_stage":awakening_stage,"witness_journey":witness_journey}
 
 func load_state(data)->void:
  reset()
@@ -43,6 +46,7 @@ func load_state(data)->void:
  var awake=data.get("awakening_stage",0)
  if simple_knight and guided_start and (awake is float or awake is int):
   if awake==1 or awake==2:awakening_stage=int(awake)
+ witness_journey=simple_knight and guided_start and data.get("witness_journey",false)==true
  var saved_oath:String=str(data.get("oath",""))
  if saved_oath in OATHS:oath=saved_oath
  var found=data.get("witnesses",{})
@@ -54,6 +58,16 @@ func witness_count()->int:return witnesses.size()
 
 func can_covenant(c)->bool:
  return enabled(c) and c.all_lords_defeated() and witness_count()>=3
+
+func witness_offer(c)->bool:
+ return simple_knight and guided_start and enabled(c) and c.ending.is_empty() and c.all_lords_defeated() and witness_count()<3
+
+func witness_target(c)->String:
+ if not witness_journey or not witness_offer(c):return ""
+ if not witnesses.has("keeper"):return "tavernkeep"
+ if not witnesses.has("riel"):return "riel"
+ if not witnesses.has("forge"):return "upgrade_forge"
+ return ""
 
 func origin(class_id:String)->String:
  match class_id:
@@ -260,9 +274,11 @@ func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
 func ending_text(c,choice:String)->Dictionary:
  if choice.is_empty():
   var ready:=can_covenant(c)
+  if simple_knight and guided_start:
+   return {"title":"THE LEDGER OF NIGHT","body":"The Demon King is gone. Three living voices can return the stolen names. "+("Your witnesses are ready. The beacon awaits your oath." if ready else "Testimonies %d/3. Mara and Riel wait at the Embered Flagon; Brann at Ironblood Forge. Follow their trail, or choose now."%witness_count()),"covenant":ready,"seek_witnesses":witness_offer(c)}
   return {"title":"THE LEDGER OF NIGHT","body":"The Demon King is gone. The debt of heaven is unpaid. At your beacon, the moon awaits one final oath. "+("Three sworn voices can return the stolen names." if ready else "Gather three sworn voices to reclaim the lost names, or choose the kingdom's fate now."),"covenant":ready}
  if choice=="freedom":
-  return {"title":"A DAWN WITHOUT NAMES","body":"The moon’s pact shatters, leaving a scar in the sky. The living are free, but the forgotten dead lose their last witness. "+("Your oath saved a future; mourn what it cost." if oath=="protect" else "The crown's lie dies with the proof."),"covenant":false}
+  return {"title":"A DAWN WITHOUT NAMES","body":"The moon’s pact shatters, leaving a scar in the sky. The living are free, but the forgotten dead lose their last witness. "+("Your oath saved a future; mourn what it cost." if oath=="protect" else ("The crown's lie dies with the proof." if oath=="expose" or not (simple_knight and guided_start) else "Remember those the dawn cannot restore.")),"covenant":false}
  if choice=="throne":
   return {"title":"THE IRON WITNESS","body":"You inherit the watchful moon and command its legions to stand down. The kingdom is safe tonight; every future vow will require your mercy.","covenant":false}
  if choice=="covenant":

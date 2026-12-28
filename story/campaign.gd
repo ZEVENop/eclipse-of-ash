@@ -64,6 +64,9 @@ func quest_id()->String:
 	return "final"
 
 func goal() -> String:
+	var witness:String=story.witness_target(self)
+	if not witness.is_empty():
+		return "VI · Living Testimony · "+str({"tavernkeep":"Speak with Mara at the Embered Flagon","riel":"Speak with Riel at the Embered Flagon","upgrade_forge":"Speak with Brann at Ironblood Forge"}[witness])
 	if not chill and not survival and ending.is_empty():
 		if story.awakening_stage==1:return "I · THE NAMELESS · Rise beside the old fire"
 		var debt_goal:String=story.Debt.goal(story.debt_phase)
@@ -91,6 +94,9 @@ func goal() -> String:
 		"final":return "VI · The Ledger of Night · Return to the Eclipse Beacon"
 		_:return "THE ECLIPSE HAS ENDED · Explore the kingdom"
 func quest_lore()->String:
+	var witness:String=story.witness_target(self)
+	if not witness.is_empty():
+		return str({"tavernkeep":"Mara kept a burned muster-roll. At the tavern, record her sworn testimony.","riel":"Riel holds the erased cards. Choose an oath if asked, then record her testimony.","upgrade_forge":"Brann has the royal iron warrant. Visit the forge and record his testimony."}[witness])
 	if not chill and not survival and ending.is_empty():
 		if story.awakening_stage==1:return "You survived the betrayal. Your name is gone, and your arm feels like iron. Rise; Mara saw the soldiers return."
 		var debt_clue:String=story.Debt.lore(story.debt_phase)
@@ -226,4 +232,5 @@ func ending_text(e:String="")->Dictionary:return story.ending_text(self,e)
 func choose(e:String) -> bool:
 	if not can_choose(e):return false
 	ending=e
+	story.witness_journey=false
 	return true
