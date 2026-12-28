@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C85-Ashwood-Witness",
-  "native_regressions": "141/141 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C86-Moonwake-Skiff",
+  "native_regressions": "142/142 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 19896,
-      "sha256": "090689809b42aa766c3b46b623d9814bec0487e2c54e3d70dd0e9e1ab66fc789"
+      "size": 20391,
+      "sha256": "735e461eae94cd149cae3c2bfd04f5d00e0e100dcdeccc0443e11afbe60d99a0"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 143466,
-      "sha256": "070d820068ff500b73be51094437dd4d4859b0248a48196505d016a6a05b53a9"
+      "size": 145501,
+      "sha256": "2520c2dacbab31287c10d239c424060b80e938fb2e7055e2633968c76f85ec65"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -20005,6 +20005,86 @@
     "assets/actors/ashwood_witness/ashwood_witness_lod2_witness_bark_color.jpg.import": {
       "size": 947,
       "sha256": "e7b4ae06bd4dfde847a16dd8cca04634721103c109fd1d67b570910d4852d362"
+    },
+    "world/moonwake_skiff_v138.gd": {
+      "size": 17228,
+      "sha256": "c4b6d9f56db312ccec70a3d1bd2ba1addff0f2d8dd2c794a03e474a77a2de18b"
+    },
+    "combat/hero_rowing_pose_v138.gd": {
+      "size": 6659,
+      "sha256": "58ae41bf177340b69ba76c655440c033b6a931d8eafdec6d71175749d90a9e65"
+    },
+    "tests/story_moonwake_skiff_v138.gd": {
+      "size": 6954,
+      "sha256": "b12ade50fa5ae661ed66d317846103d520bd46db861f646a1619e8a63b7c7604"
+    },
+    "art/moonwake_v138/INTEGRATION.md": {
+      "size": 7092,
+      "sha256": "99aaf55dd30dd33c89bad56dc2cc9b150899269d3dce1cc39c793f198c2d48e9"
+    },
+    "art/moonwake_v138/build_moon_skiff.py": {
+      "size": 13361,
+      "sha256": "6ac354d7e0630dec3256d40ffc5247f9a5fddd8e4571c2862876a69b9dc946bd"
+    },
+    "art/moonwake_v138/validate_glb.py": {
+      "size": 1817,
+      "sha256": "0d4d4f3e8f6daa3b2bad15163a5c2d1efa56110a55aecc4e42001c5dad3a2c72"
+    },
+    "assets/world/moonwake/moonwake_river_skiff.glb": {
+      "size": 623164,
+      "sha256": "48480dd6b2fa13fd4195296774a52a47c37fa92bbf2fd4049e5832890d81a055"
+    },
+    "assets/world/moonwake/moonwake_river_skiff.glb.import": {
+      "size": 929,
+      "sha256": "8de3798aae3475cefebae3803fb36bb1d86254610b982b1ca18541b1deb12366"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_01_Wet_Aged_Oak_Original.png": {
+      "size": 64483,
+      "sha256": "278a6ec5fa29d175bed4095cc4b4be0941623a23786647fecd15706cc6ea9f11"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_01_Wet_Aged_Oak_Original.png.import": {
+      "size": 956,
+      "sha256": "f346523ce4c03664de578236e0ab2b29aa92d2a31f8b288ba8d5ae3a89d45d3f"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_02_Smoke_Warm_Larch_Original.png": {
+      "size": 73089,
+      "sha256": "024f7e48061718b53505da77dfa5492f025ab65081ab4f77fc8181732b2641ea"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_02_Smoke_Warm_Larch_Original.png.import": {
+      "size": 969,
+      "sha256": "964345eb13e3dd592d92eaa752ad499259ce880175276d01e02335612e1411f6"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_03_Tarred_Dark_Timber_Original.png": {
+      "size": 58428,
+      "sha256": "da50930fe8987adb14bb7fee5bc4a315ffb4fe24c5c9e66f729b2fcf641a9f1f"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_03_Tarred_Dark_Timber_Original.png.import": {
+      "size": 975,
+      "sha256": "ede65207348e6d6e6c5e5a93d1b07b282668c18795a74fa30f901ac7c5790e4e"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_04_Blackened_Riveted_Iron_Original.png": {
+      "size": 17819,
+      "sha256": "1347adaacafaa241f99395f3206449f05e74384920026cd3686586e09e901100"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_04_Blackened_Riveted_Iron_Original.png.import": {
+      "size": 986,
+      "sha256": "118f16ac94c5d229b8cc3ce7b299af061f349a2b1839bc8d6c096073e1a1137a"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_05_Hemp_Cord_Original.png": {
+      "size": 75652,
+      "sha256": "16a0ae9f809b13c760bf52f0989fd701b24d9c1e423fb673a80a7ad3d3fa4aee"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_05_Hemp_Cord_Original.png.import": {
+      "size": 948,
+      "sha256": "68f55be56aba079b4633c9217d16d53d521f91eeb2f35d30e6edd1b804a22244"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_06_Enclosed_Amber_Lantern_Original.png": {
+      "size": 99912,
+      "sha256": "210c8b17409ec11800a1a547681f7be911c60177d0812b62537d4220d273370c"
+    },
+    "assets/world/moonwake/moonwake_river_skiff_06_Enclosed_Amber_Lantern_Original.png.import": {
+      "size": 986,
+      "sha256": "21daaf63ff40eb22c1964f766340ffa1308db0b20f032083ce9211261e602ad0"
     }
   }
 }

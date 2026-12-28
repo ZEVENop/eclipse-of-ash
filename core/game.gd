@@ -39,6 +39,8 @@ var saved_surface_checkpoint: = Vector3.ZERO
 var saved_demon_checkpoint:=Vector3.INF
 var demon_bonfire:Node3D
 var lairs: Node3D
+var moonwake:Node3D
+var moonwake_build_attempted:=false
 var ashwood_witness:Node3D
 var ashwood_build_attempted:=false
 var cursed_colossi: Node3D
@@ -428,6 +430,7 @@ func make_fx() -> void :
 	rain.draw_pass_1 = streak
 	add_child(rain)
 func start_game(chill: bool, with_intro: bool) -> void :
+	if is_instance_valid(moonwake) and moonwake.onboard:moonwake.force_release(true)
 	if is_instance_valid(sky_waygates):sky_waygates.clear_visit()
 	if is_instance_valid(npc_dialogue) and npc_dialogue.is_open(): _close_npc_dialogue()
 	_set_swimming(false)
@@ -590,6 +593,8 @@ func action(n: String) -> void :
 			_creator_warp(ui.get_creator_warp_target())
 		return
 	if mode != "play" or fall_death_timer > 0: return
+	if is_instance_valid(moonwake) and moonwake.onboard and n not in ["talk","sound","music","music_source"]:
+		message="MOONWAKE · Moor at dry shore before land actions";message_timer=1.0;return
 	if is_instance_valid(sky_waygates) and sky_waygates.is_visiting() and n in ["mount","crew","hero_party"]:
 		message="Your horse and companions wait below.";message_timer=2.2;return
 	if is_instance_valid(creator_editor) and creator_editor.flying and n in ["mount", "jump", "roll", "talk", "guard", "bolt", "cannon", "ultimate", "skill1", "skill2", "skill3"]: return
@@ -954,174 +959,187 @@ func _physics_process(dt: float) -> void :
 		print("CAPTURE gameplay elapsed=", demo_timer, " hero=", hero.position, " act=", campaign.act, " frames=", frames)
 		demo_reported = true
 	var d: = input_axis()
-	var v: = Vector3(d.x, 0, d.y).rotated(Vector3.UP, smooth_yaw)
-	if demo and demo_mode != "intro": v = auto_demo(dt)
-	var moving: = v.length() > 0.05
-	if resting and moving: _end_rest()
-	if resting: v = Vector3.ZERO;moving = false
-	_sync_swimming()
-	battle.set_guard_input(not swimming and (ui.guard_held or Input.is_key_pressed(KEY_G)))
-	dodge=battle.dodge_remaining
-	if dodge>0.:
-		v=dodge_direction;moving=true
-	var sprint: bool = (ui.has_method("sprint_active") and ui.sprint_active()) or Input.is_key_pressed(KEY_CTRL)
-	var speed: float = (HORSE_SPRINT if sprint else HORSE_CRUISE) if riding else (SPRINT_SPEED if sprint else WALK_SPEED)
-	if not riding: speed *= class_agility
-	if aiming: speed *= 0.6
-	if battle.guard: speed *= 0.48
-	if not riding and not swimming and grounded and dodge<=0.0:speed*=battle.melee_movement_scale()
-	if dodge > 0: speed *= lerpf(1.15,1.92,clampf(dodge/.24,0.,1.))
-	if swimming: speed = SWIM_FAST if sprint else SWIM_SPEED
-	var accr: float = 6.0 if swimming else (12.5 if riding and moving else (18.0 if riding else 20.0))
-	velocity = velocity.move_toward(v * speed, dt * accr)
-	if moving:
-		var desired: = atan2( - v.x, - v.z)
-		if not (battle.guard and _face_guided_guard(1.0-exp(-dt*14.))):
-			hero.rotation.y = lerp_angle(hero.rotation.y, desired, 1.0 - exp( - dt * (6.8 if riding else 9.0)))
-	elif battle.guard:
-		_face_guided_guard(1.0-exp(-dt*14.))
-
-
-	if Vector2(hero.position.x - player_body.position.x, hero.position.z - player_body.position.z).length() > 0.1:
-		player_body.position = Vector3(hero.position.x, _floor_y(hero.position) + 0.1, hero.position.z)
-		player_body.velocity.y = 0.0
-		grounded = true
-	_update_mount_collision()
-	var horizontal: = velocity if battle.hitstop <= 0 else Vector3.ZERO
-	horizontal.y = 0.0
-	var proposed: = player_body.position + horizontal * dt
-	if not swimming and not riding and horizontal.length_squared()>.000001:
-		proposed=battle.resolve_player_enemy_step(player_body.position,proposed)
-		horizontal=(proposed-player_body.position)/maxf(.001,dt);horizontal.y=0.
-	if not _player_legal_position(proposed):
-		if not _player_legal_position(Vector3(proposed.x, proposed.y, player_body.position.z)): horizontal.x = 0.0
-		if not _player_legal_position(Vector3(player_body.position.x, proposed.y, proposed.z)): horizontal.z = 0.0
-		if not _player_legal_position(player_body.position + horizontal * dt): horizontal = Vector3.ZERO
-	player_body.velocity.x = horizontal.x
-	player_body.velocity.z = horizontal.z
-	if swimming:
-
-
-		swim_clock += dt
-		var surface: = _outdoor_water(player_body.position)
-		var next_surface: = _outdoor_water(player_body.position + horizontal * dt)
-		var next_depth: = _water_depth(player_body.position + horizontal * dt, next_surface)
-		if not is_finite(next_surface) or next_depth < SWIM_EXIT_DEPTH:
-
-
-			player_body.motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
-			player_body.floor_snap_length = 0.45
-			var bed: = _water_bed(player_body.position + horizontal * dt)
-			player_body.velocity.y = clampf((bed + 0.04 - player_body.position.y) * 5.5, -1.0, 2.2)
-		else:
-			player_body.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
-			player_body.floor_snap_length = 0.0
-			var target: = maxf(next_surface - SWIM_DRAFT, _water_bed(player_body.position + horizontal * dt) + 0.035) + sin(swim_clock * 2.9) * 0.028
-			player_body.velocity.y = clampf((target - player_body.position.y) * 7.5, -2.4, 3.0)
-	elif riding:
-
-
-		if mounted_jump_active:
-			player_body.velocity.y -= GRAVITY * dt
-		else:
-			player_body.velocity.y = minf(0.0, player_body.velocity.y) - GRAVITY * dt
-			if player_body.is_on_floor(): player_body.velocity.y = - GRAVITY * dt
-	elif not player_body.is_on_floor() or player_body.velocity.y > 0: player_body.velocity.y -= GRAVITY * dt
-	else: player_body.velocity.y = -0.2
-	var before_y: float = player_body.position.y
-	player_body.move_and_slide()
-	_sync_swimming()
-	grounded = player_body.is_on_floor() and not swimming
-	if grounded and player_body.velocity.y <= 0.0: mounted_jump_active = false
-	if swimming:
-		falling = false
-		fall_peak_y = player_body.position.y
-	elif not grounded:
-		if not falling: falling = true;fall_peak_y = before_y
-		fall_peak_y = maxf(fall_peak_y, before_y)
-		fall_peak_y = maxf(fall_peak_y, player_body.position.y)
-
-
-		# Moderate falls are evaluated only on impact, never instant death
-		# mid-air. Water still cushions a dive; true void loss recovers.
-		var ground_reference:float=_ground(player_body.position)
-		if not player_body.position.is_finite() or player_body.position.y<minf(-65.0,ground_reference-25.0):
-			_die_from_fall()
-			return
-	elif falling:
-		var drop:float=maxf(0.0,fall_peak_y-player_body.position.y)
-		falling = false
-		fall_peak_y = player_body.position.y
-		if _apply_fall_impact(drop):return
+	var boat_allowed:bool=campaign.story.simple_knight and not campaign.survival and interior_kind.is_empty() and not _in_demon_realm() and Vector2(player_body.position.x+29.3,player_body.position.z-132.).length()<145.
+	if boat_allowed and not moonwake_build_attempted:
+		moonwake_build_attempted=true
+		var b=load("res://world/moonwake_skiff_v138.gd").new();b.name="MoonwakeSkiff";add_child(b)
+		if b.configure(self,load("res://assets/world/moonwake/moonwake_river_skiff.glb")):moonwake=b
+		else:b.queue_free()
+	var aboard:bool=is_instance_valid(moonwake) and moonwake.tick(dt,d,false)
+	var indoors_castle:bool=false
+	if aboard:
+		sound.update_movement(dt,0.,false,false,false)
+		battle.set_guard_input(false)
+		if is_instance_valid(hoof_dust):hoof_dust.emitting=false
 	else:
-		fall_peak_y = player_body.position.y
-	var ground: float = _water_bed(player_body.position) if swimming else _floor_y(player_body.position)
+		var v: = Vector3(d.x, 0, d.y).rotated(Vector3.UP, smooth_yaw)
+		if demo and demo_mode != "intro": v = auto_demo(dt)
+		var moving: = v.length() > 0.05
+		if resting and moving: _end_rest()
+		if resting: v = Vector3.ZERO;moving = false
+		_sync_swimming()
+		battle.set_guard_input(not swimming and (ui.guard_held or Input.is_key_pressed(KEY_G)))
+		dodge=battle.dodge_remaining
+		if dodge>0.:
+			v=dodge_direction;moving=true
+		var sprint: bool = (ui.has_method("sprint_active") and ui.sprint_active()) or Input.is_key_pressed(KEY_CTRL)
+		var speed: float = (HORSE_SPRINT if sprint else HORSE_CRUISE) if riding else (SPRINT_SPEED if sprint else WALK_SPEED)
+		if not riding: speed *= class_agility
+		if aiming: speed *= 0.6
+		if battle.guard: speed *= 0.48
+		if not riding and not swimming and grounded and dodge<=0.0:speed*=battle.melee_movement_scale()
+		if dodge > 0: speed *= lerpf(1.15,1.92,clampf(dodge/.24,0.,1.))
+		if swimming: speed = SWIM_FAST if sprint else SWIM_SPEED
+		var accr: float = 6.0 if swimming else (12.5 if riding and moving else (18.0 if riding else 20.0))
+		velocity = velocity.move_toward(v * speed, dt * accr)
+		if moving:
+			var desired: = atan2( - v.x, - v.z)
+			if not (battle.guard and _face_guided_guard(1.0-exp(-dt*14.))):
+				hero.rotation.y = lerp_angle(hero.rotation.y, desired, 1.0 - exp( - dt * (6.8 if riding else 9.0)))
+		elif battle.guard:
+			_face_guided_guard(1.0-exp(-dt*14.))
 
 
-
-
-
-	if grounded and player_body.position.y < ground - 0.1 and player_body.position.y > ground - 0.45:
-		player_body.position.y = ground + 0.035
-	if riding and grounded and player_body.velocity.y > 0.0:
-		player_body.velocity.y = 0.0
-	jump_height = maxf(0.0, player_body.position.y - ground)
-	if grounded or swimming: jump_height = 0.0
-	jump_velocity = player_body.velocity.y
-	var rider_offset: float = {"swordsman": 0.8, "mage": 0.82, "elf": 0.77, "dwarf": 1.03, "monster": 0.75}.get(current_class, 0.8) if horse.has_skeleton() else 0.58
-	hero.position = player_body.position + Vector3.UP * (rider_offset if riding else 0.03)
-	hero.foot_plant_enabled=grounded and not riding and not swimming and not resting and dodge<=0.
-	if swimming:
-		var swim_delta: = player_body.get_position_delta()
-		var actual_swim_speed: = Vector2(swim_delta.x, swim_delta.z).length() / maxf(dt, 0.0001)
-		if is_instance_valid(swimmer): swimmer.tick(dt, hero, swim_surface, actual_swim_speed, sound.enabled)
-	elif resting:
-		if hero.rig and hero.rig.is_skeletal(): hero.rig.play_state("rest", 0.0, 0.18)
-		hearth_clock += dt
-		if hearth_clock > 2.3:
-			hearth_clock = 0
-			if is_instance_valid(rest_fire): sound.cue("crackle", rest_fire.position + Vector3.UP * 0.5, -14)
-	else:
-		var gait_delta: = player_body.get_position_delta()
-		var gait_speed: = Vector2(gait_delta.x, gait_delta.z).length() / maxf(dt, 0.0001)
-		hero.anim(dt, gait_speed > 0.08, 1.0 if sprint or riding else 0.76, riding, gait_speed)
-	if not grounded and not swimming and hero.visual and not hero.has_skeleton():
-		var lr = hero.pivots.get("Leg_R")
-		var ll = hero.pivots.get("Leg_L")
-		if lr is Node3D: lr.rotation.x = -0.42
-		if ll is Node3D: ll.rotation.x = 0.32
-
-	hero.rotation.z = 0.38 * sin(dodge * 9) if dodge > 0 else 0.0
-	if hero.visual and not hero.has_skeleton() and not swimming: hero.visual.rotation.x = (0.35 - dodge) / 0.35 * TAU if dodge > 0 else 0.0
-	horse.position = Vector3(hero.position.x, player_body.position.y + 0.03, hero.position.z)
-	horse.rotation.y = hero.rotation.y
-	var actual_speed: float = Vector2(player_body.velocity.x, player_body.velocity.z).length()
-	var indoors_castle: bool = _in_castle(player_body.position)
-	if indoors_castle and riding:
-		riding = false
-		rider_capsule.radius = 0.3
+		if Vector2(hero.position.x - player_body.position.x, hero.position.z - player_body.position.z).length() > 0.1:
+			player_body.position = Vector3(hero.position.x, _floor_y(hero.position) + 0.1, hero.position.z)
+			player_body.velocity.y = 0.0
+			grounded = true
 		_update_mount_collision()
-		horse.hide()
-		message = "On foot · Obsidian Castle"
-		message_timer = 1.6
-	if horse.rig and is_instance_valid(horse.rig.player): horse.rig.player.active = riding
-	if riding: horse.anim(dt, moving, 1.5, false, actual_speed)
-	if riding:
-		horse.visible = not first_person
-		horse.rotation.x = lerpf(horse.rotation.x, clampf( - player_body.velocity.y * 0.035, - 0.18, 0.18) if mounted_jump_active else 0.0, clampf(dt * 9.0, 0.0, 1.0))
-	else: horse.rotation.x = 0.0
-	if is_instance_valid(hero.visual) and hero.has_skeleton() and not swimming:
-		hero.visual.rotation.x = lerpf(hero.visual.rotation.x, clampf( - player_body.velocity.y * 0.013, - 0.1, 0.1) if riding and mounted_jump_active else 0.0, clampf(dt * 10.0, 0.0, 1.0))
-	if is_instance_valid(mounted_rider):
-		if riding: mounted_rider.tick(dt, hero, horse, actual_speed, battle.guard, first_person)
-		elif mounted_rider.active: mounted_rider.finish()
-	if is_instance_valid(hoof_dust):
-		hoof_dust.emitting = riding and grounded and actual_speed > 2.6 and not indoors_castle
-		hoof_dust.position = player_body.position + hero.transform.basis.z * 0.68 + Vector3.UP * 0.07
-		hoof_dust.rotation.y = hero.rotation.y
-	var contact_motion: Vector3 = player_body.get_position_delta()
-	var contact_speed: = Vector2(contact_motion.x, contact_motion.z).length() / maxf(dt, 0.0001)
-	sound.update_movement(dt, contact_speed, grounded and not resting, riding, sprint)
+		var horizontal: = velocity if battle.hitstop <= 0 else Vector3.ZERO
+		horizontal.y = 0.0
+		var proposed: = player_body.position + horizontal * dt
+		if not swimming and not riding and horizontal.length_squared()>.000001:
+			proposed=battle.resolve_player_enemy_step(player_body.position,proposed)
+			horizontal=(proposed-player_body.position)/maxf(.001,dt);horizontal.y=0.
+		if not _player_legal_position(proposed):
+			if not _player_legal_position(Vector3(proposed.x, proposed.y, player_body.position.z)): horizontal.x = 0.0
+			if not _player_legal_position(Vector3(player_body.position.x, proposed.y, proposed.z)): horizontal.z = 0.0
+			if not _player_legal_position(player_body.position + horizontal * dt): horizontal = Vector3.ZERO
+		player_body.velocity.x = horizontal.x
+		player_body.velocity.z = horizontal.z
+		if swimming:
+
+
+			swim_clock += dt
+			var surface: = _outdoor_water(player_body.position)
+			var next_surface: = _outdoor_water(player_body.position + horizontal * dt)
+			var next_depth: = _water_depth(player_body.position + horizontal * dt, next_surface)
+			if not is_finite(next_surface) or next_depth < SWIM_EXIT_DEPTH:
+
+
+				player_body.motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
+				player_body.floor_snap_length = 0.45
+				var bed: = _water_bed(player_body.position + horizontal * dt)
+				player_body.velocity.y = clampf((bed + 0.04 - player_body.position.y) * 5.5, -1.0, 2.2)
+			else:
+				player_body.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+				player_body.floor_snap_length = 0.0
+				var target: = maxf(next_surface - SWIM_DRAFT, _water_bed(player_body.position + horizontal * dt) + 0.035) + sin(swim_clock * 2.9) * 0.028
+				player_body.velocity.y = clampf((target - player_body.position.y) * 7.5, -2.4, 3.0)
+		elif riding:
+
+
+			if mounted_jump_active:
+				player_body.velocity.y -= GRAVITY * dt
+			else:
+				player_body.velocity.y = minf(0.0, player_body.velocity.y) - GRAVITY * dt
+				if player_body.is_on_floor(): player_body.velocity.y = - GRAVITY * dt
+		elif not player_body.is_on_floor() or player_body.velocity.y > 0: player_body.velocity.y -= GRAVITY * dt
+		else: player_body.velocity.y = -0.2
+		var before_y: float = player_body.position.y
+		player_body.move_and_slide()
+		_sync_swimming()
+		grounded = player_body.is_on_floor() and not swimming
+		if grounded and player_body.velocity.y <= 0.0: mounted_jump_active = false
+		if swimming:
+			falling = false
+			fall_peak_y = player_body.position.y
+		elif not grounded:
+			if not falling: falling = true;fall_peak_y = before_y
+			fall_peak_y = maxf(fall_peak_y, before_y)
+			fall_peak_y = maxf(fall_peak_y, player_body.position.y)
+
+
+			# Moderate falls are evaluated only on impact, never instant death
+			# mid-air. Water still cushions a dive; true void loss recovers.
+			var ground_reference:float=_ground(player_body.position)
+			if not player_body.position.is_finite() or player_body.position.y<minf(-65.0,ground_reference-25.0):
+				_die_from_fall()
+				return
+		elif falling:
+			var drop:float=maxf(0.0,fall_peak_y-player_body.position.y)
+			falling = false
+			fall_peak_y = player_body.position.y
+			if _apply_fall_impact(drop):return
+		else:
+			fall_peak_y = player_body.position.y
+		var ground: float = _water_bed(player_body.position) if swimming else _floor_y(player_body.position)
+
+
+
+
+
+		if grounded and player_body.position.y < ground - 0.1 and player_body.position.y > ground - 0.45:
+			player_body.position.y = ground + 0.035
+		if riding and grounded and player_body.velocity.y > 0.0:
+			player_body.velocity.y = 0.0
+		jump_height = maxf(0.0, player_body.position.y - ground)
+		if grounded or swimming: jump_height = 0.0
+		jump_velocity = player_body.velocity.y
+		var rider_offset: float = {"swordsman": 0.8, "mage": 0.82, "elf": 0.77, "dwarf": 1.03, "monster": 0.75}.get(current_class, 0.8) if horse.has_skeleton() else 0.58
+		hero.position = player_body.position + Vector3.UP * (rider_offset if riding else 0.03)
+		hero.foot_plant_enabled=grounded and not riding and not swimming and not resting and dodge<=0.
+		if swimming:
+			var swim_delta: = player_body.get_position_delta()
+			var actual_swim_speed: = Vector2(swim_delta.x, swim_delta.z).length() / maxf(dt, 0.0001)
+			if is_instance_valid(swimmer): swimmer.tick(dt, hero, swim_surface, actual_swim_speed, sound.enabled)
+		elif resting:
+			if hero.rig and hero.rig.is_skeletal(): hero.rig.play_state("rest", 0.0, 0.18)
+			hearth_clock += dt
+			if hearth_clock > 2.3:
+				hearth_clock = 0
+				if is_instance_valid(rest_fire): sound.cue("crackle", rest_fire.position + Vector3.UP * 0.5, -14)
+		else:
+			var gait_delta: = player_body.get_position_delta()
+			var gait_speed: = Vector2(gait_delta.x, gait_delta.z).length() / maxf(dt, 0.0001)
+			hero.anim(dt, gait_speed > 0.08, 1.0 if sprint or riding else 0.76, riding, gait_speed)
+		if not grounded and not swimming and hero.visual and not hero.has_skeleton():
+			var lr = hero.pivots.get("Leg_R")
+			var ll = hero.pivots.get("Leg_L")
+			if lr is Node3D: lr.rotation.x = -0.42
+			if ll is Node3D: ll.rotation.x = 0.32
+
+		hero.rotation.z = 0.38 * sin(dodge * 9) if dodge > 0 else 0.0
+		if hero.visual and not hero.has_skeleton() and not swimming: hero.visual.rotation.x = (0.35 - dodge) / 0.35 * TAU if dodge > 0 else 0.0
+		horse.position = Vector3(hero.position.x, player_body.position.y + 0.03, hero.position.z)
+		horse.rotation.y = hero.rotation.y
+		var actual_speed: float = Vector2(player_body.velocity.x, player_body.velocity.z).length()
+		indoors_castle = _in_castle(player_body.position)
+		if indoors_castle and riding:
+			riding = false
+			rider_capsule.radius = 0.3
+			_update_mount_collision()
+			horse.hide()
+			message = "On foot · Obsidian Castle"
+			message_timer = 1.6
+		if horse.rig and is_instance_valid(horse.rig.player): horse.rig.player.active = riding
+		if riding: horse.anim(dt, moving, 1.5, false, actual_speed)
+		if riding:
+			horse.visible = not first_person
+			horse.rotation.x = lerpf(horse.rotation.x, clampf( - player_body.velocity.y * 0.035, - 0.18, 0.18) if mounted_jump_active else 0.0, clampf(dt * 9.0, 0.0, 1.0))
+		else: horse.rotation.x = 0.0
+		if is_instance_valid(hero.visual) and hero.has_skeleton() and not swimming:
+			hero.visual.rotation.x = lerpf(hero.visual.rotation.x, clampf( - player_body.velocity.y * 0.013, - 0.1, 0.1) if riding and mounted_jump_active else 0.0, clampf(dt * 10.0, 0.0, 1.0))
+		if is_instance_valid(mounted_rider):
+			if riding: mounted_rider.tick(dt, hero, horse, actual_speed, battle.guard, first_person)
+			elif mounted_rider.active: mounted_rider.finish()
+		if is_instance_valid(hoof_dust):
+			hoof_dust.emitting = riding and grounded and actual_speed > 2.6 and not indoors_castle
+			hoof_dust.position = player_body.position + hero.transform.basis.z * 0.68 + Vector3.UP * 0.07
+			hoof_dust.rotation.y = hero.rotation.y
+		var contact_motion: Vector3 = player_body.get_position_delta()
+		var contact_speed: = Vector2(contact_motion.x, contact_motion.z).length() / maxf(dt, 0.0001)
+		sound.update_movement(dt, contact_speed, grounded and not resting, riding, sprint)
 	battle.update(dt)
 	if is_instance_valid(economy): economy.update_nearby(dt)
 	if is_instance_valid(survival): survival.update_world(dt)
@@ -1326,8 +1344,10 @@ func _physics_process(dt: float) -> void :
 	if swimming:
 		near_interaction = false
 		hint = "SWIMMING · Steer with joystick · Swim toward shore"
-	if ui.has_method("set_context_controls"): ui.set_context_controls(near_interaction, not interior_kind.is_empty() or indoors_castle or resting or swimming)
-	if ui.has_method("set_resting"): ui.set_resting(resting)
+	var boat_hint:String=moonwake.context() if is_instance_valid(moonwake) else ""
+	if not boat_hint.is_empty():near_interaction=true;hint=boat_hint
+	if ui.has_method("set_context_controls"): ui.set_context_controls(near_interaction, not interior_kind.is_empty() or indoors_castle or resting or swimming or aboard)
+	if ui.has_method("set_resting"): ui.set_resting(resting or aboard)
 	if ui.has_method("set_aiming"): ui.set_aiming(aiming)
 	if battle.curse_time > 0.0 and hint.is_empty(): hint = "CURSED · Riel can cleanse the shadow"
 	if battle.feedback_time > 0: hint = battle.feedback
@@ -1484,7 +1504,7 @@ func _face_guided_guard(weight:float)->bool:
 
 func _update_hero_exploration()->void:
 	if not is_instance_valid(hero) or not hero.fallen_ready_visual:return
-	var free_foot:bool=not first_person and not riding and not swimming and not resting and not battle.guard and dodge<=0. and battle.melee_phase()<0. and battle.ranged_phase()<0. and fall_death_timer<=0. and battle.health>0.
+	var free_foot:bool=not (is_instance_valid(moonwake) and moonwake.onboard) and not first_person and not riding and not swimming and not resting and not battle.guard and dodge<=0. and battle.melee_phase()<0. and battle.ranged_phase()<0. and fall_death_timer<=0. and battle.health>0.
 	if is_instance_valid(hero.hero_attention):
 		hero.hero_attention.set_attention(-camera.global_basis.z,free_foot)
 	if is_instance_valid(hero.hero_torch_pose):
@@ -1569,7 +1589,8 @@ func _update_camera(dt: float) -> void :
 	var story_duel:bool=campaign.story.guided_start and not campaign.chill and not campaign.survival and close_combat and not aiming and not party_view and not beast_view and is_instance_valid(lock_target) and not lock_target.dead and hero.position.distance_to(lock_target.position)<4.6 and not battle._long_ground_beast(lock_target) and not battle._is_dragon(lock_target)
 	story_duel_camera_blend=lerpf(story_duel_camera_blend,1.0 if story_duel else 0.0,1.-exp(-dt*5.2))
 	if riding or swimming or resting or aiming:story_duel_camera_blend=0.
-	var distance:float=4.6 if riding else (2.3 if aiming else lerpf(3.15,2.68,combat_camera_blend))
+	var boat_view:bool=is_instance_valid(moonwake) and moonwake.onboard
+	var distance:float=5.8 if boat_view else (4.6 if riding else (2.3 if aiming else lerpf(3.15,2.68,combat_camera_blend)))
 	distance=lerpf(distance,2.95,story_duel_camera_blend)
 	distance=lerpf(distance,3.52,beast_camera_blend)
 	distance=lerpf(distance,7.3,party_camera_blend)
@@ -1579,6 +1600,7 @@ func _update_camera(dt: float) -> void :
 	# Clip the new lateral pivot itself before sweeping the boom. The
 	# sphere cast already includes radius; leave clear lateral travel intact.
 	if beast_camera_blend>.02 or story_duel_camera_blend>.02:arm_pivot=_clip_combat_shoulder(pivot,arm_pivot)
+	if boat_view:arm_pivot=pivot+Vector3.UP*.65
 	arm_pivot += right * sin(elapsed * 38) * battle.shake * 0.07
 	if grounded and velocity.length() > 0.1: arm_pivot.y += sin(elapsed * (11.0 if riding else 7.0)) * 0.022
 	camera_arm.global_position = arm_pivot
@@ -1949,6 +1971,7 @@ func _creator_warp(target: Vector3) -> void :
 	creator_warp_pending = false
 
 func _teleport(p: Vector3, exact_ground: bool = false) -> void :
+	if is_instance_valid(moonwake) and moonwake.onboard:moonwake.force_release(true)
 	if is_instance_valid(battle):
 		if battle.melee_phase()>=0.:battle._cancel_melee()
 		if battle.ranged_phase()>=0.:battle._cancel_ranged()
@@ -2127,6 +2150,7 @@ func _apply_fall_impact(drop:float)->bool:
 	return false
 
 func _die_from_fall(reason: String = "FELL INTO THE ABYSS") -> void :
+	if is_instance_valid(moonwake) and moonwake.onboard:moonwake.force_release(true)
 	if is_instance_valid(npc_dialogue) and npc_dialogue.is_open(): _close_npc_dialogue()
 	if fall_death_timer > 0: return
 	_set_swimming(false)
@@ -2324,6 +2348,7 @@ func _witness_navigation()->Dictionary:
 
 func _interact() -> void :
 	if ui.overlay_open() or (is_instance_valid(npc_dialogue) and npc_dialogue.is_open()): return
+	if is_instance_valid(moonwake) and moonwake.try_interact():return
 	if _in_demon_realm():
 		if resting:_end_rest()
 		elif is_instance_valid(_near_bonfire()):_rest_at(_near_bonfire())
@@ -2767,6 +2792,7 @@ func _on_story_milestone(chapter_changed:bool) -> void:
 func _save_checkpoint(keep_position:bool=false) -> bool:
 	if is_instance_valid(sky_waygates) and sky_waygates.is_visiting():keep_position=true
 	var p: Vector3 = interiors.exit_spawn(interior_kind) if not interior_kind.is_empty() else (saved_checkpoint if swimming else hero.position)
+	if is_instance_valid(moonwake) and moonwake.onboard and moonwake.last_shore.is_finite():p=moonwake.last_shore
 	if keep_position:
 		if _in_demon_realm():p=saved_demon_checkpoint if demon_realm.guided_camp_enabled and saved_demon_checkpoint.is_finite() else demon_realm.entry_point()
 		else:p=saved_checkpoint
@@ -2789,6 +2815,7 @@ func _save_checkpoint(keep_position:bool=false) -> bool:
 	return CheckpointSlots.write_checkpoint(path,checkpoint)
 
 func _load_checkpoint(in_survival: bool = false, in_chill:bool=false) -> void :
+	if is_instance_valid(moonwake) and moonwake.onboard:moonwake.force_release(true)
 	var path:String=CheckpointSlots.read_path(in_survival,in_chill)
 	if path.is_empty() or not FileAccess.file_exists(path):
 		ui.request_start(in_chill, in_survival, in_survival, not in_survival and not in_chill)
