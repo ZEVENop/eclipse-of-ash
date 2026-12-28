@@ -81,7 +81,7 @@ func lesson(class_id:String)->String:
   "mage":return "Your staff carries Eclipse magic. Cast with space, watch your mana, and dodge before an enemy closes."
   "elf":return "Your bow is your strength. Aim from range, keep moving, and release an arrow before claws reach you."
   "dwarf":return "Your axe hits hard, but its recovery leaves you exposed. Strike when an enemy misses; keep stamina to roll."
-  _:return "Your shield must face the blow. Use the sword when a foe is open, and save stamina for a well-timed roll."
+  _:return "Face the blow with your shield. Basic slashes spend no stamina or mana; save stamina for heavy blows, guarding and rolls." if simple_knight and guided_start else "Your shield must face the blow. Use the sword when a foe is open, and save stamina for a well-timed roll."
 
 func _key(id:String,merchant:Dictionary)->String:
  if id=="merchant":return str(merchant.get("type","merchant"))

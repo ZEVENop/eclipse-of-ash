@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C76-Fallen-Weapon-Ready-Visual",
-  "native_regressions": "132/132 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C77-Simple-Story-Free-Basic-Slashes",
+  "native_regressions": "133/133 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 15881,
-      "sha256": "9c375efc178e40bfaba55ddc13b62cc32bad91251a807a6390f2861ca0464ba4"
+      "size": 16328,
+      "sha256": "8b32dba231fe7685dbac101fba9f0f8de39ca5e1c0f5e3daacee7f256f2a6159"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16939,8 +16939,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 135264,
-      "sha256": "d598174b99e898e072d1043695c4793476799a6fe238a8e025afaa8786b24031"
+      "size": 135632,
+      "sha256": "3f437942fa81705ed6a5103b2dabaf32f6deb31fc8cdd5b1bf81bbc4c8714a89"
     },
     "combat/battle.gd.uid": {
       "size": 19,
@@ -17079,8 +17079,8 @@
       "sha256": "f8cd8bfd97656e42673746fd4e556bbdd0bbbe1c25376d95c357ff0d6571812a"
     },
     "story/eclipse_story_v22.gd": {
-      "size": 25640,
-      "sha256": "8425a164492525eae901098f5c92d2dfca12a6811658c8c18fedc2ddd7a1d7cf"
+      "size": 25803,
+      "sha256": "165586339d97b2ffc2dd820ebfa97cddac29934b544488b14f1f8d597b1a9f0f"
     },
     "story/survival.gd": {
       "size": 14766,
@@ -19757,6 +19757,10 @@
     "tests/story_fallen_weapon_ready_v128.gd": {
       "size": 6310,
       "sha256": "ba4ef173f1f5957afda06bc3605b68f246dda73e36955793c614ee0335ad6c9e"
+    },
+    "tests/story_knight_free_slash_v129.gd": {
+      "size": 5012,
+      "sha256": "70b3593e316d47938034b6cb89143621f0c86c6230465a8cbdfa0307c79b0202"
     }
   }
 }

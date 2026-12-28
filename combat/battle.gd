@@ -939,7 +939,11 @@ func strike(action: String) -> void:
 	var facing:Vector3=-hero.global_basis.z.normalized()
 	var cost:float=14.0 if action=="heavy" else (7.0 if action=="strike" else (14.0 if action=="cannon" else (4.0 if action=="arrow" else 0.0)))
 	if action=="magic" and not creator_allowed and mana<5.:feedback="RECOVER MANA";feedback_time=.55;return
-	if not _spend_stamina(cost):
+	# The Simple Story Knight is a story-first mode: ordinary sword slashes
+	# stay available without stamina or mana, as requested by the owner.
+	# Heavy attacks, rolls, guard and original other modes keep their costs.
+	var free_basic:bool=action=="strike" and campaign.story.simple_knight and campaign.story.guided_start and hero.fallen_ready_visual
+	if not free_basic and not _spend_stamina(cost):
 		feedback="RECOVER STAMINA";feedback_time=.55;return
 	guard=false
 	hero.sword_sheathed=false
