@@ -1,0 +1,31 @@
+{
+  "source_sha": "029428645e52700dfaf70c0d0eb998756990372597503cd784e0e23a6c20de73",
+  "samples": 240,
+  "cut_original_triangles": 182,
+  "cut_fragment_triangles": 1011,
+  "removed_area_m2": 0.008582219535127718,
+  "uncut_original_indices": 18993,
+  "new_surfaces": [
+    {
+      "material": "Fallen Knight \u00b7 forged visor relief",
+      "vertices": 720,
+      "triangles": 240,
+      "joint": 7
+    },
+    {
+      "material": "Fallen Knight \u00b7 recessed breathing slots",
+      "vertices": 336,
+      "triangles": 144,
+      "joint": 7
+    },
+    {
+      "material": "Fallen Knight \u00b7 tempered scanned steel",
+      "vertices": 1020,
+      "triangles": 1011,
+      "joint": 7
+    }
+  ],
+  "output_sha": "4ac213cb1027b4ff555c91925b597e6289889678edeb6368663fbb73ece7d7f7",
+  "bytes": 12524944,
+  "original_prefix_exact": true
+}

@@ -1,0 +1,66 @@
+{
+  "verified_centers": [
+    {
+      "xz": [
+        -0.032,
+        1.595
+      ],
+      "original_shell_y": -0.20856906781989187,
+      "post_shell_y": 0.08205912454232688,
+      "cavity_back_y": -0.20406907314506414,
+      "inset_depth_m": 0.004499994674827729
+    },
+    {
+      "xz": [
+        -0.054,
+        1.594
+      ],
+      "original_shell_y": -0.17779412241437476,
+      "post_shell_y": 0.06881043573731276,
+      "cavity_back_y": -0.1732941238579708,
+      "inset_depth_m": 0.004499998556403956
+    },
+    {
+      "xz": [
+        -0.076,
+        1.593
+      ],
+      "original_shell_y": -0.14560385900313694,
+      "post_shell_y": 0.047481301320941714,
+      "cavity_back_y": -0.14110386561597973,
+      "inset_depth_m": 0.004499993387157203
+    },
+    {
+      "xz": [
+        0.032,
+        1.595
+      ],
+      "original_shell_y": -0.21728279703789533,
+      "post_shell_y": 0.08149621929467321,
+      "cavity_back_y": -0.21278279531351715,
+      "inset_depth_m": 0.004500001724378172
+    },
+    {
+      "xz": [
+        0.054,
+        1.594
+      ],
+      "original_shell_y": -0.17806672554296016,
+      "post_shell_y": 0.06765881063538615,
+      "cavity_back_y": -0.17356672578429852,
+      "inset_depth_m": 0.004499999758661638
+    },
+    {
+      "xz": [
+        0.076,
+        1.593
+      ],
+      "original_shell_y": -0.14535746194193835,
+      "post_shell_y": 0.04683992937139548,
+      "cavity_back_y": -0.14085745969869864,
+      "inset_depth_m": 0.004500002243239709
+    }
+  ],
+  "binary_prefix_unchanged": true,
+  "animations_skin_nodes_other_meshes_exact": true
+}

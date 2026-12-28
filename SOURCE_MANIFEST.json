@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C93-Living-Canopy-Wind",
-  "native_regressions": "149/149 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C94-Fallen-Forged-Visor",
+  "native_regressions": "150/150 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 24276,
-      "sha256": "887544f3da4133962ab5b87fa3bf993a22f3ca3ee9d31c7364402f96926fe228"
+      "size": 24804,
+      "sha256": "087fb6276b18d43953f70d17933e221dfd5a06b912eaf83efac7c07ac4ce390a"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -9815,8 +9815,8 @@
       "sha256": "f550472b492f6f8785ed45a136f6bee6ed3a02715dd63b2a173b1686bc9a5123"
     },
     "assets/actors/player_v22/fallen_knight.glb": {
-      "size": 12358148,
-      "sha256": "029428645e52700dfaf70c0d0eb998756990372597503cd784e0e23a6c20de73"
+      "size": 12524944,
+      "sha256": "4ac213cb1027b4ff555c91925b597e6289889678edeb6368663fbb73ece7d7f7"
     },
     "assets/actors/player_v22/fallen_knight.glb.import": {
       "size": 911,
@@ -20237,6 +20237,30 @@
     "art/forest_canopy_wind_v145/PROVENANCE.md": {
       "size": 615,
       "sha256": "ccfc44f474e9c98ed1c9399f1e1af058f2c902573cafebf4b7a39662e64ae465"
+    },
+    "tests/story_fallen_visor_v146.gd": {
+      "size": 5642,
+      "sha256": "4059f6696922667535125858c88101f6e2eff1cd8ef2566dd297014029c23a2f"
+    },
+    "art/fallen_visor_v146/APERTURE_PROOF.json": {
+      "size": 1591,
+      "sha256": "d7d2a7db7dcf92d8fc2934af9c741ca8da4f7351d7dec5779c3e503642c7d19c"
+    },
+    "art/fallen_visor_v146/GEOMETRY_METRICS.json": {
+      "size": 839,
+      "sha256": "f838bc65a342c675205037bf49a880e9e7eedb34a5e314e6dbbbe9083ebc5bcc"
+    },
+    "art/fallen_visor_v146/PROVENANCE.md": {
+      "size": 893,
+      "sha256": "4f3aaf70e1412d6f9e41c3ae47ce03a8fca546fd68d368816ea77d9a635d21df"
+    },
+    "art/fallen_visor_v146/author_visor.py": {
+      "size": 9618,
+      "sha256": "b4a59151d06fcb2df6246581bf2a816a558f4433b2fe532ef2146c32bdb2ed91"
+    },
+    "art/fallen_visor_v146/verify_apertures.py": {
+      "size": 2156,
+      "sha256": "48533b8ca55732da0bfc8cbdbdec198b292c285a86cb255ea83317324ad3b529"
     }
   }
 }
