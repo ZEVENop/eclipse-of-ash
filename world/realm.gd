@@ -63,6 +63,7 @@ var scenery_batches: Array[Dictionary] = []
 var mossvale_giant_records:Array[Dictionary]=[]
 var mossvale_giant_detail:RefCounted
 var face_tree_draw_batches: Node3D
+var mature_face_bark:RefCounted
 var terrain_mesh: MeshInstance3D
 var terrain_fill: Node3D
 var ascent_boundaries: StaticBody3D
@@ -1486,6 +1487,7 @@ func _cull_nearby(camera_pos: Vector3) -> void :
 	if is_instance_valid(central_footings):central_footings.update_visibility(camera_pos,draw)
 	if is_instance_valid(terrain_fill):terrain_fill.update_simple_woodland_surface()
 	if mossvale_giant_detail!=null:mossvale_giant_detail.tick()
+	if mature_face_bark!=null:mature_face_bark.tick()
 	for group in scenery_batches:
 		var n: MultiMeshInstance3D = group.node
 		var shown: bool = absf(n.position.z - camera_pos.z) < draw + 16.0 and absf(n.position.x - camera_pos.x) < draw + 42.0
@@ -1726,6 +1728,12 @@ func batch_road_visuals() -> void :
 	road_visual_rows.clear()
 	road_visual_stats = {"rows": source_rows, "batched_rows": removable.size(), "original_meshes": source_meshes, "instances": instances, "batch_calls": groups.size()}
 	print("ROAD_BATCH ", road_visual_stats)
+
+func set_simple_face_bark(enabled:bool)->void:
+	if enabled and mature_face_bark==null:
+		mature_face_bark=load("res://world/mature_face_bark_v144.gd").new()
+		mature_face_bark.setup(self)
+	if mature_face_bark!=null:mature_face_bark.set_requested(enabled)
 
 func set_simple_mossvale(enabled:bool)->void:
 	if enabled and mossvale_giant_detail==null:

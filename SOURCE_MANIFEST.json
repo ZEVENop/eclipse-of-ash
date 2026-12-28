@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C91-Scanned-Woodland",
-  "native_regressions": "147/147 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C92-Mature-Living-Tree-Bark",
+  "native_regressions": "148/148 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 23186,
-      "sha256": "de5347688c60fb44dcc95ac7c92941442740357d5140e64ae1aefc3f84f74668"
+      "size": 23752,
+      "sha256": "0b4bf0fb3c0d5f9683e46f22a93be155569defabb2455afe01c6cae5031236c2"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 146944,
-      "sha256": "8336f5f3db92ed21fb6f6d62f4d98c70feac247bf4a50163e8a2d6c10b56aeb7"
+      "size": 147106,
+      "sha256": "3fee7272f58021f44a024a142c6e2ab587c879e6a4a9fc4b87c315b198b34290"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 96129,
-      "sha256": "dce53aa92f0011428f0581b458755eed6cacca98addb6b59200c3b4f25e157cf"
+      "size": 96468,
+      "sha256": "39fb8a0e74ad3708f5feb5c1b1c1ce7e8a2811377214177212d86aa242db0ed3"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -20181,6 +20181,46 @@
     "tests/story_woodland_surface_v143.gd": {
       "size": 4922,
       "sha256": "8ac84a0e114c84251a7c4b2faf0448710dbab3438b2cbcc6574692caec6b1281"
+    },
+    "world/mature_face_bark_v144.gd": {
+      "size": 2910,
+      "sha256": "855b945c4105ccbccd78f19babd5fe0febf0aaa02fae79bea8f7b2845f54dbc0"
+    },
+    "tests/story_mature_face_bark_v144.gd": {
+      "size": 5495,
+      "sha256": "c9776c04cbe9f1b4304af52c121259282191c33f76f70a32f1b4d4c33eccc2f8"
+    },
+    "art/mature_face_bark_v144/derive_bark.py": {
+      "size": 2871,
+      "sha256": "c4407a5fe900772afcd3d85917daa08ddf5f8aff12be2d15b564e7fb9a18cd0b"
+    },
+    "art/mature_face_bark_v144/PROVENANCE.md": {
+      "size": 726,
+      "sha256": "7461339c2869150364e51ef125a805650d0d2176805b34603bbb01243f3110aa"
+    },
+    "assets/cosmic/mature_face_bark/mature_bark_color.jpg": {
+      "size": 606601,
+      "sha256": "887b87e1d99af53336f420a87879b7b0f6eaa0adf957421df2245c5d26878a8c"
+    },
+    "assets/cosmic/mature_face_bark/mature_bark_color.jpg.import": {
+      "size": 815,
+      "sha256": "fc59559f3d94ec9709c94d14acd850e5a6504a9b8beeb1f856364c729ea9be3d"
+    },
+    "assets/cosmic/mature_face_bark/mature_bark_normal.jpg": {
+      "size": 865439,
+      "sha256": "8b1c98828f1de6ec423de61ee2aedba6853d531fccae34ee6e766e1f7dd4dee0"
+    },
+    "assets/cosmic/mature_face_bark/mature_bark_normal.jpg.import": {
+      "size": 817,
+      "sha256": "3f6218e0e8e1fa6ea67b0184a5b2529cfc88ffa57f087ac2b26ffe6d400e7b24"
+    },
+    "assets/cosmic/mature_face_bark/mature_moss_color.jpg": {
+      "size": 493549,
+      "sha256": "ffca0860e4076e899c510d89fec454d62048e71beeb36ecf872b2a3f17476beb"
+    },
+    "assets/cosmic/mature_face_bark/mature_moss_color.jpg.import": {
+      "size": 815,
+      "sha256": "0225517dee662f52d8eade967aac5fc855a5ddd8e5412a553cbd6d43725c0de4"
     }
   }
 }
