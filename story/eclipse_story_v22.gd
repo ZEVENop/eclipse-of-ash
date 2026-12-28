@@ -327,3 +327,38 @@ func ending_text(c,choice:String)->Dictionary:
  if choice=="covenant":
   return {"title":"THE NAMES RETURN","body":"Three living voices speak the lost names. The pact unravels; dawn returns without a crown to own it. The old fires burn for those who never came home.","covenant":false}
  return {}
+
+## Optional read-only evidence log. Every page is derived from an earned
+## flag in the same campaign save; no new rewards, grind or hidden spoilers.
+func recovered_memories(c)->Array[Dictionary]:
+ var found:Array[Dictionary]=[]
+ if not (simple_knight and guided_start and enabled(c)):return found
+ if awakening_stage>0:found.append({"title":"THE NAMELESS","body":"You survived the betrayal beside Thornwick's fire. Your crest is scorched, your name missing. Your arm feels like iron."})
+ if c.tavernkeeper:found.append({"title":"MARA'S EMPTY CHAIR","body":"Mara remembers a coat she mended, not the man wearing it. The soldiers returned as strangers to their own families."})
+ if c.riel:found.append({"title":"THE ERASED CARD","body":"Riel found a card with no name. The moon took more than the dead; the missing identities can be traced through the crown's orders."})
+ if debt_phase>=Debt.RECOVER_PATCH:found.append({"title":"IVO AT THE BELL","body":"Ivo remembers his mother, but she does not recognize him. He rings the old bridge bell for soldiers still trying to return."})
+ if debt_phase>=Debt.RETURN_MARA:found.append({"title":"THREE RED STITCHES","body":"The torn coat patch bears three crooked red stitches. It is something the moon could not erase."})
+ if debt_phase>=Debt.VISIT_BRANN:found.append({"title":"A HOME WITHOUT A SON","body":"Even with the patch, Mara cannot recover her son's face. The missing names are not ordinary memories."})
+ if debt_phase==Debt.COMPLETE:found.append({"title":"BRANN'S IRON","body":"Brann remembers a child's hand, not his face. His iron reinforcement carries a promise that something real can outlast the curse."})
+ if c.scouts>=3:found.append({"title":"THE ROYAL PATROL","body":"The broken road was guarded by soldiers carrying royal orders. The crown has a hand in the disappearing names."})
+ if c.fiend:found.append({"title":"THE WATCHER FALLS","body":"The valley watcher protected the crown's seal. Its defeat opened the road to the iron proof."})
+ if c.sigil:found.append({"title":"THE SIGIL OF IRON","body":"The recovered seal bears Aurelian's mark. The betrayal belongs to the court, not merely the creatures beneath it."})
+ if c.undead>=2 and c.elites>=2:found.append({"title":"THE NAMELESS DEAD","body":"The Bone Knight and Necromancer guarded the bargain's second half. The cave held soldiers the crown had left without names."})
+ if c.beacon:found.append({"title":"THE LAST OATH","body":"Obsidian Keep's beacon answered your promise. The moon can erase a ledger entry, but it has not erased the old oath."})
+ if c.warden:found.append({"title":"THE BROKEN OATH","body":"The Hollow Winged Knight tore the ledger apart. The moon chained him to the breach; now the way to its keepers lies open."})
+ if c.vespera:found.append({"title":"THE ASHEN ROAD","body":"The Crimson Banshee has fallen beyond the Demon Portal. The road leads deeper into the custody of the missing names."})
+ if c.marrow:found.append({"title":"THE BLIGHTED ROLL","body":"The Plague Lord guarded a roll of stolen names. Your path leads from the ash fields toward the nameless souls."})
+ if c.kaelen:found.append({"title":"THE LOST SOULS","body":"The Soul Reaper collected lost identities among the Obsidian Spires. The refuge fire remains a place of rest."})
+ if c.regent:found.append({"title":"THE FALSE OATH","body":"The Fallen Archangel protected the throne gate. The old promise has broken, and the ruined royal city lies beyond."})
+ if c.demon_ignis:found.append({"title":"THE LOST ARMY","body":"General Malakor reduced soldiers to names on a ledger. His defeat ends the army's false promise."})
+ if c.demon_king and c.all_lords_defeated():found.append({"title":"THE LEDGER'S KEEPER","body":"The Demon King is gone. Your name was one of many taken. The beacon now awaits the fate of the bargain."})
+ if witness_count()>0:
+  var names:Array[String]=[]
+  for k in ["keeper","riel","gnome","forge","king"]:
+   if witnesses.has(k):names.append(str(WITNESSES[k]).split(" · ")[0])
+  found.append({"title":"LIVING TESTIMONY","body":"Sworn testimony recorded: "+", ".join(names)+". These are the voices you have actually heard."})
+ match c.ending:
+  "freedom":found.append({"title":"A DAWN WITHOUT NAMES","body":"You broke the moon's pact. The living are free, but the forgotten dead have lost their last witness."})
+  "throne":found.append({"title":"THE IRON WITNESS","body":"You inherited the watchful moon. The legions stand down; the future of the kingdom depends upon your mercy."})
+  "covenant":found.append({"title":"THE NAMES RETURN","body":"Three living voices spoke the missing names. Dawn has returned without a crown to own it."})
+ return found

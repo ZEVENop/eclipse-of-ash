@@ -61,6 +61,22 @@ var story_journal_objective:Label
 var story_journal_lore:Label
 var story_journal_witnesses:Label
 var story_journal_state:Dictionary={}
+var story_journal_enabled:=false
+var story_memories:Array[Dictionary]=[]
+var story_memories_open:=false
+var story_memory_index:=0
+var story_memory_button:Button
+var story_memory_panel:ColorRect
+var story_memory_number:Label
+var story_memory_title:Label
+var story_memory_body:Label
+var story_memory_prev:Button
+var story_memory_next:Button
+var story_memory_touch_index:=-1
+var story_memory_touch_button:Button
+var story_memory_touch_start:=Vector2.ZERO
+var story_memory_dragged:=false
+var story_memory_emulated:=false
 var selected_destination: = ""
 var creator_warp_button: Button
 var creator_warp_target: = Vector3.ZERO
@@ -774,6 +790,26 @@ func make_modals() -> void :
 	for n in story_journal_panel.get_children():
 		if n is Control:n.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	story_journal_panel.hide()
+	# A second read-only page uses the same unused right margin; the map,
+	# quest journal geometry, waypoint buttons and world controls never move.
+	story_memory_button=button(map_modal,"MEMORIES",Vector2(800,83),Vector2(148,40),_toggle_story_memories,.5,.5)
+	story_memory_button.hide()
+	story_memory_panel=panel(map_modal,Color(.04,.035,.045,.94),Vector2(800,130),Vector2(148,350),.5,.5)
+	story_memory_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	label(story_memory_panel,"RECOVERED MEMORIES",Vector2(5,8),Vector2(138,21),11,HORIZONTAL_ALIGNMENT_CENTER).add_theme_color_override("font_color",Color("#d8bd83"))
+	story_memory_number=label(story_memory_panel,"",Vector2(8,34),Vector2(132,23),12,HORIZONTAL_ALIGNMENT_CENTER)
+	story_memory_number.add_theme_color_override("font_color",Color("#d8bd83"))
+	story_memory_title=label(story_memory_panel,"",Vector2(8,64),Vector2(132,47),13,HORIZONTAL_ALIGNMENT_CENTER)
+	story_memory_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	story_memory_title.add_theme_color_override("font_color",Color("#eee1c4"))
+	story_memory_body=label(story_memory_panel,"",Vector2(9,124),Vector2(130,159),12)
+	story_memory_body.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	story_memory_body.vertical_alignment=VERTICAL_ALIGNMENT_TOP
+	story_memory_prev=button(story_memory_panel,"PREV",Vector2(7,288),Vector2(64,43),func():_move_story_memory(-1))
+	story_memory_next=button(story_memory_panel,"NEXT",Vector2(77,288),Vector2(64,43),func():_move_story_memory(1))
+	for n in story_memory_panel.get_children():
+		if n is Label:n.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	story_memory_panel.hide()
 	settings_modal = container()
 	modal_back(settings_modal)
 	settings_backplate = panel(settings_modal, Color(0.06, 0.047, 0.102, 0.94), Vector2(277, 48), Vector2(406, 352), 0.5, 0.5)
@@ -995,7 +1031,8 @@ func toggle_pause() -> void :
 
 func set_story_journal(enabled:bool,objective:String,lore:String,witness_count:int,oath:String,witness_goal:int=5)->void:
 	if not is_instance_valid(story_journal_panel):return
-	story_journal_panel.visible=enabled
+	story_journal_enabled=enabled
+	story_journal_panel.visible=enabled and not story_memories_open
 	if not enabled:return
 	var state:Dictionary={"goal":objective,"lore":lore,"witnesses":witness_count,"oath":oath,"witness_goal":witness_goal}
 	if state==story_journal_state:return
@@ -1004,6 +1041,84 @@ func set_story_journal(enabled:bool,objective:String,lore:String,witness_count:i
 	story_journal_lore.text=lore if not lore.is_empty() else "Your story remains in your hands."
 	var vow:String="Unsworn" if oath.is_empty() else ("Protect the living" if oath=="protect" else "Expose the crown")
 	story_journal_witnesses.text="Testimonies %d/%d\nOath: %s"%[mini(witness_count,witness_goal),witness_goal,vow]
+
+
+func set_story_memories(entries:Array[Dictionary])->void:
+	if not is_instance_valid(story_memory_button):return
+	var available:bool=story_journal_enabled and not creator_mode and not entries.is_empty()
+	if not available:
+		story_memories_open=false
+		story_memories.clear()
+		story_memory_index=0
+		story_memory_button.hide();story_memory_panel.hide()
+		story_journal_panel.visible=story_journal_enabled
+		return
+	story_memory_button.show()
+	if story_memories!=entries:
+		story_memories=entries.duplicate(true)
+		story_memory_index=clampi(story_memory_index,0,story_memories.size()-1)
+		_refresh_story_memory()
+	story_memory_panel.visible=story_memories_open
+	story_journal_panel.visible=story_journal_enabled and not story_memories_open
+
+func _refresh_story_memory()->void:
+	if story_memories.is_empty():return
+	var entry:Dictionary=story_memories[story_memory_index]
+	story_memory_button.text="CURRENT QUEST" if story_memories_open else "MEMORIES · %d"%story_memories.size()
+	story_memory_number.text="%d / %d RECOVERED"%[story_memory_index+1,story_memories.size()]
+	story_memory_title.text=str(entry.title)
+	story_memory_body.text=str(entry.body)
+	story_memory_prev.disabled=story_memory_index==0
+	story_memory_next.disabled=story_memory_index>=story_memories.size()-1
+
+func _toggle_story_memories()->void:
+	if modal!="map" or story_memories.is_empty():return
+	story_memories_open=not story_memories_open
+	if story_memories_open:story_memory_index=story_memories.size()-1
+	story_memory_panel.visible=story_memories_open
+	story_journal_panel.visible=story_journal_enabled and not story_memories_open
+	_refresh_story_memory()
+
+func _move_story_memory(direction:int)->void:
+	if not story_memories_open:return
+	story_memory_index=clampi(story_memory_index+direction,0,story_memories.size()-1)
+	_refresh_story_memory()
+
+func _memory_hit(b:Button,point:Vector2)->bool:
+	return is_instance_valid(b) and not b.disabled and b.is_visible_in_tree() and Rect2(Vector2.ZERO,b.size).has_point(b.get_global_transform_with_canvas().affine_inverse()*point)
+
+func _clear_memory_touch()->void:
+	story_memory_touch_index=-1
+	story_memory_touch_button=null
+	story_memory_dragged=false
+
+func _input(event:InputEvent)->void:
+	# Only claim native touches that begin on the three archive controls.
+	# Map panning and the existing waypoint/quest controls retain their input.
+	if modal!="map" or not is_instance_valid(story_memory_button) or not story_memory_button.is_visible_in_tree():
+		_clear_memory_touch();story_memory_emulated=false;return
+	if event is InputEventScreenTouch:
+		if event.canceled:
+			if story_memory_touch_index==event.index:_clear_memory_touch();get_viewport().set_input_as_handled()
+			return
+		if event.pressed and story_memory_touch_index==-1:
+			story_memory_emulated=false
+			for b in [story_memory_button,story_memory_prev,story_memory_next]:
+				if _memory_hit(b,event.position):
+					story_memory_touch_index=event.index;story_memory_touch_button=b;story_memory_touch_start=event.position;story_memory_dragged=false;story_memory_emulated=true
+					get_viewport().set_input_as_handled();break
+		elif not event.pressed and event.index==story_memory_touch_index:
+			var b:Button=story_memory_touch_button
+			var activate:bool=not story_memory_dragged and story_memory_touch_start.distance_to(event.position)<=14.0 and _memory_hit(b,event.position)
+			_clear_memory_touch();get_viewport().set_input_as_handled()
+			if activate:b.pressed.emit()
+	elif event is InputEventScreenDrag and event.index==story_memory_touch_index:
+		if story_memory_touch_start.distance_to(event.position)>14.0:story_memory_dragged=true
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.device==InputEvent.DEVICE_ID_EMULATION:
+		if story_memory_emulated or _memory_hit(story_memory_button,event.position) or _memory_hit(story_memory_prev,event.position) or _memory_hit(story_memory_next,event.position):
+			get_viewport().set_input_as_handled()
+			if not event.pressed:story_memory_emulated=false
 
 func open_overlay(kind: String) -> void :
 	if mode != "menu" and mode != "play": return
@@ -1029,6 +1144,11 @@ func close_overlay() -> void :
 	pending_start = false
 	modal = ""
 	if is_instance_valid(map_modal): map_modal.hide()
+	story_memories_open=false
+	_clear_memory_touch();story_memory_emulated=false
+	if is_instance_valid(story_memory_panel):story_memory_panel.hide()
+	if is_instance_valid(story_journal_panel):story_journal_panel.visible=story_journal_enabled
+	if is_instance_valid(story_memory_button) and not story_memories.is_empty():_refresh_story_memory()
 	if is_instance_valid(settings_modal): settings_modal.hide()
 	if is_instance_valid(class_modal): class_modal.hide()
 	if is_instance_valid(merchant_modal): merchant_modal.clear()
