@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C71-Simple-Personal-NPC-Mystery-Mobile-Talk",
-  "native_regressions": "127/127 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C72-Simple-Chapter-Story-Journal",
+  "native_regressions": "128/128 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 13739,
-      "sha256": "8b453f266066e17a0b9be50645a8fa9bfe7120f3a64f8bd08857927cf4f13e9d"
+      "size": 14155,
+      "sha256": "9b0bd1f0056d787d5693bb2789c498a8c7289b11b568a9be82fd7a5b7da7e7ef"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17067,8 +17067,8 @@
       "sha256": "afd414c5a82b56547618a61310a0a3a4468effd6928d4a6a6c17a2639cba1f01"
     },
     "story/campaign.gd": {
-      "size": 11392,
-      "sha256": "6fc8941d977ccf3775538e2a16b81f60a6e7a5cac95f7122476d3256fddcb6b4"
+      "size": 12644,
+      "sha256": "38e6d786911f66ad15a53a795aef5994e5a73ea5fa391e7bfce664eb2eb20b5b"
     },
     "story/campaign.gd.uid": {
       "size": 20,
@@ -19737,6 +19737,10 @@
     "tests/story_npc_talk_touch_v123.gd": {
       "size": 5938,
       "sha256": "c149c6830787a7da38def70685eb1b5c8d89a5729f613add35cb71d5991b1bc4"
+    },
+    "tests/story_chapter_clues_v124.gd": {
+      "size": 3716,
+      "sha256": "9b746ee6818418a6f38795430f234ef55c0b04b84ef05173efb5b17cf18fd856"
     }
   }
 }
