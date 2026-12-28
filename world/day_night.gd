@@ -205,6 +205,7 @@ func _apply_state() -> void :
 		fill.light_energy = lerpf((0.28 if story_chiaroscuro else 0.43), (0.19 if daylight_art_v45 else 0.24), daylight)
 		if simple_day_grade and daylight_art_v45:fill.light_energy=lerpf(fill.light_energy,.36,daylight)
 	var world:=get_parent()
+	if world and world.has_method("update_simple_settlement_grade"):world.update_simple_settlement_grade(daylight)
 	if world and "terrain_fill" in world and is_instance_valid(world.terrain_fill):
 		world.terrain_fill.set_simple_road_daylight(daylight if simple_day_grade and daylight_art_v45 else 0.)
 	if is_instance_valid(sun_node) and sun_node.has_method("set_atmospheric_state"): sun_node.set_atmospheric_state(solar_direction.y, day_count, hour)

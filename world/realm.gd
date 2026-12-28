@@ -45,6 +45,7 @@ var villagers: Array[Dictionary] = []
 var street_props: Array[Node3D] = []
 var puddles: Array[MeshInstance3D] = []
 var grounded_materials: Dictionary = {}
+var settlement_day_grade:RefCounted
 var guided_ashlar_enabled:=false
 var guided_ashlar_originals:Dictionary={}
 var story_gate_detail:Node3D
@@ -1730,6 +1731,15 @@ func batch_road_visuals() -> void :
 	road_visual_rows.clear()
 	road_visual_stats = {"rows": source_rows, "batched_rows": removable.size(), "original_meshes": source_meshes, "instances": instances, "batch_calls": groups.size()}
 	print("ROAD_BATCH ", road_visual_stats)
+
+func set_simple_settlement_grade(enabled:bool,villages:Node3D)->void:
+	if enabled and settlement_day_grade==null:
+		settlement_day_grade=load("res://world/settlement_day_grade_v147.gd").new()
+		settlement_day_grade.setup(self,villages)
+	if settlement_day_grade!=null:settlement_day_grade.set_requested(enabled,float(day_night.daylight) if is_instance_valid(day_night) else 1.)
+
+func update_simple_settlement_grade(daylight:float)->void:
+	if settlement_day_grade!=null:settlement_day_grade.refresh(daylight)
 
 func set_simple_canopy(enabled:bool)->void:
 	if is_instance_valid(terrain_fill):terrain_fill.set_simple_canopy(enabled)

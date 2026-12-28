@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C94-Fallen-Forged-Visor",
-  "native_regressions": "150/150 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C95-Grounded-Settlement-Daylight",
+  "native_regressions": "151/151 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 24804,
-      "sha256": "087fb6276b18d43953f70d17933e221dfd5a06b912eaf83efac7c07ac4ce390a"
+      "size": 25382,
+      "sha256": "88a75b24d45a87f3d6987d58a9462beb359d6827b2597ed38aa19afc21b8f97d"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 147262,
-      "sha256": "0a3b969a897ee5f311f60fdf9c0b439eadb9ee6ca342ecaa2cd7268237588fe8"
+      "size": 147456,
+      "sha256": "9b16cd9558e61920999bf02b353b49b2f8d1156b41fea96122fefb1b1c109a85"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19075,8 +19075,8 @@
       "sha256": "d210f465a6a94d0a837a81514dca8755adf190ca9726bf62577fac4ba1f04c13"
     },
     "world/day_night.gd": {
-      "size": 11148,
-      "sha256": "f09652af3862d1594b67f9e162f698594d732ef30406ea9bf2742f0c2bac1dae"
+      "size": 11260,
+      "sha256": "069b9781afb7342e35e6bbe2fd605df6069579a95d0cab953711117efac4ec2a"
     },
     "world/day_night.gd.uid": {
       "size": 18,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 96803,
-      "sha256": "4e358c55c48d9cb659b5d2a8d4f533669dc3b63c9b77919fbfa1d6a2c4669678"
+      "size": 97347,
+      "sha256": "bd94f9838598be31f964ba425efd0d2c1dba284860e99dfd4de3a07aa7c09be2"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -20261,6 +20261,18 @@
     "art/fallen_visor_v146/verify_apertures.py": {
       "size": 2156,
       "sha256": "48533b8ca55732da0bfc8cbdbdec198b292c285a86cb255ea83317324ad3b529"
+    },
+    "world/settlement_day_grade_v147.gd": {
+      "size": 3963,
+      "sha256": "3f74b736272d110b63f6af10b84af026dc0a2ec73e7fbbc46e5bd91f0c971bd7"
+    },
+    "tests/story_settlement_day_grade_v147.gd": {
+      "size": 7253,
+      "sha256": "f2acddd9e8eea48c965fdc8d128f21290c332cacff132b374406492f29f353a0"
+    },
+    "art/settlement_grade_v147/PROVENANCE.md": {
+      "size": 700,
+      "sha256": "ce44f7e4924c6377bd33d820dd7bd03a97f331cd41908460653368e58e34525c"
     }
   }
 }
