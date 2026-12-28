@@ -3,6 +3,14 @@ extends RefCounted
 ## native skeletal conversation motion. No gameplay movement or quest logic.
 const ROOT:String="res://assets/actors/story_npc_v22/"
 const BASE:String="res://assets/actors/"
+# Original C81 two-part voice joins. The long planned silence gets a real
+# listening/breathing idle pose, rather than the same looping speech gesture.
+# Second phrases are acted more restrainedly; the original sound/jaw is unchanged.
+const RECALL_STAGING:Dictionary={
+ "ivo_recalled_homecoming":[2.0,3.8,.63],
+ "mara_recalled_homecoming":[5.68,7.33,.68],
+ "king_recalled_bargain":[6.0,7.3,.66]
+}
 const HEIGHTS:Dictionary={"mara":1.76,"riel":1.73,"sera":1.73,"brann":1.76,"ivo":1.09,"aurelian":1.94}
 const FALLBACK:Dictionary={"mara":"villager","riel":"riel","sera":"mage","brann":"villager","ivo":"gnome","aurelian":"royal_king"}
 static func role_for(id:String)->String:
@@ -71,7 +79,11 @@ static func begin_dialogue(actor:Node3D)->void:
   r.release_action()
   if _talk_clip(r):r.play_state("talk",0.0,.22,true);r.player.speed_scale=.78
   else:r.play_state("idle",0.0,.2,true)
-static func tick_dialogue(actor:Node3D,mouth:float=0.0,dt:float=.016,speaking:bool=false)->void:
+static func set_recalled_page(actor:Node3D,cue:String)->void:
+ if not is_instance_valid(actor):return
+ if RECALL_STAGING.has(cue):actor.set_meta("npc_recalled_page",cue)
+ elif actor.has_meta("npc_recalled_page"):actor.remove_meta("npc_recalled_page")
+static func tick_dialogue(actor:Node3D,mouth:float=0.0,dt:float=.016,speaking:bool=false,playback:float=-1.0)->void:
  if is_instance_valid(actor) and actor.has_meta("npc_voice_mesh"):
   var face:MeshInstance3D=actor.get_meta("npc_voice_mesh")
   var jaw:int=int(actor.get_meta("npc_voice_jaw",-1))
@@ -80,12 +92,25 @@ static func tick_dialogue(actor:Node3D,mouth:float=0.0,dt:float=.016,speaking:bo
    face.set_blend_shape_value(jaw,amount)
  var r=rig_for(actor)
  if r==null or not is_instance_valid(r.player):return
+ if actor.has_meta("npc_recalled_page") and _talk_clip(r) and r.has("idle"):
+  var stage:Array=RECALL_STAGING[str(actor.get_meta("npc_recalled_page"))]
+  # Timing follows the actual audible voice clock, not physics frames.
+  # An interrupted or finished recollection leaves the actor breathing
+  # naturally while the player reads. Switching pages restores old behavior.
+  var quiet:bool=not speaking or playback<0.0 or (playback>=float(stage[0]) and playback<float(stage[1]))
+  var state:String="idle" if quiet else "talk"
+  if not r.action_locked and r.current_state!=state:
+   r.play_state(state,0.0,.27,true)
+  if r.current_state==state:
+   r.player.speed_scale=1.0 if quiet else (float(stage[2]) if playback>=float(stage[1]) else .78)
+  return
  if not r.action_locked and r.current_state!="talk" and _talk_clip(r):
   r.play_state("talk",0.0,.2,true)
   r.player.speed_scale=.78
 static func end_dialogue(actor:Node3D)->void:
  if not is_instance_valid(actor):return
  actor.remove_meta("npc_conversation")
+ if actor.has_meta("npc_recalled_page"):actor.remove_meta("npc_recalled_page")
  if actor.has_meta("npc_voice_mesh"):
   var face:MeshInstance3D=actor.get_meta("npc_voice_mesh")
   var jaw:int=int(actor.get_meta("npc_voice_jaw",-1))

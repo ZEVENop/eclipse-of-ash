@@ -186,12 +186,15 @@ func play_dialogue(id:String)->bool:
 func has_active_dialogue()->bool:
 	return enabled and is_instance_valid(dialogue_voice) and dialogue_voice.playing and not dialogue_cue.is_empty()
 
+func dialogue_playback_time()->float:
+	if not has_active_dialogue():return -1.0
+	# Synchronize to audible playback, not a game-world clock.
+	return dialogue_voice.get_playback_position()+AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency()
+
 func dialogue_mouth_amount()->float:
 	if not has_active_dialogue():return 0.0
-	# Synchronize to audible playback, not a game-world clock. A silent
-	# breath/pause or stopped voice closes the jaw.
-	var t:float=dialogue_voice.get_playback_position()+AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency()
-	return VoiceEnvelope.sample(dialogue_cue,t)
+	# A silent breath/pause or stopped voice closes the jaw.
+	return VoiceEnvelope.sample(dialogue_cue,dialogue_playback_time())
 
 func _dialogue_finished()->void:
 	if not dialogue_cue.is_empty() and is_instance_valid(loops):loops.volume_db=dialogue_bgm_volume

@@ -916,7 +916,7 @@ func _physics_process(dt: float) -> void :
 		last_nav_update=.19
 		if ui.modal=="dialogue":
 			var speaking:bool=is_instance_valid(sound) and sound.has_active_dialogue()
-			NPCPresentation.tick_dialogue(npc_focused_actor,sound.dialogue_mouth_amount() if speaking else 0.0,dt,speaking)
+			NPCPresentation.tick_dialogue(npc_focused_actor,sound.dialogue_mouth_amount() if speaking else 0.0,dt,speaking,sound.dialogue_playback_time() if speaking else -1.0)
 		if ui.modal == "map" and ui.full_map.has_method("set_hostiles"):
 			ui.full_map.set_hostiles(battle.enemies if not campaign.chill else [])
 			ui.set_story_journal(campaign.story.guided_start and not campaign.chill and not campaign.survival,campaign.goal(),campaign.quest_lore(),campaign.story.witness_count(),campaign.story.oath,3 if campaign.story.simple_knight and campaign.story.guided_start and campaign.quest_id()=="final" else 5)
@@ -2583,6 +2583,7 @@ func _npc_page(response:String="",voice_id:String="") -> void:
 	npc_dialogue.show_dialogue(who,role,response if not response.is_empty() else line,options)
 	if is_instance_valid(sound):
 		var selected_voice:String=voice_id if not response.is_empty() else str(story_page.get("voice",""))
+		NPCPresentation.set_recalled_page(npc_focused_actor,selected_voice if campaign.story.simple_knight and campaign.story.guided_start else "")
 		if not selected_voice.is_empty():sound.play_dialogue(selected_voice)
 		else:sound.stop_dialogue()
 

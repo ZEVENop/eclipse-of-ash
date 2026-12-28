@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C81-Original-Recalled-Voices",
-  "native_regressions": "137/137 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C82-Recollection-Performance-Staging",
+  "native_regressions": "138/138 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 18193,
-      "sha256": "5c8b03275e47bb07e4185767f072f83fab08460e9cd20760fa579c6938bc6cb1"
+      "size": 18611,
+      "sha256": "bb6cd8c46870870cb68938c53a534774951a00fb65e55c1ee9028723b98f7177"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16911,8 +16911,8 @@
       "sha256": "444b81cf6be5e108f72190e111429b8da042237b1ecbc9fb3ca5331dafc5a23b"
     },
     "audio/soundscape.gd": {
-      "size": 9795,
-      "sha256": "e530c4b573e4a606319a5daefab97e03cad299149535e54770119b85953f21f1"
+      "size": 9894,
+      "sha256": "6b6a3b310f06cc7eb53d810869bf539dc7518744e8dc4cded5db8fe90d36d56c"
     },
     "audio/soundscape.gd.uid": {
       "size": 20,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 140871,
-      "sha256": "c570ad5ec8e13e4877b8b851e6b90c2102b0bb952468e69d3de09fb7891bd781"
+      "size": 141066,
+      "sha256": "5571b39cf27d37be82d1859a955b21f4e3b4add991e8f58c3cb5c79c1a34e740"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19247,8 +19247,8 @@
       "sha256": "5260c0dc52e19f55e518c01047def0a474e9321bd025404a42d5ffd594bda770"
     },
     "world/npc_presentation_v22.gd": {
-      "size": 5252,
-      "sha256": "ce933f0a75b60eb0eb32b0313868f9ae700c51f3510ecd8ab6b7222977925f10"
+      "size": 6748,
+      "sha256": "4436bf37e7735de6249926d0622d8b511ba39abe9cb73e90adcf5416bdc681ef"
     },
     "world/obsidian_interior.gd": {
       "size": 31165,
@@ -19809,6 +19809,10 @@
     "assets/sound/story/king_recalled_bargain.ogg.import": {
       "size": 438,
       "sha256": "8251b4d41419d0ac0e080fa97feb079308b50a89c2a5dac5531f08115e29955f"
+    },
+    "tests/story_recollection_staging_v134.gd": {
+      "size": 9707,
+      "sha256": "33de2b48ffd689a06c4bf86a4fb8ab7016f4101058129b3138687b57f5441409"
     }
   }
 }
