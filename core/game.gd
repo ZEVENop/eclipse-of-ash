@@ -16,6 +16,7 @@ const Campaign = preload("res://story/campaign.gd")
 const Actor = preload("res://combat/actor.gd")
 const Battle = preload("res://combat/battle.gd")
 const HUD = preload("res://ui/hud.gd")
+const CheckpointSlots = preload("res://core/checkpoint_slots.gd")
 const Intro = preload("res://cutscenes/eclipse_intro.gd")
 const Castle = preload("res://world/obsidian_interior.gd")
 const Beacon = preload("res://world/eclipse_beacon.gd")
@@ -575,6 +576,8 @@ func action(n: String) -> void :
 		survival.activate();ui.set_creator_one_hit(creator_build);start_game(false, true);return
 	if n == "survival_continue" and mode == "menu":
 		_load_checkpoint(true);return
+	if n == "chill_continue" and mode == "menu":
+		_load_checkpoint(false,true);return
 	if n in ["quality_low", "quality_medium", "quality_high"]:
 		realm.set_quality(n.trim_prefix("quality_"))
 		if is_instance_valid(rain): rain.amount = 120 if n == "quality_low" else (220 if n == "quality_medium" else 400)
@@ -2187,9 +2190,9 @@ func _rest_at(fire: Node3D) -> void :
 	battle.stamina = 100
 	battle.flasks = 3
 	battle.invulnerability = 1.5
-	_save_checkpoint()
+	var saved:bool=_save_checkpoint()
 	sound.cue("crackle", fire.position, -13)
-	message = "Rested · HP / MP / Flasks restored · Checkpoint saved"
+	message = "Rested · HP / MP / Flasks restored · Checkpoint saved" if saved else "Rested · Checkpoint could not be saved"
 	message_timer = 2.8
 
 func _end_rest() -> void :
@@ -2312,8 +2315,8 @@ func _interact() -> void :
 				battle.mana = battle.max_mana
 				battle.stamina = 100
 				battle.flasks = 3
-				_save_checkpoint()
-				message = "Rested · Health restored · Checkpoint saved"
+				var saved:bool=_save_checkpoint()
+				message = "Rested · Health restored · Checkpoint saved" if saved else "Rested · Checkpoint could not be saved"
 			_:
 				if p.is_empty() and interiors.exit_trigger(interior_kind, hero.position): _leave_interior()
 				else: message = str(p.get("title", "Approach a vendor, RIEL, or the doorway."))
@@ -2722,7 +2725,7 @@ func _on_story_milestone(chapter_changed:bool) -> void:
 		message=lore if not lore.is_empty() else campaign.goal()
 		message_timer=4.0
 
-func _save_checkpoint(keep_position:bool=false) -> void :
+func _save_checkpoint(keep_position:bool=false) -> bool:
 	if is_instance_valid(sky_waygates) and sky_waygates.is_visiting():keep_position=true
 	var p: Vector3 = interiors.exit_spawn(interior_kind) if not interior_kind.is_empty() else (saved_checkpoint if swimming else hero.position)
 	if keep_position:
@@ -2732,8 +2735,12 @@ func _save_checkpoint(keep_position:bool=false) -> void :
 		saved_checkpoint = Vector3(p.x, _floor_y(p), p.z)
 		if _in_demon_realm() and demon_realm.guided_camp_enabled:saved_demon_checkpoint=saved_checkpoint
 	var in_survival: bool = is_instance_valid(survival) and survival.active
-	var f: = FileAccess.open("user://eclipse_survival.save" if in_survival else "user://eclipse_blade.save", FileAccess.WRITE)
-	if not f: return
+	var path:String=CheckpointSlots.write_path(in_survival,campaign.chill)
+	if path.is_empty():
+		push_warning("Checkpoint not written: earlier Chill save could not be preserved.")
+		return false
+	var f: = FileAccess.open(path, FileAccess.WRITE)
+	if not f: return false
 	var checkpoint: Dictionary = {"x": p.x, "y": p.y, "z": p.z, "class": current_class, "chill": campaign.chill, "keeper": campaign.tavernkeeper, "riel": campaign.riel, "fiend": campaign.fiend, "sigil": campaign.sigil, "scouts": campaign.scouts, "warriors": campaign.warriors, "undead": campaign.undead, "elites": campaign.elites, "rode": campaign.rode_storm, "beacon": campaign.beacon, "warden": campaign.warden, "regent": campaign.regent, "vespera": campaign.vespera, "marrow": campaign.marrow, "kaelen": campaign.kaelen, "ending": campaign.ending, "side_defeats": campaign.side_defeats, "world_hour": realm.day_night.get_hour(), "world_day": realm.day_night.day_count, "curse": cursed_colossi.save_state() if is_instance_valid(cursed_colossi) else {}, "health": battle.health, "mana": battle.mana, "max_mana": battle.max_mana, "coins": battle.coins, "xp": battle.experience, "flasks": battle.flasks, "weapon": battle.weapon_level, "armor": battle.armor_level, "loot": economy.save_state() if is_instance_valid(economy) else {}, "survival": survival.save_state() if in_survival else {}}
 	for field in ["demon_ignis", "demon_king", "roster_defeats"]:
 		if field in campaign: checkpoint[field] = campaign.get(field)
@@ -2743,20 +2750,24 @@ func _save_checkpoint(keep_position:bool=false) -> void :
 	if checkpoint["demon_realm"] and saved_surface_checkpoint.is_finite():
 		checkpoint["surface_checkpoint"] = {"x": saved_surface_checkpoint.x, "y": saved_surface_checkpoint.y, "z": saved_surface_checkpoint.z}
 	f.store_string(JSON.stringify(checkpoint))
+	f.flush()
+	var written:bool=f.get_error()==OK
+	f.close()
+	return written
 
-func _load_checkpoint(in_survival: bool = false) -> void :
-	var path: = "user://eclipse_survival.save" if in_survival else "user://eclipse_blade.save"
-	if not FileAccess.file_exists(path):
-		ui.request_start(false, in_survival, in_survival, not in_survival)
+func _load_checkpoint(in_survival: bool = false, in_chill:bool=false) -> void :
+	var path:String=CheckpointSlots.read_path(in_survival,in_chill)
+	if path.is_empty() or not FileAccess.file_exists(path):
+		ui.request_start(in_chill, in_survival, in_survival, not in_survival and not in_chill)
 		return
 	var f: = FileAccess.open(path, FileAccess.READ)
 	if not f:
-		ui.request_start(false, in_survival, in_survival, not in_survival)
+		ui.request_start(in_chill, in_survival, in_survival, not in_survival and not in_chill)
 		return
 	var raw_save:String=f.get_as_text()
 	var d=JSON.parse_string(raw_save)
-	if not d is Dictionary:
-		ui.request_start(false, in_survival, in_survival, not in_survival)
+	if not d is Dictionary or (in_chill and d.get("chill",false)!=true):
+		ui.request_start(in_chill, in_survival, in_survival, not in_survival and not in_chill)
 		return
 	# Keep a private recovery copy of a legacy class save before any future
 	# checkpoint overwrites the normalized four-class identity.

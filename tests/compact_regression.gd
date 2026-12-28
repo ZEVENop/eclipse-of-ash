@@ -185,7 +185,7 @@ func run()->void:
 		game._interact()
 		await frames(5)
 		check(game.resting and game.hero.rig.current_state=="rest" and "Campfire_Rest" in str(game.hero.rig.player.current_animation) and game.battle.health==100 and game.battle.mana==game.battle.max_mana and game.battle.flasks==3,"7. Campfire rest seated rig restores resources at "+str(fire.position))
-		check(FileAccess.file_exists("user://eclipse_blade.save"),"7. Checkpoint written")
+		check(FileAccess.file_exists("user://eclipse_chill.save") and not FileAccess.file_exists("user://eclipse_blade.save"),"7. Chill checkpoint written without creating or overwriting the Story slot")
 		check(not game.ui.action_buttons["strike"].visible and game.ui.action_buttons["talk"].visible,"7. Seated CHILL view hides combat clutter but can stand")
 		game.pitch=.64
 		await frames(15)

@@ -10,6 +10,7 @@ const KingdomMap = preload("res://ui/kingdom_map.gd")
 const MerchantPanel = preload("res://ui/merchant_panel.gd")
 const ClassPreview = preload("res://ui/class_preview.gd")
 const ClassProfiles = preload("res://core/class_profiles.gd")
+const CheckpointSlots = preload("res://core/checkpoint_slots.gd")
 const SELECTOR_SERIF=preload("res://assets/maps/atlas_serif.ttf")
 const DESIGN: = Vector2(960, 540)
 var root: Control
@@ -29,6 +30,7 @@ var target_health:ProgressBar
 var target_back:TextureRect
 var class_button: Button
 var continue_button: Button
+var chill_continue_button:Button
 var class_preview: SubViewportContainer
 var class_preview_label: Label
 var class_title: Label
@@ -310,9 +312,10 @@ func make_menu() -> void :
 	var outbreak: = button(menu, "SURVIVAL  ·  ZOMBIE OUTBREAK", Vector2(485, 218), Vector2(290, 39), func(): request_start(false, true, true), 0.5, 0.5)
 	outbreak.add_theme_color_override("font_color", Color("#b0e6ae"))
 	survival_continue_button = button(menu, "CONTINUE  ·  SURVIVAL", Vector2(485, 263), Vector2(290, 39), func(): action.emit("survival_continue"), 0.5, 0.5)
-	_refresh_continue()
 	button(menu, "OPEN WORLD  ·  ORIGINAL QUESTS", Vector2(330, 314), Vector2(300, 39), func(): request_start(false, false), 0.5, 0.5)
-	button(menu, "CHILL  ·  WALK THE FORGOTTEN REALM", Vector2(330, 359), Vector2(300, 39), func(): request_start(true, false), 0.5, 0.5)
+	button(menu, "CHILL  ·  WALK THE FORGOTTEN REALM", Vector2(185, 359), Vector2(290, 39), func(): request_start(true, false), 0.5, 0.5)
+	chill_continue_button=button(menu, "CONTINUE  ·  CHILL", Vector2(485,359), Vector2(290,39), func(): action.emit("chill_continue"), .5,.5)
+	_refresh_continue()
 	button(menu, "SETTINGS", Vector2(390, 403), Vector2(180, 34), func(): open_overlay("settings"), 0.5, 0.5)
 	# Required attribution for the licensed revised Knight mount geometry.
 	var art_credit:=label(menu,"Horse anatomy: b2przemo · CC BY 3.0 · modified",Vector2(120,445),Vector2(720,19),13,HORIZONTAL_ALIGNMENT_CENTER,.5,.5)
@@ -1073,7 +1076,8 @@ func finish(dead: bool, choice: String = "",story_text:Dictionary={}) -> void :
 
 func _refresh_continue() -> void :
 	if is_instance_valid(continue_button):
-		continue_button.disabled = not FileAccess.file_exists("user://eclipse_blade.save")
+		continue_button.disabled = not CheckpointSlots.has_story()
+	if is_instance_valid(chill_continue_button):chill_continue_button.disabled=not CheckpointSlots.has_chill()
 	if is_instance_valid(survival_continue_button): survival_continue_button.disabled = not FileAccess.file_exists("user://eclipse_survival.save")
 
 func switch(m: String) -> void :
