@@ -104,18 +104,24 @@ void fragment(){
 	glass=ShaderMaterial.new();glass.shader=s
 	var f:=Shader.new();f.code="""shader_type spatial;
 render_mode cull_disabled;
+uniform float blossom_daylight=.35;
 varying vec4 hue;
 varying float wave;
 void vertex(){hue=COLOR;wave=INSTANCE_CUSTOM.r*6.283; float weight=max(0.,VERTEX.y);VERTEX.x+=sin(TIME*1.7+wave)*.045*weight;VERTEX.z+=cos(TIME*1.25+wave)*.03*weight;}
 void fragment(){
- if(UV.y<.06){ALBEDO=vec3(.018,.12,.028);EMISSION=vec3(.015,.045,.018);ROUGHNESS=.95;}
+ if(UV.y<.06){ALBEDO=mix(vec3(.018,.12,.028),vec3(.052,.19,.035),blossom_daylight);EMISSION=vec3(.012,.027,.010)*(1.-blossom_daylight);ROUGHNESS=.95;}
  else{
  vec2 uv=abs(UV-vec2(.5));float dist=length(uv);
  float glitter=pow(max(0.,sin(TIME*3.0+wave*2.4)),14.0);
  float star=(exp(-uv.x*33.)*exp(-uv.y*6.)+exp(-uv.y*33.)*exp(-uv.x*6.))*glitter;
  float center=exp(-dist*12.);
  float petal=.45+.55*max(0.,1.-dist*1.9);
- ALBEDO=hue.rgb*petal; EMISSION=hue.rgb*(.22+center*.85+glitter*.22)+vec3(.57,.72,1.)*star*.59;ROUGHNESS=.63;
+ vec3 natural=mix(hue.rgb*.77,vec3(.67,.61,.56),.53);
+ vec3 edge=natural*petal;
+ ALBEDO=mix(hue.rgb*.62*petal,mix(edge,vec3(.79,.59,.25),center*.68),blossom_daylight);
+ float lunar=1.-blossom_daylight;
+ EMISSION=(hue.rgb*(.12+center*.41+glitter*.09)+vec3(.57,.72,1.)*star*.20)*lunar;
+ ROUGHNESS=.71;
  }
 
 }
@@ -638,7 +644,9 @@ func _process(dt:float)->void:
 	clock+=dt;tick_clock+=dt
 	if tick_clock<.10:return
 	tick_clock=0.0
-	if is_instance_valid(realm) and is_instance_valid(realm.day_night):update_castle_lighting(1.0-realm.day_night.daylight)
+	if is_instance_valid(realm) and is_instance_valid(realm.day_night):
+		update_castle_lighting(1.0-realm.day_night.daylight)
+		if is_instance_valid(flower_mat):flower_mat.set_shader_parameter("blossom_daylight",realm.day_night.daylight)
 	var camera:=get_viewport().get_camera_3d()
 	if not camera:return
 	for g in lod_groups:

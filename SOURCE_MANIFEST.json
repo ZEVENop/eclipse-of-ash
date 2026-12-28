@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C86-Moonwake-Skiff",
-  "native_regressions": "142/142 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C87-MoonLake-Fresnel-Shore",
+  "native_regressions": "143/143 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 20391,
-      "sha256": "735e461eae94cd149cae3c2bfd04f5d00e0e100dcdeccc0443e11afbe60d99a0"
+      "size": 20921,
+      "sha256": "cf7ab0e6ce220cf7b53df787f4cee1d753e109114f7e132a5af4c1f46e71fec2"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19243,8 +19243,8 @@
       "sha256": "d740122344b5059e8aeef9b91b8305d66ca98755d3124565fcc70093fe5c55ab"
     },
     "world/moon_lake_v13.gd": {
-      "size": 7526,
-      "sha256": "5260c0dc52e19f55e518c01047def0a474e9321bd025404a42d5ffd594bda770"
+      "size": 8381,
+      "sha256": "adf9aeeea7c229abd46fd3b3325d3f6673f33f3d8482de6c5ed13b9c26b89684"
     },
     "world/npc_presentation_v22.gd": {
       "size": 6748,
@@ -19291,8 +19291,8 @@
       "sha256": "a6c6e7811a146a45e6cd188cd2467abb9d76ca93a576f139ae7069edb86ee31a"
     },
     "world/retro_world.gd": {
-      "size": 36610,
-      "sha256": "e12f61753c143b4cead9c16efb76ab3aa331499eb995e7c5443d5bc38cec3b4f"
+      "size": 37015,
+      "sha256": "0c5cc1b171f73d0a8d3e8d91cc1f5e6901ef15349b3a3020528c99b2d249dbea"
     },
     "world/retro_world.gd.uid": {
       "size": 20,
@@ -20085,6 +20085,14 @@
     "assets/world/moonwake/moonwake_river_skiff_06_Enclosed_Amber_Lantern_Original.png.import": {
       "size": 986,
       "sha256": "21daaf63ff40eb22c1964f766340ffa1308db0b20f032083ce9211261e602ad0"
+    },
+    "world/moon_lake_shore_v139.gd": {
+      "size": 4679,
+      "sha256": "1d7e27d818bc82a8e3ed5711c1a719ee09ead5c224abc472716c1bb5c68c2d3e"
+    },
+    "tests/story_lake_shore_v139.gd": {
+      "size": 3033,
+      "sha256": "b3328a01839b41b54db1b5e66c687d90a64117437f845effdd29427cf64fd09a"
     }
   }
 }

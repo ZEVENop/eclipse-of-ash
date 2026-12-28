@@ -7,6 +7,7 @@ var water:MeshInstance3D
 var material:ShaderMaterial
 var rest_tree:Node3D
 var wildlife:Node3D
+var shore_flora:Node3D
 var wet_area:=0.0
 var clock:=0.0
 var update_clock:=0.0
@@ -19,6 +20,7 @@ func build(owner:Node3D)->void:
  wildlife=preload("res://world/ambient_wildlife_v13.gd").new()
  add_child(wildlife)
  wildlife.build(realm)
+ shore_flora=preload("res://world/moon_lake_shore_v139.gd").new();shore_flora.name="MoonLakeShoreFoliage";add_child(shore_flora);shore_flora.setup(realm)
  set_process(true)
 
 func rest_point()->Vector3:
@@ -69,44 +71,57 @@ float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h
 void vertex(){wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;depth=COLOR.r;}
 void fragment(){
  vec2 p=wp.xz;
- float t=TIME*.73;
- float warp=noise2(p*.29+t*.05)*3.1;
- float w1=sin(dot(p,vec2(1.26,.51))+t+warp);
- float w2=sin(dot(p,vec2(-.71,1.89))-t*.83+warp*.7);
- float w3=sin(dot(p,vec2(3.21,1.24))+t*1.22+warp*.4);
- float w4=sin(dot(p,vec2(-3.81,2.34))-t*1.64+warp*.8);
- // Gentle wind waves of several independent wavelengths: perturbed
- // normals, not giant moving texture bands. Collision is unaffected.
- vec3 n=normalize(vec3((w1*.025-w2*.019+w3*.014)*ripple_strength,1.,(w2*.029+w1*.017+w4*.016)*ripple_strength));
+ float t=TIME*.58;
+ // Multi-scale anisotropic waves in metre-space. Small wave slopes are
+ // integrated into a physical fresnel reflection, not painted stripes.
+ float warp=noise2(p*.16+vec2(t*.032,-t*.028))*2.2;
+ float q1=dot(p,vec2(.59,.31))+t*.72+warp;
+ float q2=dot(p,vec2(-.49,.87))-t*.94+warp*.63;
+ float q3=dot(p,vec2(1.81,.58))+t*1.27+warp*.31;
+ float q4=dot(p,vec2(-2.61,1.69))-t*1.55+warp*.43;
+ float q5=dot(p,vec2(4.71,-2.84))+t*1.91;
+ float w1=sin(q1),w2=sin(q2),w3=sin(q3),w4=sin(q4),w5=sin(q5);
+ vec2 slope=vec2(w1*.044+w2*.027+w3*.027-w4*.022+w5*.007,
+                  w1*.022-w2*.042+w3*.011+w4*.031-w5*.009)*ripple_strength;
+ float shallow=1.-smoothstep(.015,.43,depth);
+ slope*=mix(1.,.48,shallow);
+ vec3 n=normalize(vec3(slope.x,1.,slope.y));
  vec3 view_world=normalize((INV_VIEW_MATRIX*vec4(VIEW,0.)).xyz);
  vec3 reflect_dir=normalize(reflect(-view_world,n));
- float fresnel=.10+.83*pow(1.-clamp(dot(n,view_world),0.,1.),4.);
- vec2 pano=vec2(atan(reflect_dir.z,reflect_dir.x)/6.283185+.5,acos(clamp(reflect_dir.y,-1.,1.))/3.141593);
- vec3 night=texture(sky_panorama,pano).rgb*.67+vec3(.018,.025,.041);
- vec3 day=mix(vec3(.055,.19,.135),vec3(.27,.41,.38),smoothstep(0.,.85,max(reflect_dir.y,0.)));
+ float nv=clamp(dot(n,view_world),0.,1.);
+ // Water's dielectric reflectance is about two percent facing straight
+ // down, becoming a mirror at grazing angles.
+ float fresnel=.025+.965*pow(1.-nv,4.2);
+ float theta=atan(reflect_dir.z,reflect_dir.x);
+ float elev=max(reflect_dir.y,0.);
+ vec2 pano=vec2(theta/6.283185+.5,acos(clamp(reflect_dir.y,-1.,1.))/3.141593);
+ vec3 night=texture(sky_panorama,pano).rgb*.77+vec3(.023,.032,.061);
+ // A restrained blue-grey horizon reflected from the existing daylight
+ // atmosphere, with independently advected cloud bands. No sky changes.
+ float clouds=smoothstep(.48,.78,noise2(vec2(theta*2.3,elev*7.2)+vec2(t*.023,0.)));
+ vec3 day=mix(vec3(.20,.33,.44),vec3(.19,.38,.62),smoothstep(.01,.65,elev));
+ day=mix(day,vec3(.56,.64,.66),clouds*.32);
  vec3 refl=mix(night,day,daylight);
- // Distant forest skyline modulation at grazing angles approximates bank
- // reflections without the costly second viewport on older phones.
- float angle=atan(reflect_dir.z,reflect_dir.x)*18.;
- float trees=.05+.15*noise2(vec2(angle,3.1))+.10*noise2(vec2(angle*2.9,1.2));
- float silhouette=(1.-smoothstep(trees*.45,trees,max(reflect_dir.y,0.)))*.62;
- refl*=1.-silhouette;
- float shallow=1.-smoothstep(.02,.47,depth);
- vec3 deep=mix(vec3(.013,.071,.052),vec3(.026,.185,.117),daylight);
- vec3 bank=mix(vec3(.021,.14,.084),vec3(.085,.31,.14),daylight);
- float pebbles=noise2(p*1.7)*.35+noise2(p*.67)*.65;
- vec3 bottom=mix(deep,bank,shallow)*(.85+.26*pebbles*shallow);
- vec3 water=mix(bottom,refl,fresnel*.58);
- float caustic=pow(max(0.,w3*w4),8.)*shallow*.11;
- float glint=pow(max(0.,w1*w2),15.)*(.07+daylight*.10)*fresnel;
- float ripple=pow(max(0.,w1*w3),4.)*.047+pow(max(0.,w2*w4),6.)*.038;
- float sunbeam=pow(max(0.,dot(reflect_dir,normalize(sun_dir))),26.)*daylight*.43;
- float sparkle=pow(max(0.,dot(reflect_dir,normalize(sun_dir))),90.)*daylight*.27;
- float fringe=pow(max(0.,sin(depth*85.+w1*.65+t)),9.)*exp(-depth*18.)*.042;
- ALBEDO=water+vec3(.24,.55,.42)*(ripple*(.43+daylight*.57))+vec3(.10,.27,.16)*caustic+vec3(.50,.45,.28)*sunbeam+vec3(.81,.77,.52)*sparkle+vec3(.35,.60,.41)*fringe;
- // Restrained sky reflection and shore caustic, emerald not neon blue.
+ // Bounded distant shoreline silhouette; softened and broken across
+ // the real multi-frequency ripple normals.
+ float skyline=.025+.085*noise2(vec2(theta*11.0,2.1))+.036*noise2(vec2(theta*24.3,1.2));
+ float bank_reflection=(1.-smoothstep(skyline*.25,skyline+.065,elev))*.56;
+ refl=mix(refl,mix(vec3(.025,.057,.075),vec3(.064,.135,.127),daylight),bank_reflection);
+ // Depth absorption: clear teal in shallows, cool blue-green at depth.
+ vec3 deep=mix(vec3(.009,.038,.069),vec3(.020,.105,.145),daylight);
+ vec3 bank=mix(vec3(.018,.103,.095),vec3(.090,.29,.253),daylight);
+ float pebble=noise2(p*2.4)*.36+noise2(p*.72)*.64;
+ vec3 bottom=mix(deep,bank,shallow)*(.83+.29*pebble*shallow);
+ float caustic=pow(max(0.,w3*w4),7.)*shallow*(.025+.075*daylight);
+ bottom+=vec3(.16,.34,.27)*caustic;
+ vec3 water=mix(bottom,refl,fresnel*.83);
+ float sparkle=pow(max(0.,dot(reflect_dir,normalize(sun_dir))),70.)*daylight;
+ float sun_streak=pow(max(0.,dot(reflect_dir,normalize(sun_dir))),18.)*daylight;
+ float detail=pow(max(0.,w3*w5),6.)*.018+pow(max(0.,w2*w4),5.)*.014;
+ float shore_line=pow(max(0.,sin(depth*93.+w1*.6+t)),12.)*exp(-depth*24.)*.030;
+ ALBEDO=water+vec3(.14,.37,.40)*detail+vec3(.44,.57,.42)*shore_line+vec3(.63,.57,.36)*sun_streak*.35+vec3(.95,.89,.69)*sparkle*.63;
  EMISSION=vec3(0.);
- ROUGHNESS=.26+.13*abs(w2)+shallow*.10;SPECULAR=.53;METALLIC=.06;
+ ROUGHNESS=.19+.14*abs(w3)+shallow*.09;SPECULAR=.53;METALLIC=0.;
  NORMAL=normalize((VIEW_MATRIX*vec4(n,0.)).xyz);
 }
 """
@@ -141,6 +156,7 @@ func _process(dt:float)->void:
  var p:Vector3=camera.global_position
  var d:=Vector2(p.x+68.,p.z-132.).length()
  water.visible=d<225.
+ if is_instance_valid(shore_flora):shore_flora.update_view(p,realm.quality)
  rest_tree.visible=Vector2(p.x+13.8,p.z-141.5).length()<160.
  if water.visible and is_instance_valid(realm.day_night):
   var daylight:float=smoothstep(-.16,.30,realm.day_night.solar_elevation)
