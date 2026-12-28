@@ -42,7 +42,7 @@ func run():
  c.chill=false;c.story.simple_knight=false
  check(c.story_dialogue("riel",{},"swordsman").talk_label=="Ask about the kingdom" and not str(c.story_reply("riel",{},"talk").line).contains("promise"),"Legacy retains original generic talk")
  c.story.simple_knight=true;c.ending="freedom"
- check(c.story_dialogue("riel",{},"swordsman").talk_label=="Ask about the kingdom","Resolved ending cannot replay premature mystery")
+ check(c.story_dialogue("riel",{},"swordsman").talk_label=="What became of your brother's card?" and not str(c.story_reply("riel",{},"talk").line).contains("thumbprints"),"Resolved ending has its own question and cannot replay premature mystery")
  # Actual game surface fixture for UI and read-only input, not a gameplay route.
  root.size=Vector2i(960,540)
  var g:Node3D=load("res://main.tscn").instantiate();root.add_child(g);await frames(5)

@@ -181,9 +181,13 @@ func page(c,id:String,merchant:Dictionary,class_id:String)->Dictionary:
  # The single knight can ask personal questions as evidence emerges.
  # These are optional, non-rewarding conversations, not extra grind gates.
  var talk_label:String="Ask about the kingdom"
- if simple_knight and guided_start and c.ending.is_empty():
-  var trace:=_name_trace(c,key)
-  if not trace.is_empty():talk_label=str(trace.question)
+ if simple_knight and guided_start:
+  var trace:=_name_trace(c,key) if c.ending.is_empty() else _epilogue_trace(c,key)
+  if not trace.is_empty():
+   talk_label=str(trace.question)
+   if trace.has("opening"):
+    line=str(trace.opening)
+    voice=""
  var witness:=_witness_for(key)
  if not witness.is_empty() and not witnesses.has(witness) and _eligible(c,key):
   options.append(["story_witness","Record sworn testimony"])
@@ -208,11 +212,50 @@ func _name_trace(c,key:String)->Dictionary:
    if c.beacon:return {"question":"Why did you choose my regiment?","answer":"Because you would march when others refused. I thought loyalty made the price bearable. I could not bear to look at the muster-roll after I signed it. Do not mistake my shame for innocence."}
  return {}
 
+# The ending is not only a title card: each original person remembers the
+# consequence of the player's choice. These lines are optional postgame
+# dialogue, never a new required quest, reward, world change, or voice claim.
+func _epilogue_trace(c,key:String)->Dictionary:
+ var e:String=c.ending
+ if e not in ["freedom","throne","covenant"]:return {}
+ match key:
+  "tavernkeep":
+   match e:
+    "freedom":return {"question":"What of the empty beds?","answer":"I will keep one bowl by the window. I cannot remember who it was for, but I can make sure no new family has to do the same."}
+    "covenant":return {"question":"What will you do with the muster-roll?","answer":"I will read it aloud at supper. Every name, even those who never came home. No clerk will be allowed to burn it again."}
+    "throne":return {"question":"Do you trust my seal?","answer":"I trust the hand that helped me carry a coat. A seal means nothing until its bearer keeps a promise. Let the empty beds remain empty."}
+  "riel":
+   match e:
+    "freedom":return {"question":"What became of your brother's card?","answer":"I put it in a small frame. There is no name on it, only the thumbprint. I will tell his story as far as I can remember."}
+    "covenant":return {"question":"What did Ciran's card reveal?","answer":"His last entry says he was carrying a wounded soldier. He was not a deserter. At last my brother has a grave we can visit."}
+    "throne":return {"question":"Will you keep the royal record?","answer":"I will keep two ledgers. One for the crown, one for the people. If a name disappears from either, you will hear of it."}
+  "gnome":
+   match e:
+    "freedom":return {"opening":"Mara remembers the stitching, not my name. We sat together anyway. For the first time, the bell did not ring.","question":"Will you cross the bridge again?","answer":"Yes, but without the muster-roll. I am going home as I am, not as the king wrote me. Mother says the kettle is ready."}
+    "covenant":return {"opening":"She called me Ivo. I had heard the bell for so long that it took me a moment to answer.","question":"What will become of the bell?","answer":"It will ring for arrivals now, not missing soldiers. When someone comes home, we will let the whole village hear it."}
+    "throne":return {"opening":"The bell went quiet when your seal took the moon. I know now who could make it ring again.","question":"What do you ask of me?","answer":"Let the soldiers cross as people, not numbers. Write their names on the road orders, then let them choose whether to return."}
+  "upgrade_forge":
+   match e:
+    "freedom":return {"opening":"I cannot remember my son's face. I know the weight of his little hand. I have laid down the old royal warrant.","question":"What iron will you forge now?","answer":"Hinges, ploughs, honest blades. No more armour with a blank strip where a man's name ought to be."}
+    "covenant":return {"opening":"His name came back while I was hammering. I struck the anvil wrong and laughed for the first time in years.","question":"What will you do with the warrant?","answer":"I will hang it beside the forge. A reminder that iron can outlive a lie, and that the smith must answer for what he makes."}
+    "throne":return {"opening":"The royal stamp has changed hands. The iron is still mine, and the warrants will still bear a name.","question":"Will you forge for the new crown?","answer":"Only if I know whose armour I am making. Promise me that, and there will be good iron for those who need it."}
+  "alchemy":
+   match e:
+    "freedom":return {"opening":"The fever of forgotten names is gone. For the first time, my remedies can do no more than heal the flesh.","question":"What remains to be healed?","answer":"The living still grieve. Bring them to the fires. There is no vial for that hurt, but nobody should bear it alone."}
+    "covenant":return {"opening":"I opened my patient's book. The little names by the remedy bottles have returned. I had forgotten writing them.","question":"Will the old remedies still help?","answer":"Yes. Give them to travellers, not to the crown. Tonight, the medicine is for people whose names I can say."}
+    "throne":return {"opening":"The curse obeys your seal for now. My patients are not royal property, and I will not mark their remedies with it.","question":"What do you fear?","answer":"That a future illness will be called disobedience. When someone is sick, let them ask for help without asking the crown."}
+  "king":
+   match e:
+    "freedom":return {"question":"How will the court answer for the debt?","answer":"The families will come at dawn. I have no names to offer them, only the truth of the warrant I signed. I will not hide behind a seal."}
+    "covenant":return {"question":"Will you speak their names yourself?","answer":"Every one. The clerk tried to spare my name from the roll. Let mine stand at the end, beside the bargain I made."}
+    "throne":return {"question":"What would you tell the new bearer?","answer":"Never confuse silence with consent. I mistook soldiers who could not answer for soldiers who agreed. They will not forget twice."}
+ return {}
+
 func reply(c,id:String,merchant:Dictionary,choice:String)->Dictionary:
  if not enabled(c):return {}
  var key:=_key(id,merchant)
- if choice=="talk" and simple_knight and guided_start and c.ending.is_empty():
-  var trace:=_name_trace(c,key)
+ if choice=="talk" and simple_knight and guided_start:
+  var trace:=_name_trace(c,key) if c.ending.is_empty() else _epilogue_trace(c,key)
   if not trace.is_empty():return {"line":str(trace.answer),"changed":false}
  if choice.begins_with("debt_"):
   if not c.ending.is_empty():return {}
