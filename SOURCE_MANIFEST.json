@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C104-Exact-Local-Building-Batches",
-  "native_regressions": "160/160 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C105-Exact-Story-HUD-Query-Cache",
+  "native_regressions": "161/161 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 31907,
-      "sha256": "e7ae248e6059e2063ab6093ffe8ea7b294fb8ff1a909740b93340d661fd5b9f8"
+      "size": 32591,
+      "sha256": "52ccd23f4ef320c78b6902b9ad7841f8bd45bad9320837a072563ddc538de0e1"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16939,8 +16939,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 135632,
-      "sha256": "3f437942fa81705ed6a5103b2dabaf32f6deb31fc8cdd5b1bf81bbc4c8714a89"
+      "size": 136624,
+      "sha256": "d015e7227caf3635360a4f2aac136ff0cf9cc7d739ebd77fa470b9de1526987d"
     },
     "combat/battle.gd.uid": {
       "size": 19,
@@ -18915,8 +18915,8 @@
       "sha256": "92cc8a8985893cf1435cad9ea688934574a91117b082f828baf91d11a171d3a9"
     },
     "ui/hud.gd": {
-      "size": 77304,
-      "sha256": "7d47e76eab91a781d4ef050dee4cebd77af7a446608312e27d791d0c904d00e9"
+      "size": 78207,
+      "sha256": "f3c267c3c9ad4d9f01971631f3e9f497c71b721d598fdcd4693becb2c130b024"
     },
     "ui/hud.gd.uid": {
       "size": 20,
@@ -20497,6 +20497,14 @@
     "art/nearby_building_residual_v156/PROVENANCE.md": {
       "size": 2646,
       "sha256": "e26106e6dc56d51daae0c19e7e48b11f99013c86c786eac6b6b3b6d2a4d8be27"
+    },
+    "tests/story_hud_query_cache_v157.gd": {
+      "size": 8665,
+      "sha256": "14d399d64f6b28e626a5a63fdc810d80118dd91224f59327e4cd57897f283c7d"
+    },
+    "art/hud_query_cache_v157/PROVENANCE.md": {
+      "size": 1758,
+      "sha256": "f45b35dcbfaba78efc668beccc7d8524534c9a9d7272bfb1db1d20aa93a19671"
     }
   }
 }

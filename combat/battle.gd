@@ -870,6 +870,25 @@ func nearest(max_distance: float = 20.0) -> Node3D:
 			picked = a
 			md = d
 	return picked
+# Both HUD indicators are refreshed in the same physics tick with the
+# same actor roster, current player point and sanctuary state. Share the
+# exact active-enemy traversal; retain the two original strict radii,
+# creator exceptions, boss kinds and first-in-roster tie behavior.
+func nearest_hud_pair(target_range:float=18.0,boss_range:float=16.0)->Array[Node3D]:
+	var sanctuary:bool=campaign.chill or _safe(hero.position)
+	var target_allowed:bool=not sanctuary or creator_combat_near(target_range)
+	var boss_allowed:bool=not sanctuary or creator_combat_near(boss_range)
+	var target:Node3D;var boss:Node3D
+	if not target_allowed and not boss_allowed:return [boss,target]
+	var td:float=target_range;var bd:float=boss_range
+	var position:Vector3=hero.position
+	for a in enemies:
+		if not is_active_enemy(a):continue
+		var d:float=position.distance_to(a.position)
+		if target_allowed and d<td:target=a;td=d
+		if boss_allowed and d<bd and a.kind in BOSS_KINDS:boss=a;bd=d
+	return [boss,target]
+
 # A mobile lock should select the enemy the player is looking toward,
 # not a closer monster behind the camera. Evaluate only on the lock
 # button press, using existing active/visible enemies and solid walls.

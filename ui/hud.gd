@@ -148,6 +148,15 @@ var last_nav: = Vector3(INF, INF, INF)
 var nav_goal: = Vector3(INF, INF, INF)
 var quality: = "medium"
 var measured_play_fps: = 0
+# Cache derived strings only. Every actual gameplay value is observed on
+# the same original HUD update and controls change immediately.
+var cached_goal_input:=""
+var cached_goal_text:=""
+var cached_flask_count:int=-1
+var cached_flask_text:=""
+var cached_crew_count:int=-1
+var cached_crew_text:=""
+
 var measure_clock: = 0.0
 var music_enabled: = true
 var near_interaction: = false
@@ -1007,8 +1016,12 @@ func set_creator_mode(enabled: bool) -> void :
 func set_progress_level(level: int, xp: int, crew_capacity: int) -> void :
 	if is_instance_valid(progress_level_label): progress_level_label.text = "LV %d · %d XP" % [maxi(1, level), maxi(0, xp)]
 	if action_buttons.has("crew"):
-		action_buttons["crew"].secondary = "CAP %d" % maxi(0, crew_capacity)
-		action_buttons["crew"].queue_redraw()
+		var capacity:int=maxi(0,crew_capacity)
+		if cached_crew_count!=capacity:
+			cached_crew_count=capacity;cached_crew_text="CAP %d"%capacity
+		var button:Control=action_buttons["crew"]
+		if button.secondary!=cached_crew_text:
+			button.secondary=cached_crew_text;button.queue_redraw()
 
 func set_creator_one_hit(value: bool) -> void :
 	creator_one_hit = creator_mode and value
@@ -1345,8 +1358,12 @@ func begin_class() -> void :
 	else: start_game.emit(chill, intro)
 func set_flasks(count: int) -> void :
 	if action_buttons.has("flask"):
-		action_buttons["flask"].secondary = "×%d" % maxi(0, count)
-		action_buttons["flask"].queue_redraw()
+		var value:int=maxi(0,count)
+		if cached_flask_count!=value:
+			cached_flask_count=value;cached_flask_text="×%d"%value
+		var button:Control=action_buttons["flask"]
+		if button.secondary!=cached_flask_text:
+			button.secondary=cached_flask_text;button.queue_redraw()
 func set_tavern_prompt(near: bool) -> void :
 	tavern_near = near
 func _map_zoom_caption(value: bool) -> String:
@@ -1457,11 +1474,13 @@ func refresh(c, b, text: String) -> void :
 	if bool(c.get("survival")):
 		chapter.text = chapter.text.replace(" · SAFE", " · INFECTED").replace(" · SANCTUARY", " · INFECTED")
 	var goal_text:String=str(c.goal())
-	var fragments:=goal_text.split(" · ",false)
-	# Separate chapter from actionable objective so the destination is
-	# never lost to a one-line truncation on a landscape phone.
-	if fragments.size()>=3:quest.text=fragments[0]+" · "+fragments[1]+"\n"+" · ".join(fragments.slice(2))
-	else:quest.text=goal_text
+	# Keep the exact original formatting, without rebuilding the split and
+	# join array sixty times per second for an unchanged objective.
+	if goal_text!=cached_goal_input:
+		cached_goal_input=goal_text
+		var fragments:=goal_text.split(" · ",false)
+		cached_goal_text=fragments[0]+" · "+fragments[1]+"\n"+" · ".join(fragments.slice(2)) if fragments.size()>=3 else goal_text
+	if quest.text!=cached_goal_text:quest.text=cached_goal_text
 
 
 	var max_hp = b.get("max_health")
@@ -1485,8 +1504,12 @@ func refresh(c, b, text: String) -> void :
 	if bool(c.get("chill")):
 		_hide_boss();_hide_target()
 		return
-	var enemy:Node3D=b.nearest_boss(16.0) if b.has_method("nearest_boss") else null
-	var target:Node3D=b.nearest(18.0) if b.has_method("nearest") else null
+	var enemy:Node3D;var target:Node3D
+	if b.has_method("nearest_hud_pair"):
+		var pair:Array=b.nearest_hud_pair(18.0,16.0);enemy=pair[0];target=pair[1]
+	else:
+		enemy=b.nearest_boss(16.0) if b.has_method("nearest_boss") else null
+		target=b.nearest(18.0) if b.has_method("nearest") else null
 	var parent:=b.get_parent() as Node
 	if is_instance_valid(parent) and "lock_target" in parent:
 		var locked:Node3D=parent.lock_target
