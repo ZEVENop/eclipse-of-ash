@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C100-Mobile-Keep-Flame-Batch",
-  "native_regressions": "156/156 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C101-Original-Mipmapped-Keep-Glass",
+  "native_regressions": "157/157 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 29083,
-      "sha256": "df13373bb547e29f27595a01c6bb8ed2227055ef23a0585c402079d7194287c8"
+      "size": 29683,
+      "sha256": "22af16bdf8a4615391c38e9573772d5985ec6a02f4695f48096e9ae79f2ba381"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19251,8 +19251,8 @@
       "sha256": "4436bf37e7735de6249926d0622d8b511ba39abe9cb73e90adcf5416bdc681ef"
     },
     "world/obsidian_interior.gd": {
-      "size": 39421,
-      "sha256": "d0f329ad8500f9b6dc2263c86f5eaa5fc7805ab90c0654a1f0d0962a1a2aa94c"
+      "size": 39652,
+      "sha256": "e6b22447bbe58ab4e7f3fa2ba0cd4751e60f621d31bad1220053e06e8c8afd83"
     },
     "world/obsidian_interior.gd.uid": {
       "size": 20,
@@ -20433,6 +20433,42 @@
     "tests/story_keep_flame_batch_v152.gd": {
       "size": 7104,
       "sha256": "6c86ea779cc109bc066c401a6a426c7895ccaa8f4cfc149d6073e7ce8b149e99"
+    },
+    "tests/story_keep_leaded_glass_v153.gd": {
+      "size": 6850,
+      "sha256": "29dd48bebecab254e111a8e5d0e87b4509a83648e09c30a856164b39ccf1384c"
+    },
+    "art/keep_stained_glass_v153/author_glass.py": {
+      "size": 3754,
+      "sha256": "5f5140cf8f16e439a6aa03de07884d17758de48fdba563c152040db3f2cd3d23"
+    },
+    "art/keep_stained_glass_v153/PROVENANCE.md": {
+      "size": 797,
+      "sha256": "309912d95dbb5b0503637a3b71dd677e15d398e9d292f356181d4b702d1a7a39"
+    },
+    "assets/world/keep_stained_glass_v153/amber_leaded_glass.png": {
+      "size": 181804,
+      "sha256": "88c4af347bafea0f8f37707415fcc3af49a965f570033a475abdc93b88209f52"
+    },
+    "assets/world/keep_stained_glass_v153/amber_leaded_glass.png.import": {
+      "size": 824,
+      "sha256": "94cf5435df66d089867d2c6d460917eeccdd95ea7e0c030a722301ab3652b27d"
+    },
+    "assets/world/keep_stained_glass_v153/blue_leaded_glass.png": {
+      "size": 187151,
+      "sha256": "f64049ba1f3db642baa2123554d9cbe6ceff6559bd6fa5d17d9d5a01ec0807b4"
+    },
+    "assets/world/keep_stained_glass_v153/blue_leaded_glass.png.import": {
+      "size": 820,
+      "sha256": "c2906ea33a4b1d73d3d09bd3e5d3ed0c268cf6f9049340cb20402a4c87d8ab93"
+    },
+    "assets/world/keep_stained_glass_v153/violet_leaded_glass.png": {
+      "size": 179589,
+      "sha256": "7cc57aecef49a05c75766e42296c7c0658e62df72dbaf15f0f9234b8f39bc6dd"
+    },
+    "assets/world/keep_stained_glass_v153/violet_leaded_glass.png.import": {
+      "size": 827,
+      "sha256": "0e8b1b3dfefaea4ebbf6278648cb7b4814712212259f4cd3c78e6752bc15bbb7"
     }
   }
 }

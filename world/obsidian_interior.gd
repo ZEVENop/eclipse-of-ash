@@ -237,9 +237,9 @@ func _update_mature_finish()->void:
 			"dark":{"albedo_texture":ashlar,"albedo_color":Color(.43,.45,.48),"uv1_scale":Vector3(.79,.79,1.),"roughness":.93},
 			"floor":{"albedo_texture":floor_tex,"albedo_color":Color(.80,.82,.85),"uv1_scale":Vector3(.80,.70,1.),"roughness":.89},
 			"rug":{"albedo_texture":rug_tex,"albedo_color":Color(.86,.82,.78),"uv1_scale":Vector3(.65,.48,1.),"roughness":.99},
-			"glass_blue":{"albedo_color":Color(.13,.24,.43),"emission":Color(.10,.19,.37),"emission_energy_multiplier":.40},
-			"glass_violet":{"albedo_color":Color(.26,.13,.36),"emission":Color(.20,.10,.32),"emission_energy_multiplier":.41},
-			"glass_amber":{"albedo_color":Color(.59,.26,.09),"emission":Color(.51,.21,.07),"emission_energy_multiplier":.40}}
+			"glass_blue":{"albedo_texture":load("res://assets/world/keep_stained_glass_v153/blue_leaded_glass.png"),"albedo_color":Color.WHITE,"emission":Color.BLACK,"emission_energy_multiplier":0.0},
+			"glass_violet":{"albedo_texture":load("res://assets/world/keep_stained_glass_v153/violet_leaded_glass.png"),"albedo_color":Color.WHITE,"emission":Color.BLACK,"emission_energy_multiplier":0.0},
+			"glass_amber":{"albedo_texture":load("res://assets/world/keep_stained_glass_v153/amber_leaded_glass.png"),"albedo_color":Color.WHITE,"emission":Color.BLACK,"emission_energy_multiplier":0.0}}
 		for key in mature_finish:
 			var m:StandardMaterial3D=mats[key]
 			var old:Dictionary={}
