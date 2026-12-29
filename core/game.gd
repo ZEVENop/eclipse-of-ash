@@ -69,6 +69,7 @@ var npc_portrait_rim:OmniLight3D
 var creator_build: = false
 var creator_editor: Node3D
 var hoof_dust: GPUParticles3D
+var keep_fire_audio:Node3D
 var bonfires: Array[Node3D] = []
 var resting: = false
 var torch_wanted:=false
@@ -895,7 +896,7 @@ func _physics_process(dt: float) -> void :
 	elapsed += dt
 	frames += 1
 	if not is_instance_valid(realm): return
-
+	_update_keep_fire(dt)
 
 	if mode == "intro":
 		if is_instance_valid(ashwood_witness):ashwood_witness.set_active(false)
@@ -1820,6 +1821,16 @@ func _ground(p: Vector3) -> float:
 	if not interior_kind.is_empty(): return interiors.floor_height(p)
 	if _in_castle(p): return castle.height_at(p.x, p.z)
 	return realm.height_at(p.x, p.z)
+
+func _update_keep_fire(dt:float)->void:
+	var allowed:bool=mode=="play" and not creator_warp_pending and fall_death_timer<=0. and campaign.story.simple_knight and not campaign.survival and interior_kind.is_empty() and not _in_demon_realm() and _in_castle(player_body.position)
+	if allowed and not is_instance_valid(keep_fire_audio):
+		var node:Node3D=load("res://audio/keep_fire_audio_v151.gd").new()
+		node.name="KeepFireAmbience";add_child(node)
+		if node.configure(castle.flame_nodes):keep_fire_audio=node
+		else:node.queue_free()
+	if is_instance_valid(keep_fire_audio):
+		keep_fire_audio.tick(dt,player_body.global_position,allowed and sound.enabled,ui.modal=="dialogue")
 
 func _in_castle(p: Vector3) -> bool:
 	return is_instance_valid(castle) and castle.contains_point(p)

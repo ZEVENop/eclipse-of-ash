@@ -1,0 +1,8 @@
+{
+  "duration_seconds": 4.6,
+  "pcm_frames": 101430,
+  "rate": 22050,
+  "rms": 0.03978936448194682,
+  "peak": 0.22649057072229578,
+  "cyclic_boundary_delta": 0.006669616699218749
+}

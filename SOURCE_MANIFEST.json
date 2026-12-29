@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C98-Mature-Obsidian-Keep-Interior",
-  "native_regressions": "154/154 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C99-Original-Keep-Spatial-Fire-Ambience",
+  "native_regressions": "155/155 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 27276,
-      "sha256": "5d5ad0f19ce6e2ba73fed34faa1cf895e41d7d6c7c7a07bf15792f9c0c7d3ced"
+      "size": 28170,
+      "sha256": "c3ad43093a8894a66a7e9de7ec290f83a2084dda9bfb76cbbbd7592b088ac700"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 149221,
-      "sha256": "bfd40922170fcf7566a285163dab5510f9ca6eb0b193e0f23bf24accbb0722b4"
+      "size": 149946,
+      "sha256": "8407e7592556cd7188bac3fd98f16a37038e5950daabb17635011bddc3aba1c1"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -20401,6 +20401,34 @@
     "world/shaders/keep_flame_v150.gdshader": {
       "size": 895,
       "sha256": "97cb6ce8d50ec1841b2a65bf4a33728221b041359366dd88623cc2083d87cc59"
+    },
+    "art/keep_fire_audio_v151/AUDIO_METRICS.json": {
+      "size": 181,
+      "sha256": "0e390c4549bf0873f7316b1c32f51b4d83f328a5a0fee2cd28109e30b60c8f35"
+    },
+    "art/keep_fire_audio_v151/PROVENANCE.md": {
+      "size": 335,
+      "sha256": "5c86cb5f35208c3394f4daef4388c57615e20258cda321cd6b82cd5430d18231"
+    },
+    "art/keep_fire_audio_v151/author_loop.py": {
+      "size": 1364,
+      "sha256": "97b32f3aa61c08cef2254e86e72700e5ad4200f6a0a03f537c753e514d52d274"
+    },
+    "assets/sound/keep_fire_loop_v151.wav": {
+      "size": 202904,
+      "sha256": "f3512d996895dfd7899c250b39e7e2cd76139ade3d037edb8d22d92577327b5b"
+    },
+    "assets/sound/keep_fire_loop_v151.wav.import": {
+      "size": 528,
+      "sha256": "4cde24e31ae3e6f469b997fc1d2df6ce3919c4312efa110ad80b5939375bd580"
+    },
+    "audio/keep_fire_audio_v151.gd": {
+      "size": 3016,
+      "sha256": "5253d3150735a0ee5477b3afac78be59bb806c7fe8b848c7ec3cb835d45e837a"
+    },
+    "tests/story_keep_fire_audio_v151.gd": {
+      "size": 5769,
+      "sha256": "16d8cfcc880050b7e7461768307c76786425ef704c680e804968ca899c0a514c"
     }
   }
 }
