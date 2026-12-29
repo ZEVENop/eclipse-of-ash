@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7crun73n5g62"
-path="res://.godot/imported/b05_31_black_onyx_dragon_OnyxWingRoughness.png-ebce570844d37b7ea3a500bde8f1bcd7.ctex"
+path.s3tc="res://.godot/imported/b05_31_black_onyx_dragon_OnyxWingRoughness.png-ebce570844d37b7ea3a500bde8f1bcd7.s3tc.ctex"
+path.etc2="res://.godot/imported/b05_31_black_onyx_dragon_OnyxWingRoughness.png-ebce570844d37b7ea3a500bde8f1bcd7.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cb668a9f8b569fca937112e09e0950a8"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/actors/b05_31_black_onyx_dragon_OnyxWingRoughness.png"
-dest_files=["res://.godot/imported/b05_31_black_onyx_dragon_OnyxWingRoughness.png-ebce570844d37b7ea3a500bde8f1bcd7.ctex"]
+dest_files=["res://.godot/imported/b05_31_black_onyx_dragon_OnyxWingRoughness.png-ebce570844d37b7ea3a500bde8f1bcd7.s3tc.ctex", "res://.godot/imported/b05_31_black_onyx_dragon_OnyxWingRoughness.png-ebce570844d37b7ea3a500bde8f1bcd7.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

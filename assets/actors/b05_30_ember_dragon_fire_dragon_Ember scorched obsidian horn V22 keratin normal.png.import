@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyhandw78knd7"
-path="res://.godot/imported/b05_30_ember_dragon_fire_dragon_Ember scorched obsidian horn V22 keratin normal.png-b18741656d13a340a629961857b36b83.ctex"
+path.s3tc="res://.godot/imported/b05_30_ember_dragon_fire_dragon_Ember scorched obsidian horn V22 keratin normal.png-b18741656d13a340a629961857b36b83.s3tc.ctex"
+path.etc2="res://.godot/imported/b05_30_ember_dragon_fire_dragon_Ember scorched obsidian horn V22 keratin normal.png-b18741656d13a340a629961857b36b83.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "faa0a7a9ca77e9553fa732e3e68ba0e3"
@@ -14,15 +16,15 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/actors/b05_30_ember_dragon_fire_dragon_Ember scorched obsidian horn V22 keratin normal.png"
-dest_files=["res://.godot/imported/b05_30_ember_dragon_fire_dragon_Ember scorched obsidian horn V22 keratin normal.png-b18741656d13a340a629961857b36b83.ctex"]
+dest_files=["res://.godot/imported/b05_30_ember_dragon_fire_dragon_Ember scorched obsidian horn V22 keratin normal.png-b18741656d13a340a629961857b36b83.s3tc.ctex", "res://.godot/imported/b05_30_ember_dragon_fire_dragon_Ember scorched obsidian horn V22 keratin normal.png-b18741656d13a340a629961857b36b83.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jf5n8c7tsogf"
-path="res://.godot/imported/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_wing_membrane_normal.png-ed2b647074c21c8788e331bf454ed594.ctex"
+path.s3tc="res://.godot/imported/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_wing_membrane_normal.png-ed2b647074c21c8788e331bf454ed594.s3tc.ctex"
+path.etc2="res://.godot/imported/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_wing_membrane_normal.png-ed2b647074c21c8788e331bf454ed594.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "75f663989cd8f33b1a31079c89568fae"
@@ -14,15 +16,15 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/actors/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_wing_membrane_normal.png"
-dest_files=["res://.godot/imported/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_wing_membrane_normal.png-ed2b647074c21c8788e331bf454ed594.ctex"]
+dest_files=["res://.godot/imported/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_wing_membrane_normal.png-ed2b647074c21c8788e331bf454ed594.s3tc.ctex", "res://.godot/imported/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_wing_membrane_normal.png-ed2b647074c21c8788e331bf454ed594.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

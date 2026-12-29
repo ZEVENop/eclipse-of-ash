@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C115-Selected-Mobile-Texture-Budget",
-  "native_regressions": "171/171 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C116-Selected-Original-PBR-Data-Texture-Budget",
+  "native_regressions": "172/172 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 40127,
-      "sha256": "ea3b459a3b1c9ea2efb2174633b192f322aaaf3af22eba24e69f51005f0a5819"
+      "size": 40787,
+      "sha256": "fc3cca226e8bdcb09487132c03458ea598ff327d5a603a3c25547784c900b27c"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -3339,8 +3339,8 @@
       "sha256": "a7360fc32edd543751fce041ec0659d7ab95a7ea6088596f059c3f96f59513c9"
     },
     "assets/actors/b05_28_hollow_winged_knight_DemonKnight_trim_honed_normal.png.import": {
-      "size": 985,
-      "sha256": "facadec95c4aa97a35c8ed3e62b2f73d6d6c8b0af7f0f808a0f4fe9567867e52"
+      "size": 1316,
+      "sha256": "17918298ed728b5f900b98e98e5e47a27563d41183f17a51e7d343e290366c73"
     },
     "assets/actors/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight damask silk and woven brocade_albedo.png": {
       "size": 64539,
@@ -3395,8 +3395,8 @@
       "sha256": "98e5476b755c016f39ef8f919dafa564caeb30688ede8ba946e3d80ef92c194b"
     },
     "assets/actors/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_wing_membrane_normal.png.import": {
-      "size": 1041,
-      "sha256": "0401fc5206d7e806eaaf5e678f3e2a55c3fc4f0185da52c23e2d4f3338101589"
+      "size": 1410,
+      "sha256": "3678642f247dc475eb9c984cfb78453faa303a7d937b8e804ffa8c8b72877a41"
     },
     "assets/actors/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_wool_normal.png": {
       "size": 14719,
@@ -3411,8 +3411,8 @@
       "sha256": "b2a96c8ecbc1ae58e818c4081a4a6f44f422af527ca472862ec77611d3724e7b"
     },
     "assets/actors/b05_28_hollow_winged_knight_b05_28_hollow_winged_knight_worn_steel_normal.png.import": {
-      "size": 1033,
-      "sha256": "1ff04a2a9257ba658e4c037c900f715fac96afbb598a31eba007316e0978ce97"
+      "size": 1396,
+      "sha256": "610c8a18a66e2d07f0339c422c889ad46dfd70c623bc9bb2f5e3b3c98016f7a1"
     },
     "assets/actors/b05_28_hollow_winged_knight_v22_hollow_winged_knight_10_normal.png": {
       "size": 17357,
@@ -3491,8 +3491,8 @@
       "sha256": "d13a97b7b770583e8dc57c5e002a750d657e03e994324953974dedc0cf354d9d"
     },
     "assets/actors/b05_29_frost_wyvern_ice_dragon_Ancient glacial ivory horns V22 keratin normal.png.import": {
-      "size": 1044,
-      "sha256": "9d4a28187ffa86b9478b75557b1434bd4be9948d062664c9fa86281f76642383"
+      "size": 1415,
+      "sha256": "ac29fa5e77724d5295965a0285989b194ba3f2e631a73e9c506b0c2e692e8d30"
     },
     "assets/actors/b05_29_frost_wyvern_ice_dragon_Ancient glacial ivory horns V22 keratin roughness.png": {
       "size": 103590,
@@ -3531,8 +3531,8 @@
       "sha256": "cd66e29c41b82f1815166253d6c655a735f948f3ff888a43c6544d90163df018"
     },
     "assets/actors/b05_29_frost_wyvern_ice_dragon_Frost glacier slate scales V22 keratin normal.png.import": {
-      "size": 1042,
-      "sha256": "b726cb129d3c255db0b492ec112b299fe8fac8d89075073953c235b2a437aab8"
+      "size": 1411,
+      "sha256": "4c37705259af667f9b2f84bdec2c7e3f9a564b4dd51df31b5e8314faa42eb5f7"
     },
     "assets/actors/b05_29_frost_wyvern_ice_dragon_Frost glacier slate scales V22 keratin roughness.png": {
       "size": 178749,
@@ -3563,8 +3563,8 @@
       "sha256": "ec13285dd004d9d981fcace6e83f9c7fb68885b18eb4f2c6ac5155fb3e134554"
     },
     "assets/actors/b05_29_frost_wyvern_ice_dragon_Frost pale plated underbelly V22 keratin normal.png.import": {
-      "size": 1048,
-      "sha256": "154a6f42b7036ed1d976eff0278dfcd028aa0953b936494da98dd869d33a42ad"
+      "size": 1421,
+      "sha256": "337613843c3d713346401d3e955f53fcd97bbf942e92262486103298a7740525"
     },
     "assets/actors/b05_29_frost_wyvern_ice_dragon_Frost pale plated underbelly V22 keratin roughness.png": {
       "size": 152453,
@@ -3611,8 +3611,8 @@
       "sha256": "9712f3384b445042503cfe18debf1ef3fb06ee5e3b9482249701d038dddeda27"
     },
     "assets/actors/b05_30_ember_dragon_fire_dragon_Ember burnt oxblood wing leather V22 membrane tension normal.png.import": {
-      "size": 1090,
-      "sha256": "4174e505059a2dc20bd23cf71cc4b1d78fc5c39f4d0fb4fb325b34453287b8e9"
+      "size": 1491,
+      "sha256": "c0896f3759d97e802612b6c1e2b08a74e659fb4254a4115ecec862e46ce1e363"
     },
     "assets/actors/b05_30_ember_dragon_fire_dragon_Ember burnt oxblood wing leather V22 skin roughness.png": {
       "size": 43358,
@@ -3643,8 +3643,8 @@
       "sha256": "cb6d1b571d4562a220ce925955447ad2030125c502a1970a4a8901e086b8a3e5"
     },
     "assets/actors/b05_30_ember_dragon_fire_dragon_Ember carbon red lava scales V22 keratin normal.png.import": {
-      "size": 1051,
-      "sha256": "03abb5d48575d73e0dc0d9876d13bdcd44e51a7df840b7a52dd3df93d283b898"
+      "size": 1426,
+      "sha256": "2c48ab70dace0a7dce4091164b2dda43368d9ce2cb0103cbe17696c24a6de203"
     },
     "assets/actors/b05_30_ember_dragon_fire_dragon_Ember carbon red lava scales V22 keratin roughness.png": {
       "size": 179270,
@@ -3675,8 +3675,8 @@
       "sha256": "31e873afd709b1c6830189c6bc4042ad9d1928ec2a6fc4ddb45d90c4929fd40f"
     },
     "assets/actors/b05_30_ember_dragon_fire_dragon_Ember magma throat belly V22 keratin normal.png.import": {
-      "size": 1039,
-      "sha256": "27c558c45989b1c7703620a7bb8300b1851a388bc4465ad8f4c72a87adebbc3a"
+      "size": 1406,
+      "sha256": "e5c8a906f39a314fbc68879251d595b55108dfe5a90e1b906b5ad2a03558a77a"
     },
     "assets/actors/b05_30_ember_dragon_fire_dragon_Ember magma throat belly V22 keratin roughness.png": {
       "size": 151483,
@@ -3699,8 +3699,8 @@
       "sha256": "52c926fa10c3e4e659752fcb635bd6f57c779e3dc61380b89ab28f3673031965"
     },
     "assets/actors/b05_30_ember_dragon_fire_dragon_Ember scorched obsidian horn V22 keratin normal.png.import": {
-      "size": 1051,
-      "sha256": "e2eb0f4f86cbb31d5052f003fd340aa84f0029999de34dd410c20dba115ca93c"
+      "size": 1426,
+      "sha256": "2802db669fa244d92b1c42575576084850518fd677f0846713eec174814a6050"
     },
     "assets/actors/b05_30_ember_dragon_fire_dragon_Ember scorched obsidian horn V22 keratin roughness.png": {
       "size": 103843,
@@ -3763,16 +3763,16 @@
       "sha256": "21e8cafe187a3b7e513cf7079682d5f462c3af39570805e532bfc0f6511a04f6"
     },
     "assets/actors/b05_31_black_onyx_dragon_OnyxWingNormal.jpg.import": {
-      "size": 931,
-      "sha256": "6efaed4f936c0aff654aaac67f7ad873625354630e8f143ee13fae6d9eb75390"
+      "size": 1226,
+      "sha256": "75015d23f3f1ae7f712eb729dd08c4f029bc5944ac05ef54ecf069647c85bfcb"
     },
     "assets/actors/b05_31_black_onyx_dragon_OnyxWingRoughness.png": {
       "size": 31568,
       "sha256": "4063c58e928d0353ef5904e1d32b34fcdd60bddd6bd45104d2d19348c5673f20"
     },
     "assets/actors/b05_31_black_onyx_dragon_OnyxWingRoughness.png.import": {
-      "size": 940,
-      "sha256": "1b6593930ac62fdf819d1622795b7f9fa9137ecbe20c678e8cd17a9c4d997dae"
+      "size": 1241,
+      "sha256": "54c01291208f300dc4233d141d61ac400671b2595c06f9c488c04509f328f526"
     },
     "assets/actors/b06_32_ash_imp.glb": {
       "size": 797000,
@@ -16175,8 +16175,8 @@
       "sha256": "c4f15283e43a4a1049e52a277ce91702ce7a6e0f67a347e213ea6f293469ae19"
     },
     "assets/pbr/wood_planks_dirt_nor_gl.jpg.import": {
-      "size": 813,
-      "sha256": "2b31df1c4b005a313d7a6dfec088af7b4a4598ea65b1a48777785bec5587eea6"
+      "size": 1076,
+      "sha256": "44b257fdbd8241745b23c362281a33293e715939647c2b94613f8eaae8e522f0"
     },
     "assets/pbr/wood_planks_dirt_rough.jpg": {
       "size": 41598,
@@ -16739,8 +16739,8 @@
       "sha256": "8990f2c71297d5821e0c59d8fb43e3a07411ff30baa5c69758eeaa7111ee2be2"
     },
     "assets/world/mushroom_cap_normal_v22.png.import": {
-      "size": 816,
-      "sha256": "c97482120da361fcffd92cdada219477aec5f7aaae3626ef5e53f6cbc9e8ae7e"
+      "size": 1079,
+      "sha256": "2da2854d1705d81deb349b600bde64d6de1cdd439fba30287f08bc6f683d500f"
     },
     "assets/world/mushroom_cap_organic_v22.png": {
       "size": 197907,
@@ -20681,6 +20681,54 @@
     "art/mobile_texture_v167/PROVENANCE.md": {
       "size": 3049,
       "sha256": "b406dca5411f98dd6b8d0ce00b58e6efbca7528d2f7422633756324b22666977"
+    },
+    "assets/actors/player_v22/fallen_knight_Knight steel Normal.png.import": {
+      "size": 1207,
+      "sha256": "f341ddc1e2b676ec6ee6b6175c03df03617a4267dcea871a018f0229520abcf9"
+    },
+    "assets/actors/player_v22/fallen_knight_Fallen_meadow_CC0_normal.jpg.import": {
+      "size": 1232,
+      "sha256": "8ab34ecac3b00749f396d0b8c971c60fe02fe35203a7cbde7e6c53ef3c7b8c6c"
+    },
+    "assets/actors/player_v22/fallen_knight_Knight trim Normal.png.import": {
+      "size": 1202,
+      "sha256": "5eb2495485b2905a57be8ec011435a819c65cdd0c3963371a2d9902d98424443"
+    },
+    "assets/actors/player_v22/fallen_knight_Knight edge Normal.png.import": {
+      "size": 1202,
+      "sha256": "efa97b14e60fe31dbdda95074fdb777939aa6c4eac727e7d9c8b93103fff1e48"
+    },
+    "assets/actors/player_v22/fallen_knight_Leather Scabbard Normal.png.import": {
+      "size": 1227,
+      "sha256": "91c138c2376c17a033a51943cd31c33767df9b32520b2f232f16738246e0de1a"
+    },
+    "assets/actors/player_v22/fallen_knight_Knight steel Normal.png": {
+      "size": 1224163,
+      "sha256": "d3cbc467586cbd49745f1de0d4c26132e0cfd098f46c7abefe56ca898a99ce2b"
+    },
+    "assets/actors/player_v22/fallen_knight_Fallen_meadow_CC0_normal.jpg": {
+      "size": 442258,
+      "sha256": "090ed3d149a6853fa27c1bcb5c622edcddc36da8f072b53e6f662cc4c6e030c0"
+    },
+    "assets/actors/player_v22/fallen_knight_Knight trim Normal.png": {
+      "size": 332491,
+      "sha256": "e210aa45eaedb5b7c2d080c4a779d685bf1570373aa259c38ef1af3b78bbd29a"
+    },
+    "assets/actors/player_v22/fallen_knight_Knight edge Normal.png": {
+      "size": 332408,
+      "sha256": "ebd20b36b580f2389ff0549896557f20bf8caa36f1aed70a09c937189961dec3"
+    },
+    "assets/actors/player_v22/fallen_knight_Leather Scabbard Normal.png": {
+      "size": 408998,
+      "sha256": "2207644b65375b6dee114d9b85c6920c86a2ead2d9d85401870273652355f3b7"
+    },
+    "tests/story_mobile_data_texture_budget_v168.gd": {
+      "size": 12345,
+      "sha256": "e63afcf6b9e78570f405d631824c69d4188637e62c72f7d2fd7dbbc7698bb158"
+    },
+    "art/mobile_data_texture_v168/PROVENANCE.md": {
+      "size": 5247,
+      "sha256": "9c0b8e43ad0ade7d33a701125b982709ee0051cd949b5065c47d8b1c726b2ff4"
     }
   }
 }
