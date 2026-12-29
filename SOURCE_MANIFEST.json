@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C111-Astra-Selective-Mobile-Goblins",
-  "native_regressions": "167/167 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C112-Astra-Original-Knight-Locomotion",
+  "native_regressions": "168/168 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 37640,
-      "sha256": "302160a174f35a2d9f4e805f1ef3f3a676d55c4f70ce66fed5651fb592034029"
+      "size": 38325,
+      "sha256": "efa1d97e481d500d259de865529e642570290044e433a8779f2daf601ed46205"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 155654,
-      "sha256": "279c635e73e28da20b3de763478b3b8178f6eab3d2429956fcfb5d4e4018e005"
+      "size": 155781,
+      "sha256": "a8a2753c6673880c0186af77bf1e543cbc915e15292de11f059e01a1dd2d0b83"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -20629,6 +20629,26 @@
     "art/astra_goblin_v163/PROVENANCE.md": {
       "size": 1920,
       "sha256": "f588658c8656de782a0277a2335f2a2672021f98afef674ab3df7c69de994e3a"
+    },
+    "combat/astra_knight_locomotion_v164.gd": {
+      "size": 1849,
+      "sha256": "765d1c81d0d4789fe7bb418daa17c6546e93f8083c341b25f8ac607a4c39d7d0"
+    },
+    "assets/actors/astra_knight_v164/Walk.res": {
+      "size": 17701,
+      "sha256": "b87cc5e0f6a0035ac9e581219a3ae27ebbbe6c8ed367ca99198132240c18c520"
+    },
+    "assets/actors/astra_knight_v164/Run.res": {
+      "size": 13801,
+      "sha256": "bbe25cab08f9adc29e1bdef1ddebc5d4393fe694b521d583480900423e799e3a"
+    },
+    "tests/story_astra_knight_locomotion_v164.gd": {
+      "size": 5959,
+      "sha256": "11d02a4088ee7b24a087250243f26d53eb1a77a4c41af72f32a9013340e9f46d"
+    },
+    "art/astra_knight_locomotion_v164/PROVENANCE.md": {
+      "size": 2041,
+      "sha256": "d7a358f89674a12de4c574ae297bc4dddfb0d03553422f20c8a6a4021280c3d8"
     }
   }
 }

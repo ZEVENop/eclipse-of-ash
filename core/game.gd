@@ -2903,6 +2903,7 @@ func _select_class(n: String) -> void :
 	battle.melee_multiplier = float(profile.melee)
 	class_agility = float(profile.agility)
 	hero.configure(path, "hero", battle.max_health, p)
+	if campaign.story.simple_knight and not campaign.survival:preload("res://combat/astra_knight_locomotion_v164.gd").apply(hero)
 	hero.rotation.y = r
 	if rebuild_party:companions.summon(3,true)
 	_make_view_weapon()
