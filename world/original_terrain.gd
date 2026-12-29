@@ -1166,31 +1166,39 @@ func set_quality(level: String) -> void :
 
 func update_visibility(camera: Vector3) -> void :
 	if not story_meadow_groups.is_empty():_update_story_meadow(camera)
+	# Compute frame-invariant quality values once. The same original group
+	# order, strict distance tests, hysteresis and material identities apply.
+	var low:bool=quality=="low"
+	var medium:bool=quality=="medium"
+	var high:bool=quality=="high"
+	var pressured:bool=realm.mobile_scene and medium and realm.perf_tier>=2
+	var range_base:float=61.0 if low else (90.0 if medium else 122.0)
+	var tier3_range:float=24.0 if low else (37.0 if medium else 53.0)
+	var tier3_ratio:float=.37 if low or pressured else (.67 if medium else 1.0)
+	var near_range:float=65.0 if high else 44.0
+	var allow_near:bool=not low and not pressured
+	var wind_allowed:bool=CanopyWind.permitted(realm,simple_canopy_requested)
 	for g in groups:
-		var n: Node3D = g.node
-
-		var distance: float = 61.0 if quality == "low" else (90.0 if quality == "medium" else 122.0)
-		if int(g.tier) > 0: distance += 40.0
-		if int(g.tier)==3:
-			distance=24.0 if quality=="low" else (37.0 if quality=="medium" else 53.0)
-			var pressure:bool=realm.mobile_scene and quality=="medium" and realm.perf_tier>=2
-			var ratio:float=.37 if quality=="low" or pressure else (.67 if quality=="medium" else 1.0)
-			var desired:int=maxi(1,int(float(g.count)*ratio))
+		var n:Node3D=g.node
+		var tier:int=int(g.tier)
+		var center:Vector3=g.center
+		var distance:float=range_base+40.0 if tier>0 else range_base
+		var shown:bool
+		if tier==3:
+			var desired:int=maxi(1,int(float(g.count)*tier3_ratio))
 			if n.multimesh.visible_instance_count!=desired:n.multimesh.visible_instance_count=desired
-			n.visible=Vector2(camera.x-g.center.x,camera.z-g.center.z).length_squared()<distance*distance
-		else:n.visible = absf(camera.z - g.center.z) < distance and absf(camera.x - g.center.x) < distance + 26.0
-		# Swap shared mesh resource, not transform buffers or collision. Hysteresis
-		# prevents rapid detail toggling at the near/far group boundary.
-		if n.visible and g.get("tree_far")!=null:
-			var high:bool=quality=="high"
-			var pressured:bool=realm.mobile_scene and quality=="medium" and realm.perf_tier>=2
-			var r:float=65.0 if high else 44.0
-			var d:float=Vector2(camera.x-g.center.x,camera.z-g.center.z).length()
-			var use_near:bool=quality!="low" and not pressured and d<r+(7.0 if n.multimesh.mesh==g.tree_near else -5.0)
+			shown=Vector2(camera.x-center.x,camera.z-center.z).length_squared()<tier3_range*tier3_range
+		else:shown=absf(camera.z-center.z)<distance and absf(camera.x-center.x)<distance+26.0
+		n.visible=shown
+		if shown and g.get("tree_far")!=null:
+			var d:float=Vector2(camera.x-center.x,camera.z-center.z).length()
+			var use_near:bool=allow_near and d<near_range+(7.0 if n.multimesh.mesh==g.tree_near else -5.0)
 			var wanted:Mesh=g.tree_near if use_near else g.tree_far
 			if n.multimesh.mesh!=wanted:n.multimesh.mesh=wanted
 		if g.get("canopy",false):
-			var material:Material=canopy_wind_material if n.visible and n.multimesh.mesh==g.tree_near and CanopyWind.permitted(realm,simple_canopy_requested) else tree_leaf_material
+			var material:Material=canopy_wind_material if shown and n.multimesh.mesh==g.tree_near and wind_allowed else tree_leaf_material
 			if n.material_override!=material:n.material_override=material
-	for n in branch_meshes: n.visible = absf(camera.z - clampf(camera.z, -109.0, 76.0)) < 80.0
-	for n in stream_meshes: n.visible = absf(camera.z - clampf(camera.z, -105.0, 8.0)) < 88.0
+	var branch_visible:bool=absf(camera.z-clampf(camera.z,-109.0,76.0))<80.0
+	var stream_visible:bool=absf(camera.z-clampf(camera.z,-105.0,8.0))<88.0
+	for n in branch_meshes:n.visible=branch_visible
+	for n in stream_meshes:n.visible=stream_visible

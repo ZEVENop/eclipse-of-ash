@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C105-Exact-Story-HUD-Query-Cache",
-  "native_regressions": "161/161 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C106-Exact-Terrain-Visibility-Query",
+  "native_regressions": "162/162 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 32591,
-      "sha256": "52ccd23f4ef320c78b6902b9ad7841f8bd45bad9320837a072563ddc538de0e1"
+      "size": 33170,
+      "sha256": "683e3a3b4fc2ba4464c5bf00b312d1b25a4c4206dd18312a7852554610bf9144"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19259,8 +19259,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 62361,
-      "sha256": "3729d150b9f83815590941882923abdaa05d2d597610a5262d65effa28802236"
+      "size": 62487,
+      "sha256": "850a06066d0ed4a177b4c7109d3c59d04858a2c500ed02c72a810e233e02d75f"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -20505,6 +20505,14 @@
     "art/hud_query_cache_v157/PROVENANCE.md": {
       "size": 1758,
       "sha256": "f45b35dcbfaba78efc668beccc7d8524534c9a9d7272bfb1db1d20aa93a19671"
+    },
+    "tests/story_terrain_visibility_query_v158.gd": {
+      "size": 7333,
+      "sha256": "91d23dd9a5970b2f74770808ec45903895d5324ad4dc74221ec0ee4baaa17513"
+    },
+    "art/terrain_visibility_query_v158/PROVENANCE.md": {
+      "size": 1794,
+      "sha256": "ebdd22739231289632169610b23f19dadc0eccc199e9312590b0f000e3234f22"
     }
   }
 }
