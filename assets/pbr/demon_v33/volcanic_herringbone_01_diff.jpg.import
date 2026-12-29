@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bin6h6uiyp07i"
-path="res://.godot/imported/volcanic_herringbone_01_diff.jpg-0aab7daaf27e0afc02ddaca6c90d78ba.ctex"
+path.s3tc="res://.godot/imported/volcanic_herringbone_01_diff.jpg-0aab7daaf27e0afc02ddaca6c90d78ba.s3tc.ctex"
+path.etc2="res://.godot/imported/volcanic_herringbone_01_diff.jpg-0aab7daaf27e0afc02ddaca6c90d78ba.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/pbr/demon_v33/volcanic_herringbone_01_diff.jpg"
-dest_files=["res://.godot/imported/volcanic_herringbone_01_diff.jpg-0aab7daaf27e0afc02ddaca6c90d78ba.ctex"]
+dest_files=["res://.godot/imported/volcanic_herringbone_01_diff.jpg-0aab7daaf27e0afc02ddaca6c90d78ba.s3tc.ctex", "res://.godot/imported/volcanic_herringbone_01_diff.jpg-0aab7daaf27e0afc02ddaca6c90d78ba.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

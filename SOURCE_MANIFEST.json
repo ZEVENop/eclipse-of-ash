@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C114-Exact-Original-Terrain-Boot-Cache",
-  "native_regressions": "170/170 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C115-Selected-Mobile-Texture-Budget",
+  "native_regressions": "171/171 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 39674,
-      "sha256": "cbf30fbbcf0c2d985adbf87a0283914384b35b12f155da2aa1043a4b519f3465"
+      "size": 40127,
+      "sha256": "ea3b459a3b1c9ea2efb2174633b192f322aaaf3af22eba24e69f51005f0a5819"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16019,24 +16019,24 @@
       "sha256": "07edda2bbe4715b01aae2e4bac9f21f204cf4aae37b4733ef01de33281e5e60e"
     },
     "assets/pbr/demon_v33/rock_surface_diff.jpg.import": {
-      "size": 805,
-      "sha256": "36f374a05b5f3bbeec869a919007069b2be9ed5d99fa3bea3e1ded301fe0c828"
+      "size": 1056,
+      "sha256": "cc5028027aecb0839edf9af37e52a5cd1284d70e4bd7ff4c1b30dc6a7bda5d92"
     },
     "assets/pbr/demon_v33/rock_surface_nor_gl.jpg": {
       "size": 1152344,
       "sha256": "c645af7f6a20bf77421765e6f998873834821e1950a3a0a21c5ee9ced32cecc1"
     },
     "assets/pbr/demon_v33/rock_surface_nor_gl.jpg.import": {
-      "size": 811,
-      "sha256": "2951b818df1883e5477d079dda5e805bb9be41fcc95744c97084bc7b6d9b6638"
+      "size": 1066,
+      "sha256": "35cf869c8ef127e5b815af7d6acf6301b802c98a77e09d398d0704e38f8bfccb"
     },
     "assets/pbr/demon_v33/rock_surface_rough.jpg": {
       "size": 642680,
       "sha256": "ca710d895b01cf323bf00f53194c43504a39d2c964fbfc343c4f45c7d41b10dc"
     },
     "assets/pbr/demon_v33/rock_surface_rough.jpg.import": {
-      "size": 808,
-      "sha256": "99c90bd02fa43edcbb1f503ce157e690a2eee1e87534b0c27a268eb77dbcbd08"
+      "size": 1061,
+      "sha256": "de864346a7f2ff05eab8130bd0a1a724e762f957f34ef06dcb5070aa26f74169"
     },
     "assets/pbr/demon_v33/rocks_ground_01_diff.jpg": {
       "size": 748640,
@@ -16059,32 +16059,32 @@
       "sha256": "cfdf41c4c78634f7fa11666ec39c190eb5f48880efe073fb20e9f243cb4e7398"
     },
     "assets/pbr/demon_v33/rocks_ground_01_rough.jpg.import": {
-      "size": 816,
-      "sha256": "286af8a34bfbdbcfe561b5dc7c0c77b51eb8de165d68ecf762ec3a4cd7caafa2"
+      "size": 1075,
+      "sha256": "420c40301ff3425e788d40f00cf5aa7a71fe3656153d6c8d0494286e866e7782"
     },
     "assets/pbr/demon_v33/volcanic_herringbone_01_diff.jpg": {
       "size": 763615,
       "sha256": "1808e385be9a806a9c3629f3ca85bc92963b9aae922338f2eeab934cfaf4dc15"
     },
     "assets/pbr/demon_v33/volcanic_herringbone_01_diff.jpg.import": {
-      "size": 838,
-      "sha256": "207be366bec9f8c8791e8b9e6b9667e76f85f9b07931470d5e43435c7e0835ae"
+      "size": 1111,
+      "sha256": "0a15ebfa79f8c7012a21d7b3e92d55375c92606b3a95d5c2909310ae4323dd26"
     },
     "assets/pbr/demon_v33/volcanic_herringbone_01_nor_gl.jpg": {
       "size": 1176101,
       "sha256": "01e9b01f0168110b24b1ce036d9aeb7ee0658dc1540c8c3b8bd84411b9e78601"
     },
     "assets/pbr/demon_v33/volcanic_herringbone_01_nor_gl.jpg.import": {
-      "size": 844,
-      "sha256": "ad319d52ce3e5669abad5c07b8e23a558884ebb32a2ea47e134a337784322d80"
+      "size": 1121,
+      "sha256": "4b358620ec332d8f37305e53e5828201125148c2dcb0419e3da801ac530f8bfc"
     },
     "assets/pbr/demon_v33/volcanic_herringbone_01_rough.jpg": {
       "size": 244472,
       "sha256": "18ce2a617c08a43213cd4fb85b4abc130f82510061fedeb570cf4186595b44bc"
     },
     "assets/pbr/demon_v33/volcanic_herringbone_01_rough.jpg.import": {
-      "size": 841,
-      "sha256": "69fd33b0fc23305a8b264538c6e4ef34799a5466715a55326559f8393d0c610d"
+      "size": 1116,
+      "sha256": "14628173d9818fefbe44c010a5be5864429837f82f66d66993d8a98f29bbf2e5"
     },
     "assets/pbr/forest_ground_04_diff.jpg": {
       "size": 124793,
@@ -16143,8 +16143,8 @@
       "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
     },
     "assets/pbr/wilderness_v53/leafy_grass_diff_1k.jpg.import": {
-      "size": 817,
-      "sha256": "d7593425e9aaaddfa1a8ee8a572752a40a3e100c32be4da100f00cd5623ae46e"
+      "size": 1072,
+      "sha256": "610214ecab030bad215a9627e32d5637a6440bc111ba38b67fb5fbd38527862c"
     },
     "assets/pbr/wilderness_v53/leafy_grass_nor_gl_1k.jpg": {
       "size": 1466049,
@@ -16595,16 +16595,16 @@
       "sha256": "05c46455531781b6cf18cae0648cf627f60ee942adaa8bcbfd1592fc2506a9e0"
     },
     "assets/world/forest_bark_normal_v31.jpg.import": {
-      "size": 812,
-      "sha256": "a675aa69842fbc592d95ad9665ada1742fbe195c40984f3d4f3e5eca4e420a0e"
+      "size": 1073,
+      "sha256": "a2bf7733f79d970df48b3c74cf1bb65de70596c595adfbd85792942b58b397c8"
     },
     "assets/world/forest_bark_v31.jpg": {
       "size": 725265,
       "sha256": "5c76836b01c3536fa0e24207b67bf4f3315b53ebe2b4ecc6f08dfcf3f8d74929"
     },
     "assets/world/forest_bark_v31.jpg.import": {
-      "size": 791,
-      "sha256": "30e8b0383179e58b876bdc577d144f78bc306c4779e11cb778cc7700ebc3a194"
+      "size": 1038,
+      "sha256": "da7cae8c30208fef81d2bd378ae925a0a8f6f5c0921ad74f50f8a9657f71332c"
     },
     "assets/world/forest_twigs_v31.png": {
       "size": 260764,
@@ -20673,6 +20673,14 @@
     "art/terrain_boot_cache_v166/regenerate_grid_cache_v166.gd": {
       "size": 2522,
       "sha256": "f19655143fe75fc1f151a7ed5b13eb1f039ac7707a1836e7cf12e63ed668bb51"
+    },
+    "tests/story_mobile_texture_budget_v167.gd": {
+      "size": 6095,
+      "sha256": "8086990f5f6aa915fec9ad15f94d0516e7ca3442711b85f29b53de0010d5479c"
+    },
+    "art/mobile_texture_v167/PROVENANCE.md": {
+      "size": 3049,
+      "sha256": "b406dca5411f98dd6b8d0ce00b58e6efbca7528d2f7422633756324b22666977"
     }
   }
 }
