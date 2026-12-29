@@ -374,6 +374,10 @@ func water_bed_at(x: float, z: float) -> float:
 	return original_height(x, z)
 
 func ravine_water_contains(x: float, z: float) -> bool:
+	# Conservative analytical envelope: center -61 ±8.3, max half-width
+	# 18.7, and ratio <=1.43 imply -96.041 <= z <= -25.959. The
+	# extra margin prevents boundary rounding from changing wet terrain.
+	if z < -97.0 or z > -25.0:return false
 	return ravine_ratio(x, z) <= 1.43 and water_bed_at(x, z) < HELIAC_RIVER_LEVEL - 0.035
 
 func water_surface_at(x: float, z: float) -> float:
@@ -596,30 +600,33 @@ func reindex_obstacles() -> void :
 		obstacle_grid[cell].append(o)
 
 func legal_position(p: Vector3) -> bool:
-	if is_instance_valid(demon_realm) and demon_realm.active: return demon_realm.legal_position(p)
-
-	if absf(p.x) > world_extent() - 2.0 or absf(p.z) > world_extent() - 2.0: return false
-
-
-	var deck_y: float = bridge_surface_at(p.x, p.z)
-	var water_y: float = water_surface_at(p.x, p.z)
-	if is_finite(water_y) and ( not is_finite(deck_y) or p.y < deck_y - 1.5): return false
-	var d: float = absf(p.x - path_x(p.z))
-
-
-	if p.z <= -112.0 and p.z > -152.0 and d > exploration_limit(p.z) and d < ascent_shelf_half(p.z) + 13.0: return false
-
-	var candidates: Array = []
+	if is_instance_valid(demon_realm) and demon_realm.active:return demon_realm.legal_position(p)
+	var edge:float=world_extent()-2.0
+	if absf(p.x)>edge or absf(p.z)>edge:return false
+	# A bridge sample can only affect the water rejection. Preserve the
+	# original exact deck clearance at wet points, not unrelated dry land.
+	var water_y:float=water_surface_at(p.x,p.z)
+	if is_finite(water_y):
+		var deck_y:float=bridge_surface_at(p.x,p.z)
+		if not is_finite(deck_y) or p.y<deck_y-1.5:return false
+	# Same gorge condition, defer the path projection until it matters.
+	if p.z<=-112.0 and p.z>-152.0:
+		var d:float=absf(p.x-path_x(p.z))
+		if d>exploration_limit(p.z) and d<ascent_shelf_half(p.z)+13.0:return false
+	# Iterate the exact earlier candidate cells in the same order, without
+	# allocating and copying a temporary Array on each movement/AI query.
+	# Keep the original Vector2.length comparison (including rounding).
 	if obstacle_grid.is_empty():
-		for o in obstacles: candidates.append(o)
+		for o in obstacles:
+			if Vector2(p.x-o.x,p.z-o.y).length()<o.z:return false
 	else:
-		var center: = Vector2i(floori(p.x / 8.0), floori(p.z / 8.0))
-		for dx in range(-1, 2):
-			for dz in range(-1, 2):
-				var cell: = center + Vector2i(dx, dz)
-				if obstacle_grid.has(cell): candidates.append_array(obstacle_grid[cell])
-	for o in candidates:
-		if Vector2(p.x - o.x, p.z - o.y).length() < o.z: return false
+		var center:=Vector2i(floori(p.x/8.0),floori(p.z/8.0))
+		for dx in range(-1,2):
+			for dz in range(-1,2):
+				var cell:=center+Vector2i(dx,dz)
+				if not obstacle_grid.has(cell):continue
+				for o in obstacle_grid[cell]:
+					if Vector2(p.x-o.x,p.z-o.y).length()<o.z:return false
 	return true
 
 func exploration_spawn_points(region: String) -> Array[Vector3]:

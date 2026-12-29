@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C102-Exact-Remote-Pad-Height-Cache",
-  "native_regressions": "158/158 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C103-Exact-Navigation-Query",
+  "native_regressions": "159/159 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 30561,
-      "sha256": "9bc31568dac883dbd4d3735b315a7977cfe8a769d95a2bee5cc8cbb636d1df4c"
+      "size": 31241,
+      "sha256": "e6988c5a0389933be2fd3460395a5117986a710c845bbad43fa4c0fdd9cefdbd"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 97347,
-      "sha256": "bd94f9838598be31f964ba425efd0d2c1dba284860e99dfd4de3a07aa7c09be2"
+      "size": 97943,
+      "sha256": "2e310fe84cd6300f80621f6e5e54579905919d2736b52b289860aa8275682dd0"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -20477,6 +20477,14 @@
     "art/remote_pad_height_cache_v154/PROVENANCE.md": {
       "size": 1375,
       "sha256": "2b36d1a9e68ab6edf00f661156e9bd07e8210e35294b793a9a7d4da71ed5a0c8"
+    },
+    "tests/story_exact_navigation_query_v155.gd": {
+      "size": 6296,
+      "sha256": "52f5c5c6224e452fce089930f016f12ce670e0d57736a4bf861caff35b2dd8bd"
+    },
+    "art/exact_navigation_query_v155/PROVENANCE.md": {
+      "size": 1465,
+      "sha256": "e69a8ad11c885fc39ede19e74433300b9c38ed3f8413be65f765120f88f41997"
     }
   }
 }
