@@ -177,13 +177,31 @@ static func arms(actor:Node3D,kind:String,drink:bool=false)->Dictionary:
   lengths["lower_"+side]=rest_point(actor,"LowerArm."+side).distance_to(rest_point(actor,"Wrist."+side))
   for label in ["upper_","lower_","hand_"]:parts[label+side]=ArrayMesh.new()
  var wrist_samples:Dictionary={"L":[],"R":[]}
- var binds:Dictionary={};var bone_parts:Dictionary={}
+ var count:int=skin.get_bind_count()
+ var binds:Array[Transform3D]=[];binds.resize(count)
+ var bone_parts:=PackedStringArray();bone_parts.resize(count)
+ var bind_normals:Array[Basis]=[];bind_normals.resize(count)
+ var bind_names:=PackedStringArray();bind_names.resize(count)
+ var valid_binds:=PackedByteArray();valid_binds.resize(count)
+ var curled_binds:Array[Transform3D]=[];curled_binds.resize(count)
+ var curled_normals:Array[Basis]=[];curled_normals.resize(count)
+ var curled_valid:=PackedByteArray();curled_valid.resize(count)
+ var actor_to_skel:Transform3D=actor.global_transform.affine_inverse()*sk.global_transform
+ var local_frames:Dictionary={}
+ for tag in frames:local_frames[tag]=(frames[tag] as Transform3D).affine_inverse()
+ var curled_tag:String="hand_R" if drink else ("hand_L" if kind=="elf" else "hand_R")
+ var measure_wrists:bool=kind in ["mage","elf"]
  var curled: Dictionary = _grip_binds(actor, skin, "swordsman" if drink else kind) if drink or kind in ["swordsman","mage","elf"] else {}
+ for b:int in curled:
+  if b<0 or b>=count:continue
+  curled_binds[b]=curled[b];curled_normals[b]=curled_binds[b].basis.inverse().transposed();curled_valid[b]=1
  for b in range(skin.get_bind_count()):
   var idx:=skin.get_bind_bone(b)
   if idx<0:idx=sk.find_bone(skin.get_bind_name(b))
   if idx<0:continue
-  binds[b]=actor.global_transform.affine_inverse()*sk.global_transform*sk.get_bone_global_rest(idx)*skin.get_bind_pose(b)
+  binds[b]=actor_to_skel*sk.get_bone_global_rest(idx)*skin.get_bind_pose(b)
+  bind_normals[b]=binds[b].basis.inverse().transposed();valid_binds[b]=1
+  bind_names[b]=str(sk.get_bone_name(idx))
   bone_parts[b]=_arm_part(sk.get_bone_name(idx))
  for surface in range(body.mesh.get_surface_count()):
   var ar:Array=body.mesh.surface_get_arrays(surface)
@@ -200,37 +218,36 @@ static func arms(actor:Node3D,kind:String,drink:bool=false)->Dictionary:
   var norm:=PackedVector3Array();norm.resize(verts.size())
   for i in range(verts.size()):
    var strongest:float=-1.;var bind_id:int=0
-   for j in range(stride):
-    var w:float=weights[i*stride+j]
-    if w>strongest:strongest=w;bind_id=bones[i*stride+j]
-   if not binds.has(bind_id):continue
+   var vertex_offset:=i*stride
+   for j in range(vertex_offset,vertex_offset+stride):
+    var w:float=weights[j]
+    if w>strongest:strongest=w;bind_id=bones[j]
+   if bind_id<0 or bind_id>=count or valid_binds[bind_id]==0:continue
    tags[i]=bone_parts[bind_id]
    var trans:Transform3D=binds[bind_id]
    pos[i]=trans*verts[i]
-   norm[i]=(trans.basis.inverse().transposed()*normals[i]).normalized() if normals.size()>i else Vector3.UP
-   if tags[i] == ("hand_R" if drink else ("hand_L" if kind=="elf" else "hand_R")) and not curled.is_empty():
+   norm[i]=(bind_normals[bind_id]*normals[i]).normalized() if normals.size()>i else Vector3.UP
+   if tags[i] == curled_tag and not curled.is_empty():
     var wp := Vector3.ZERO
     var wn := Vector3.ZERO
     var sum := 0.0
-    for j in range(stride):
-     var wt: float = weights[i*stride+j]
-     var bid: int = bones[i*stride+j]
-     if wt <= 0.00001 or not curled.has(bid): continue
-     var weighted: Transform3D = curled[bid]
+    for j in range(vertex_offset,vertex_offset+stride):
+     var wt: float = weights[j]
+     var bid: int = bones[j]
+     if wt <= 0.00001 or bid<0 or bid>=count or curled_valid[bid]==0: continue
+     var weighted: Transform3D = curled_binds[bid]
      wp += (weighted * verts[i]) * wt
-     if normals.size()>i: wn += (weighted.basis.inverse().transposed() * normals[i]) * wt
+     if normals.size()>i: wn += (curled_normals[bid] * normals[i]) * wt
      sum += wt
     if sum > 0.00001:
      pos[i] = wp / sum
      if wn.length_squared()>0.00001: norm[i] = wn.normalized()
-   if kind in ["mage","elf"] and tags[i].begins_with("hand_"):
+   if measure_wrists and tags[i].begins_with("hand_"):
     var side:String=tags[i].get_slice("_",1)
-    var bind_bone:int=skin.get_bind_bone(bind_id)
-    if bind_bone<0:bind_bone=sk.find_bone(skin.get_bind_name(bind_id))
     # The cloth sleeve meets the real visible wrist rim, not the joint
     # pivot (which lies slightly inside the hand). Keep the same weapon
     # pose and close the observed narrow first-person cuff seam.
-    if bind_bone>=0 and str(sk.get_bone_name(bind_bone))=="Wrist."+side:
+    if bind_names[bind_id]=="Wrist."+side:
      wrist_samples[side].append(pos[i])
   var indices:PackedInt32Array=ar[Mesh.ARRAY_INDEX] if ar[Mesh.ARRAY_INDEX]!=null else PackedInt32Array(range(verts.size()))
   var builders:Dictionary={}
@@ -241,7 +258,7 @@ static func arms(actor:Node3D,kind:String,drink:bool=false)->Dictionary:
    if not builders.has(tag):
     var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES);st.set_material(body.get_active_material(surface));builders[tag]=st
    var tool:SurfaceTool=builders[tag]
-   var local:Transform3D=(frames[tag] as Transform3D).affine_inverse()
+   var local:Transform3D=local_frames[tag]
    for j in [p0,p1,p2]:
     tool.set_normal((local.basis*norm[j]).normalized())
     if uv.size()>j:tool.set_uv(uv[j])
@@ -265,6 +282,6 @@ static func arms(actor:Node3D,kind:String,drink:bool=false)->Dictionary:
     seam=Vector3.ZERO
     for point:Vector3 in wrist_samples[side]:seam+=point
     seam/=float(wrist_samples[side].size())
-   n.set_meta("wrist_offset",(frames[part] as Transform3D).affine_inverse()*seam)
+   n.set_meta("wrist_offset",(local_frames[part] as Transform3D)*seam)
   result[part]=n
  return result

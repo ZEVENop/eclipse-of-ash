@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C112-Astra-Original-Knight-Locomotion",
-  "native_regressions": "168/168 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C113-Exact-FPP-Arm-Extraction",
+  "native_regressions": "169/169 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 38325,
-      "sha256": "efa1d97e481d500d259de865529e642570290044e433a8779f2daf601ed46205"
+      "size": 39046,
+      "sha256": "d5721bcf335c42b4ce4b0a8510360d2e4d41db10286b3b96775890b02428ab65"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16987,8 +16987,8 @@
       "sha256": "8c8e3036127a0590285e54bd5dfe4e4dd0e648e0cc20fa20c92b1a8540af733f"
     },
     "combat/weapon_geometry_v22.gd": {
-      "size": 15422,
-      "sha256": "9c120d2def3c500b58db1805db58e6bbfc131e5beb90bb15e891618da759d771"
+      "size": 16302,
+      "sha256": "f1a3c5e02db7b77600426b63c969c12c733d94ea9524716ff26da561c0167fcd"
     },
     "combat/weighted_melee_v22.gd": {
       "size": 10302,
@@ -20649,6 +20649,14 @@
     "art/astra_knight_locomotion_v164/PROVENANCE.md": {
       "size": 2041,
       "sha256": "d7a358f89674a12de4c574ae297bc4dddfb0d03553422f20c8a6a4021280c3d8"
+    },
+    "tests/story_fpp_arm_extraction_v165.gd": {
+      "size": 4650,
+      "sha256": "2a88e8a7e216f0023084231da11f0e4486d38462a22304860e2b9358e9e0de22"
+    },
+    "art/fpp_arm_extraction_v165/PROVENANCE.md": {
+      "size": 1952,
+      "sha256": "6995995b8cb5b8f3850215c38f14bfceedad371c3f1ed0c406a9d991ab267d45"
     }
   }
 }
