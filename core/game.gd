@@ -490,6 +490,7 @@ func start_game(chill: bool, with_intro: bool) -> void :
 	realm.set_story_gate_detail(campaign.story.guided_start and not chill and not campaign.survival)
 	_set_ivo_story_appearance(campaign.story.guided_start and not chill and not campaign.survival)
 	if is_instance_valid(battle):battle.configure_story_patrol_approach(campaign.story.guided_start and not chill and not campaign.survival)
+	if is_instance_valid(battle):battle.configure_astra_goblin_meshes(campaign.story.simple_knight and not campaign.survival)
 	if chill:
 		ui.boss.hide()
 		ui.boss_health.hide()
@@ -3008,6 +3009,7 @@ func _load_checkpoint(in_survival: bool = false, in_chill:bool=false) -> void :
 	realm.set_story_gate_detail(campaign.story.guided_start and not campaign.chill and not in_survival)
 	_set_ivo_story_appearance(campaign.story.guided_start and not campaign.chill and not in_survival)
 	if is_instance_valid(battle):battle.configure_story_patrol_approach(campaign.story.guided_start and not campaign.chill and not in_survival)
+	if is_instance_valid(battle):battle.configure_astra_goblin_meshes(campaign.story.simple_knight and not in_survival)
 	if not in_survival:battle.restore_story_patrols()
 	for field in ["demon_ignis", "demon_king", "roster_defeats"]:
 		if d.has(field) and field in campaign: campaign.set(field, d[field])

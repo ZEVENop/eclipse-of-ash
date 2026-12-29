@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C110-Demon-King-Crown-Framing",
-  "native_regressions": "166/166 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C111-Astra-Selective-Mobile-Goblins",
+  "native_regressions": "167/167 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 36549,
-      "sha256": "0ad234678ce839f11fd2b4f0e68c20dd7481a004153d10f4b342a52154b68b4d"
+      "size": 37640,
+      "sha256": "302160a174f35a2d9f4e805f1ef3f3a676d55c4f70ce66fed5651fb592034029"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16939,8 +16939,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 137812,
-      "sha256": "24c2fb554fc87c5d9d3fbf4833597ecd6f759ec0aefbabbf595a33bc6f3119e2"
+      "size": 138144,
+      "sha256": "6a7ca5445e45a3df4b43360726189ccacf9ca5ad1854b0f2564cd5c2ebcec67e"
     },
     "combat/battle.gd.uid": {
       "size": 19,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 155414,
-      "sha256": "a8c6fd9ecc5cb0c599a28ea2fe9a068afe110d378816d275bde744671547ddf7"
+      "size": 155654,
+      "sha256": "279c635e73e28da20b3de763478b3b8178f6eab3d2429956fcfb5d4e4018e005"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -20545,6 +20545,90 @@
     "art/king_camera_v162/PROVENANCE.md": {
       "size": 1630,
       "sha256": "5b270166e929afd716e81a1cea2b3ebaba19f03264cccbae92255b80b9c8bdda"
+    },
+    "combat/astra_goblin_mesh_v163.gd": {
+      "size": 2396,
+      "sha256": "e59701e1f9090661f0be0d07f75126036b7a296aa16407ee6fb5185810b45da7"
+    },
+    "tests/story_astra_goblin_mesh_v163.gd": {
+      "size": 5935,
+      "sha256": "44e9c4057c6b09db0590e513e308210b655680c74abf03bc37eef80ab01bf2e0"
+    },
+    "assets/actors/astra_v163/b02_13_armored_hobgoblin_Hobgoblin_Iron_Color.png.import": {
+      "size": 960,
+      "sha256": "54dadb8979b53d1b4678e53dfd7906cc265ea5c57e4904c3be1b3f7f42f3349a"
+    },
+    "assets/actors/astra_v163/b02_13_armored_hobgoblin.glb.import": {
+      "size": 945,
+      "sha256": "2e9cb8278d4683611aa1a23d3faa4faafd016dda08c6433ebc14b43fc828ad06"
+    },
+    "assets/actors/astra_v163/b02_13_armored_hobgoblin.glb": {
+      "size": 1912560,
+      "sha256": "b6ffb3117be0837a65641f1078f190211803e7da0db8d81e10356f43d444305a"
+    },
+    "assets/actors/astra_v163/b02_13_armored_hobgoblin_Hobgoblin_Iron_ORM.png": {
+      "size": 255658,
+      "sha256": "e3ad36dd1315bda2ae1756492f34c283660276b99c58749b37ef7ce20cf4f512"
+    },
+    "assets/actors/astra_v163/b02_13_armored_hobgoblin_Hobgoblin_Iron_Color.png": {
+      "size": 429930,
+      "sha256": "4b08f38dd0bd1494f06a95ac3f9b9293dc074a5badf63485815afbdae11e9bc5"
+    },
+    "assets/actors/astra_v163/b02_11_goblin_shaman_Shaman_Weave_Normal.png": {
+      "size": 541989,
+      "sha256": "5d8cc45c0e9c915b1a079571833490d340d02da306cc5d7e31b75d9b406af667"
+    },
+    "assets/actors/astra_v163/b02_13_armored_hobgoblin_Hobgoblin_Iron_Normal.png.import": {
+      "size": 961,
+      "sha256": "383a91e9e6f4ee1f84614c4b36e5186282ee9442b998c702e49b0197f8beee23"
+    },
+    "assets/actors/astra_v163/b02_11_goblin_shaman_Shaman_Weave_Normal.png.import": {
+      "size": 945,
+      "sha256": "e1ca82e98f0ed53e7183f3ebf1930298f7900e4918501371bb553e5ac9c482d3"
+    },
+    "assets/actors/astra_v163/b02_11_goblin_shaman.glb": {
+      "size": 1932660,
+      "sha256": "a15ea0edad0afcda1f3fe5c3965af1d809ff3ab382af6e09c329da6a7d4390ef"
+    },
+    "assets/actors/astra_v163/b02_13_armored_hobgoblin_Hobgoblin_Iron_ORM.png.import": {
+      "size": 953,
+      "sha256": "b504d63d46ddd7c4da92e123a89f43064d636905bea7dfaac2714516a283caef"
+    },
+    "assets/actors/astra_v163/b02_11_goblin_shaman_Shaman_Weave_Color.png.import": {
+      "size": 942,
+      "sha256": "284cab38df21eb876a0da8725701856ce42bf6ceaa285b6059bc6b60f6c5e983"
+    },
+    "assets/actors/astra_v163/b02_11_goblin_shaman_Shaman_Weave_ORM.png": {
+      "size": 255658,
+      "sha256": "e3ad36dd1315bda2ae1756492f34c283660276b99c58749b37ef7ce20cf4f512"
+    },
+    "assets/actors/astra_v163/b02_11_goblin_shaman_Shaman_Weave_Color.png": {
+      "size": 429918,
+      "sha256": "3b5dfb56ab3147eb8b7566c5ba150f481b405e9499f55d37983e2779185a7e5e"
+    },
+    "assets/actors/astra_v163/b02_13_armored_hobgoblin_Hobgoblin_Iron_Normal.png": {
+      "size": 541989,
+      "sha256": "5d8cc45c0e9c915b1a079571833490d340d02da306cc5d7e31b75d9b406af667"
+    },
+    "assets/actors/astra_v163/b02_11_goblin_shaman_Shaman_Weave_ORM.png.import": {
+      "size": 936,
+      "sha256": "6db6a25ffe63a05834c992a12c5fec5a47fcd7694e6e9ac1f0796d9389a8863a"
+    },
+    "assets/actors/astra_v163/b02_11_goblin_shaman.glb.import": {
+      "size": 932,
+      "sha256": "63bc6cfdba1a94e8c9a934d95bc51925ceea99dba5b09ddec63d76df69c09bec"
+    },
+    "art/astra_goblin_v163/CC0-1.0.txt": {
+      "size": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "art/astra_goblin_v163/ASSET_LICENSES.md": {
+      "size": 11894,
+      "sha256": "01a8f1a5285ef5cdab2b4fdd40f66326398f61347c0b6ea47f6bcab7ae4db7a2"
+    },
+    "art/astra_goblin_v163/PROVENANCE.md": {
+      "size": 1920,
+      "sha256": "f588658c8656de782a0277a2335f2a2672021f98afef674ab3df7c69de994e3a"
     }
   }
 }

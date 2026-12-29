@@ -193,6 +193,12 @@ func _spawn_story_patrol(id:String,p:Vector3,key:String)->void:
 # Its three story patrol scouts must be inside the walkable forest road,
 # not separated by a valid rail collision. Keep legacy forest homes,
 # actual actor identity, health, patrol IDs and completed saves intact.
+var astra_simple_visuals:=false
+func configure_astra_goblin_meshes(enabled:bool)->void:
+	astra_simple_visuals=enabled
+	for actor in enemies:
+		if is_instance_valid(actor):preload("res://combat/astra_goblin_mesh_v163.gd").apply(actor,enabled)
+
 func configure_story_patrol_approach(enabled:bool)->void:
 	var zs:Array[float]=[-80.8,-85.0,-89.1]
 	var offsets:Array[float]=[.65,-.70,.65]
@@ -477,6 +483,7 @@ func spawn(kind: String, x: float, z: float, hp: float, s: float, y_override: fl
 	if not record.is_empty():
 		_apply_roster_visual(a, record)
 		tag.position.y = float(a.get_meta("visual_height", tag.position.y)) + 0.22
+	if astra_simple_visuals:preload("res://combat/astra_goblin_mesh_v163.gd").apply(a,true)
 	return a
 
 func _visual_module(record: Dictionary):
