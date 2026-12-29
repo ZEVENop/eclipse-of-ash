@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C108-Guided-Deep-Forest-Warrior-Route",
-  "native_regressions": "164/164 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C109-Demon-Realm-East-GPS",
+  "native_regressions": "165/165 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 34930,
-      "sha256": "1163877e1a6c08ca76e4023c166b3b0d075fd502dc9b72b038f5e09cd6da505c"
+      "size": 35656,
+      "sha256": "fa402759327a16c81b444bbb1a68918c0f6686cf237e2ba7a042e1b9198fa9dd"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19091,8 +19091,8 @@
       "sha256": "d14c4882f34675fa45f494f7ed53b106cf7f4ce0f26b9271f8075523b0351d09"
     },
     "world/demon_realm_v13.gd": {
-      "size": 33635,
-      "sha256": "e0cbbf91fd73ab052f1d6848fba157ca6e48368de54b182cbfbcadc736d5d725"
+      "size": 34041,
+      "sha256": "b88b5c906dd67aa19e8026a30eb8a374aed1127ac5a8d643d7f5dc9d9e764559"
     },
     "world/dragon_breath.gd": {
       "size": 9619,
@@ -20529,6 +20529,14 @@
     "art/guided_warrior_route_v160/PROVENANCE.md": {
       "size": 1738,
       "sha256": "093c5a77cc308e5bb3233b1808c235c19692929d03e3d27fc36400d3bc650e50"
+    },
+    "tests/story_demon_east_road_v161.gd": {
+      "size": 3321,
+      "sha256": "d1cf9a70a027def15dd5010e2e4a40a2e608890df9521735bce2577dbad6b412"
+    },
+    "art/demon_east_road_v161/PROVENANCE.md": {
+      "size": 1175,
+      "sha256": "8693798d861e613cc0a0571f19be478b9e8df2b64df7f581a7b98a182945bd7e"
     }
   }
 }

@@ -93,9 +93,16 @@ func get_map_pins()->Array:
 func map_paths()->Array:
  var paths:Array=[]
  for x in BRIDGES:
-  paths.append(PackedVector2Array([CENTER+Vector2(x,63),CENTER+Vector2(x,40),CENTER+Vector2(x,8),CENTER+Vector2(x,-29),CENTER+Vector2(x,-48)]))
- for z in [63,40,8,-29]:
+  var lane:=PackedVector2Array([CENTER+Vector2(x,63),CENTER+Vector2(x,40),CENTER+Vector2(x,8)])
+  if x>=0.0:lane.append(CENTER+Vector2(x,-23))
+  lane.append(CENTER+Vector2(x,-29));lane.append(CENTER+Vector2(x,-48))
+  paths.append(lane)
+ for z in [63,40,8]:
   paths.append(PackedVector2Array([CENTER+Vector2(-35,z),CENTER+Vector2(0,z),CENTER+Vector2(35,z)]))
+ # The original eastern -29 crossroad intersects four physical basalt spires.
+ # Keep the original rocks and use the actually walkable dry strip at -23.
+ paths.append(PackedVector2Array([CENTER+Vector2(-35,-29),CENTER+Vector2(0,-29)]))
+ paths.append(PackedVector2Array([CENTER+Vector2(0,-23),CENTER+Vector2(35,-23)]))
  if guided_camp_enabled:paths.append(PackedVector2Array([CENTER+Vector2(0,15),CENTER+Vector2(-5,15)]))
  return paths
 func surface_pin()->Dictionary:
