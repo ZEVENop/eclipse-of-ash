@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C101-Original-Mipmapped-Keep-Glass",
-  "native_regressions": "157/157 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C102-Exact-Remote-Pad-Height-Cache",
+  "native_regressions": "158/158 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 29683,
-      "sha256": "22af16bdf8a4615391c38e9573772d5985ec6a02f4695f48096e9ae79f2ba381"
+      "size": 30561,
+      "sha256": "9bc31568dac883dbd4d3735b315a7977cfe8a769d95a2bee5cc8cbb636d1df4c"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19135,8 +19135,8 @@
       "sha256": "4a9021d4606ea8b858a0672492e242351bbd923a4151e176a7f76de6fcc4eb01"
     },
     "world/expanse_stream.gd": {
-      "size": 54161,
-      "sha256": "03126b1982267246b90a6f9788ad5cf0d3c21f6a3860ba9c96b4565b931a3916"
+      "size": 54757,
+      "sha256": "1ed62cc5bff243edf5f8c7b4983a9898ba1346ceeedda0dda9b96e0a05c17f47"
     },
     "world/expanse_stream.gd.uid": {
       "size": 20,
@@ -20469,6 +20469,14 @@
     "assets/world/keep_stained_glass_v153/violet_leaded_glass.png.import": {
       "size": 827,
       "sha256": "0e8b1b3dfefaea4ebbf6278648cb7b4814712212259f4cd3c78e6752bc15bbb7"
+    },
+    "tests/story_remote_pad_height_cache_v154.gd": {
+      "size": 4495,
+      "sha256": "995a9a061b6c643f26b0261b5132514c3fbb228c9e3999ee6b1aaffe6a0c61b8"
+    },
+    "art/remote_pad_height_cache_v154/PROVENANCE.md": {
+      "size": 1375,
+      "sha256": "2b36d1a9e68ab6edf00f661156e9bd07e8210e35294b793a9a7d4da71ed5a0c8"
     }
   }
 }

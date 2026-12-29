@@ -59,6 +59,9 @@ var nearby_segments:Dictionary={}
 # 22m matter to carved terrain and foliage, preserving all actual heights.
 var surface_segments:Dictionary={}
 var grid_samples:Dictionary={}
+# City and palace plateaus are immutable analytical heights outside the
+# editable central terrain. Cache their exact Float64 values once.
+var pad_height_cache:PackedFloat64Array=PackedFloat64Array()
 const GRID_CACHE_LIMIT:int=65536
 var stream_tick:int=0
 var wilderness_daylight:float=-1.0
@@ -78,6 +81,8 @@ const STREAM_ROWS_LIMIT:int=5
 
 func build(owner:Node3D)->void:
 	realm=owner
+	for c in CITIES:pad_height_cache.append(_terrain_base(c.x,c.y))
+	pad_height_cache.append(_terrain_base(PALACE.x,PALACE.y))
 	_prepare_routes()
 	_prepare_material()
 	_prepare_props()
@@ -259,9 +264,9 @@ func _height_with_road_info(x:float,z:float,ri:Vector2)->float:
 	for i in range(CITIES.size()):
 		var c:Vector2=CITIES[i];var core:float=48.0 if i==0 else 69.0
 		var dist:float=maxf(absf(x-c.x),absf(z-c.y))
-		if dist<core+18.0:h=lerpf(h,_terrain_base(c.x,c.y),1.0-smoothstep(core,core+18.0,dist))
+		if dist<core+18.0:h=lerpf(h,(pad_height_cache[i] if not pad_height_cache.is_empty() else _terrain_base(c.x,c.y)),1.0-smoothstep(core,core+18.0,dist))
 	var d:float=maxf(absf(x-PALACE.x),absf(z-PALACE.y))
-	if d<46.0:h=lerpf(h,_terrain_base(PALACE.x,PALACE.y),1.0-smoothstep(38.0,46.0,d))
+	if d<46.0:h=lerpf(h,(pad_height_cache[CITIES.size()] if not pad_height_cache.is_empty() else _terrain_base(PALACE.x,PALACE.y)),1.0-smoothstep(38.0,46.0,d))
 	return h
 
 func _grid_sample(ix:int,iz:int)->Vector2:
@@ -277,10 +282,10 @@ func _grid_sample(ix:int,iz:int)->Vector2:
 func height_at(x:float,z:float)->float:
 	# Interior of a real graded district is exactly level in all near triangles.
 	# Avoid repeated road searches when authoring thousands of street vertices.
-	if maxf(absf(x-PALACE.x),absf(z-PALACE.y))<=21.5:return _terrain_base(PALACE.x,PALACE.y)
+	if maxf(absf(x-PALACE.x),absf(z-PALACE.y))<=21.5:return (pad_height_cache[CITIES.size()] if not pad_height_cache.is_empty() else _terrain_base(PALACE.x,PALACE.y))
 	for i in range(CITIES.size()):
 		var c:Vector2=CITIES[i];var core:float=43.5 if i==0 else 64.5
-		if maxf(absf(x-c.x),absf(z-c.y))<=core:return _terrain_base(c.x,c.y)
+		if maxf(absf(x-c.x),absf(z-c.y))<=core:return (pad_height_cache[i] if not pad_height_cache.is_empty() else _terrain_base(c.x,c.y))
 	# Exact planar height from the same 4m near collision triangles.
 	var ix:int=floori((x-ORIGIN)/CELL);var iz:int=floori((z-ORIGIN)/CELL)
 	var x0:float=ORIGIN+float(ix)*CELL;var z0:float=ORIGIN+float(iz)*CELL
