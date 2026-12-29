@@ -193,6 +193,10 @@ var combat_camera_blend:=0.
 var party_camera_blend:=0.
 var beast_camera_blend:=0.
 var story_duel_camera_blend:=0.
+var king_camera_blend:=0.
+var king_camera_actor_id:=0
+var king_camera_height:=6.0
+var king_camera_frame_pitch:=0.
 var dodge: = 0.0
 var dodge_direction:=Vector3.FORWARD
 var walk_clock: = 0.0
@@ -1574,6 +1578,22 @@ func _update_hero_exploration()->void:
 		var can_hold:bool=free_foot and not hero.rig.action_locked and hero.rig.current_state in ["idle","walk","run","ready"]
 		hero.hero_torch_pose.set_holding(torch_wanted and can_hold)
 
+# The authored Demon King is more than ten metres tall and lacks the
+# procedural visual_height tag. Measure its original imported pose once
+# per locked actor, never scan meshes on each frame.
+func _king_camera_original_height(actor:Node3D)->float:
+	if not is_instance_valid(actor) or not is_instance_valid(actor.visual):return 6.0
+	var identity:int=actor.get_instance_id()
+	if identity!=king_camera_actor_id:
+		king_camera_actor_id=identity
+		var upper:=0.0
+		for mesh:MeshInstance3D in actor.visual.find_children("*","MeshInstance3D",true,false):
+			if not mesh.is_visible_in_tree() or mesh.mesh==null:continue
+			var bounds:AABB=mesh.global_transform*mesh.get_aabb()
+			upper=maxf(upper,bounds.end.y-actor.global_position.y)
+		king_camera_height=clampf(maxf(upper,float(actor.get_meta("visual_height",0.0))),4.0,15.0)
+	return king_camera_height
+
 func _update_camera(dt: float) -> void :
 	if is_instance_valid(lock_target):
 		if lock_target.dead or hero.position.distance_to(lock_target.position) > 36.0:
@@ -1606,7 +1626,7 @@ func _update_camera(dt: float) -> void :
 			if view_weapon.visible:fpp_melee.tick(battle.melee_phase(),battle.melee_mode,riding,velocity.length(),elapsed,battle.guard,battle.ranged_phase(),dt)
 
 	if first_person:
-		party_camera_blend=0.;beast_camera_blend=0.;story_duel_camera_blend=0.;camera.fov=68.
+		party_camera_blend=0.;beast_camera_blend=0.;story_duel_camera_blend=0.;king_camera_blend=0.;camera.fov=68.
 		camera_avoid_offset=Vector2.ZERO
 		camera_avoid_choice=Vector2.ZERO
 		if riding:
@@ -1649,7 +1669,13 @@ func _update_camera(dt: float) -> void :
 	# Close guided-story humanoid duels should show both bodies instead of
 	# burying the opponent directly behind the player's back and cloak.
 	# This does not change input, auto-aim, lock direction or original modes.
-	var story_duel:bool=campaign.story.guided_start and not campaign.chill and not campaign.survival and close_combat and not aiming and not party_view and not beast_view and is_instance_valid(lock_target) and not lock_target.dead and hero.position.distance_to(lock_target.position)<4.6 and not battle._long_ground_beast(lock_target) and not battle._is_dragon(lock_target)
+	# Cinematic framing only for the actual guided story Demon King lock.
+	# Do not change the player's yaw, pitch, lock, guard or aiming controls.
+	var king_view:bool=campaign.story.guided_start and not campaign.chill and not campaign.survival and close_combat and not aiming and not party_view and is_instance_valid(lock_target) and not lock_target.dead and lock_target.kind=="demon_king" and bool(lock_target.get_meta("story_objective",false))
+	if king_view:_king_camera_original_height(lock_target)
+	king_camera_blend=lerpf(king_camera_blend,1.0 if king_view else 0.0,1.-exp(-dt*5.2))
+	if riding or swimming or resting or aiming:king_camera_blend=0.
+	var story_duel:bool=campaign.story.guided_start and not campaign.chill and not campaign.survival and close_combat and not aiming and not party_view and not beast_view and is_instance_valid(lock_target) and not lock_target.dead and hero.position.distance_to(lock_target.position)<4.6 and not battle._long_ground_beast(lock_target) and not battle._is_dragon(lock_target) and not king_view
 	story_duel_camera_blend=lerpf(story_duel_camera_blend,1.0 if story_duel else 0.0,1.-exp(-dt*5.2))
 	if riding or swimming or resting or aiming:story_duel_camera_blend=0.
 	var boat_view:bool=is_instance_valid(moonwake) and moonwake.onboard
@@ -1657,17 +1683,21 @@ func _update_camera(dt: float) -> void :
 	distance=lerpf(distance,2.95,story_duel_camera_blend)
 	distance=lerpf(distance,3.52,beast_camera_blend)
 	distance=lerpf(distance,7.3,party_camera_blend)
+	distance=lerpf(distance,clampf(king_camera_height*.60,4.8,7.4),king_camera_blend)
 	camera.fov=lerpf(lerpf(lerpf(68.,70.,story_duel_camera_blend),70.,beast_camera_blend),74.,party_camera_blend)
 	var shoulder:float=lerpf(lerpf(lerpf(lerpf(.48,.37,combat_camera_blend),1.30,story_duel_camera_blend),1.18,beast_camera_blend),.20,party_camera_blend)
-	var arm_pivot: = pivot + right * (0.12 if swimming else (0.3 if resting else shoulder)) + Vector3.UP * ((0.58 if resting else 0.12)+.14*story_duel_camera_blend+.28*beast_camera_blend+.72*party_camera_blend)
+	shoulder=lerpf(shoulder,.15,king_camera_blend)
+	camera.fov=lerpf(camera.fov,82.,king_camera_blend)
+	var arm_pivot: = pivot + right * (0.12 if swimming else (0.3 if resting else shoulder)) + Vector3.UP * ((0.58 if resting else 0.12)+.14*story_duel_camera_blend+.28*beast_camera_blend+.72*party_camera_blend+.62*king_camera_blend)
 	# Clip the new lateral pivot itself before sweeping the boom. The
 	# sphere cast already includes radius; leave clear lateral travel intact.
-	if beast_camera_blend>.02 or story_duel_camera_blend>.02:arm_pivot=_clip_combat_shoulder(pivot,arm_pivot)
+	if beast_camera_blend>.02 or story_duel_camera_blend>.02 or king_camera_blend>.02:arm_pivot=_clip_combat_shoulder(pivot,arm_pivot)
 	if boat_view:arm_pivot=pivot+Vector3.UP*.65
 	arm_pivot += right * sin(elapsed * 38) * battle.shake * 0.07
 	if grounded and velocity.length() > 0.1: arm_pivot.y += sin(elapsed * (11.0 if riding else 7.0)) * 0.022
 	camera_arm.global_position = arm_pivot
 	var boom_pitch: = clampf(smooth_pitch, - 0.85, 0.19 if resting else 0.28)
+	boom_pitch=lerpf(boom_pitch,-.24,king_camera_blend)
 	var base_boom:=_camera_boom_direction(smooth_yaw,boom_pitch,Vector2.ZERO)
 	var base_clear:=_camera_boom_clearance(arm_pivot,base_boom,distance)
 	camera_avoid_choice=_choose_camera_escape(arm_pivot,smooth_yaw,boom_pitch,distance,base_clear) if not riding and not swimming and not resting and not aiming else Vector2.ZERO
@@ -1682,7 +1712,24 @@ func _update_camera(dt: float) -> void :
 	camera.position=Vector3(0,0,camera_safe_length)
 	# Preserve exact manual and locked viewing direction as the boom
 	# moves around the actor. Neither the viewport nor input yaw jumps.
-	camera.basis=camera_arm.global_basis.inverse()*Basis.looking_at(dir,Vector3.UP)
+	var display_dir:Vector3=dir
+	if king_view and king_camera_blend>.001:
+		# Fit the actual crown and the player's body into the vertical view
+		# from the physically clipped camera position. This is presentation
+		# pitch only; original input yaw and lock pitch stay untouched.
+		var eye:Vector3=camera.global_position
+		var upper:Vector3=lock_target.position+Vector3.UP*king_camera_height
+		var lower:Vector3=hero.position+Vector3.UP*.35
+		var u:Vector3=upper-eye;var l:Vector3=lower-eye
+		var up_pitch:=atan2(u.y,Vector2(u.x,u.z).length())
+		var low_pitch:=atan2(l.y,Vector2(l.x,l.z).length())
+		king_camera_frame_pitch=clampf((up_pitch+low_pitch)*.5,-.65,.95)
+		var visible_span:float=rad_to_deg(absf(up_pitch-low_pitch))+14.
+		camera.fov=lerpf(camera.fov,clampf(visible_span,82.,98.),king_camera_blend)
+	if king_camera_blend>.001:
+		var render_pitch:float=lerpf(smooth_pitch,king_camera_frame_pitch,king_camera_blend)
+		display_dir=Vector3(0,sin(render_pitch),-cos(render_pitch)).rotated(Vector3.UP,smooth_yaw).normalized()
+	camera.basis=camera_arm.global_basis.inverse()*Basis.looking_at(display_dir,Vector3.UP)
 
 	if hero.visual and camera_safe_length < 1.15: hero.visual.hide()
 

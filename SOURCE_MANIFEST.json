@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C109-Demon-Realm-East-GPS",
-  "native_regressions": "165/165 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C110-Demon-King-Crown-Framing",
+  "native_regressions": "166/166 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 35656,
-      "sha256": "fa402759327a16c81b444bbb1a68918c0f6686cf237e2ba7a042e1b9198fa9dd"
+      "size": 36549,
+      "sha256": "0ad234678ce839f11fd2b4f0e68c20dd7481a004153d10f4b342a52154b68b4d"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 152442,
-      "sha256": "05a8c7f4b3ad3f856dd4ce94fa65b5b6e2a3c1359e3ab565bce868a4cf84365e"
+      "size": 155414,
+      "sha256": "a8c6fd9ecc5cb0c599a28ea2fe9a068afe110d378816d275bde744671547ddf7"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -20537,6 +20537,14 @@
     "art/demon_east_road_v161/PROVENANCE.md": {
       "size": 1175,
       "sha256": "8693798d861e613cc0a0571f19be478b9e8df2b64df7f581a7b98a182945bd7e"
+    },
+    "tests/story_king_camera_v162.gd": {
+      "size": 6073,
+      "sha256": "325e8832549e030c199f7ebabd49a0b4abac983d6c49199ad62e5189fde90264"
+    },
+    "art/king_camera_v162/PROVENANCE.md": {
+      "size": 1630,
+      "sha256": "5b270166e929afd716e81a1cea2b3ebaba19f03264cccbae92255b80b9c8bdda"
     }
   }
 }
