@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C99-Original-Keep-Spatial-Fire-Ambience",
-  "native_regressions": "155/155 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C100-Mobile-Keep-Flame-Batch",
+  "native_regressions": "156/156 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 28170,
-      "sha256": "c3ad43093a8894a66a7e9de7ec290f83a2084dda9bfb76cbbbd7592b088ac700"
+      "size": 29083,
+      "sha256": "df13373bb547e29f27595a01c6bb8ed2227055ef23a0585c402079d7194287c8"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19251,8 +19251,8 @@
       "sha256": "4436bf37e7735de6249926d0622d8b511ba39abe9cb73e90adcf5416bdc681ef"
     },
     "world/obsidian_interior.gd": {
-      "size": 35516,
-      "sha256": "7c8ab6306989620e7b1cb75a8be39fad7ae38282ab0ef1fc1a2a77adf9ea9f50"
+      "size": 39421,
+      "sha256": "d0f329ad8500f9b6dc2263c86f5eaa5fc7805ab90c0654a1f0d0962a1a2aa94c"
     },
     "world/obsidian_interior.gd.uid": {
       "size": 20,
@@ -20429,6 +20429,10 @@
     "tests/story_keep_fire_audio_v151.gd": {
       "size": 5769,
       "sha256": "16d8cfcc880050b7e7461768307c76786425ef704c680e804968ca899c0a514c"
+    },
+    "tests/story_keep_flame_batch_v152.gd": {
+      "size": 7104,
+      "sha256": "6c86ea779cc109bc066c401a6a426c7895ccaa8f4cfc149d6073e7ce8b149e99"
     }
   }
 }

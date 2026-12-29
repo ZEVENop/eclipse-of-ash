@@ -47,6 +47,14 @@ var original_flame_meshes:Array[Dictionary]=[]
 var mature_flame_mesh:ArrayMesh
 var mature_flame_core:ShaderMaterial
 var mature_flame_outer:ShaderMaterial
+# Mobile only: same original flame child transforms, grouped by hall/stairs/
+# gallery and core/outer translucency. Rendered through at most six batches.
+var mobile_flame_batch_enabled:bool=true
+var mobile_flame_batch_active:bool=false
+var mobile_flame_batches:Array[Dictionary]=[]
+var flame_batch_clock:float=0.
+var visible_flame_assemblies:int=0
+
 
 
 func build(realm:Node3D) -> void:
@@ -176,6 +184,7 @@ func set_visual_budget(on:bool)->void:
 	VISUAL_BATCH.set_enabled(glass_batches,on)
 	if not on:
 		for f in flame_nodes:f.show()
+	_update_mobile_flame_batches(0.,true)
 
 func _process(dt:float)->void:
 	_update_mature_finish()
@@ -195,13 +204,18 @@ func _process(dt:float)->void:
 		if not l.visible:continue
 		var energy:float=l.get_meta("energy",1.8)
 		l.light_energy=energy*(0.92+0.065*sin(clock*8.4+float(i)*1.93)+0.028*cos(clock*13.1+float(i)*2.21))
+	var flame_visibility_changed:=false
+	visible_flame_assemblies=0
 	for i in range(flame_nodes.size()):
 		var f:=flame_nodes[i]
 		var show:bool=not visual_budget_enabled or not is_instance_valid(camera) or f.global_position.distance_squared_to(camera.global_position)<reach*reach
-		if f.visible!=show:f.visible=show
+		if f.visible!=show:
+			f.visible=show;flame_visibility_changed=true
 		if not show:continue
+		visible_flame_assemblies+=1
 		f.scale.y=0.94+0.08*sin(clock*10.0+float(i)*1.71)
 		f.rotation.z=0.065*sin(clock*5.8+float(i)*0.9)
+	_update_mobile_flame_batches(dt,flame_visibility_changed)
 	
 
 func set_simple_mature_interior(enabled:bool)->void:
@@ -237,6 +251,7 @@ func _update_mature_finish()->void:
 		for property in source[key]:m.set(property,source[key][property])
 	_update_mature_flames(desired)
 	mature_finish_active=desired
+	_update_mobile_flame_batches(0.,true)
 
 func _build_mature_flame_mesh()->ArrayMesh:
 	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -271,6 +286,72 @@ func _update_mature_flames(enabled:bool)->void:
 		mi.mesh=mature_flame_mesh if enabled else rec.mesh
 		mi.material_override=(mature_flame_core if rec.core else mature_flame_outer) if enabled else rec.mat
 		mi.scale=rec.trial_scale if enabled else rec.scale
+
+func set_mobile_flame_batch_enabled(enabled:bool)->void:
+	mobile_flame_batch_enabled=enabled
+	_update_mobile_flame_batches(0.,true)
+
+func _make_mobile_flame_batches()->void:
+	if not mobile_flame_batches.is_empty() or original_flame_meshes.is_empty():return
+	var groups:Dictionary={}
+	for rec in original_flame_meshes:
+		var mi:MeshInstance3D=rec.node
+		var zone:int=0 if mi.get_parent().position.z>=Z_STAIR_BASE else (1 if mi.get_parent().position.z>=Z_STAIR_TOP else 2)
+		var key:String="%d:%d"%[zone,int(rec.core)]
+		if not groups.has(key):groups[key]={"core":rec.core,"nodes":[]}
+		groups[key].nodes.append(mi)
+	for key in groups:
+		var group:Dictionary=groups[key]
+		var batch:=MultiMesh.new()
+		batch.transform_format=MultiMesh.TRANSFORM_3D
+		batch.mesh=mature_flame_mesh;batch.instance_count=group.nodes.size()
+		var node:=MultiMeshInstance3D.new();node.name="KeepMobileFlame_"+key.replace(":","_")
+		node.multimesh=batch;node.material_override=mature_flame_core if group.core else mature_flame_outer
+		node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var bounds:=AABB()
+		for mi in group.nodes:
+			var pos:Vector3=mi.get_parent().position
+			var local_bound:=AABB(pos-Vector3.ONE*1.2,Vector3.ONE*2.4)
+			bounds=local_bound if not bounds.has_volume() else bounds.merge(local_bound)
+		node.custom_aabb=bounds;node.hide();chamber.add_child(node)
+		var buffer:=PackedFloat32Array();buffer.resize(group.nodes.size()*12)
+		mobile_flame_batches.append({"node":node,"nodes":group.nodes,"buffer":buffer})
+
+func _update_mobile_flame_batches(dt:float,force:bool=false)->void:
+	if not is_instance_valid(realm_ref) or not is_instance_valid(chamber):return
+	var want:bool=mobile_flame_batch_enabled and visual_budget_enabled and mature_finish_active and realm_ref.mobile_scene and realm_ref.quality!="low" and visible_flame_assemblies>0
+	if want!=mobile_flame_batch_active:
+		if want:_make_mobile_flame_batches()
+		mobile_flame_batch_active=want and not mobile_flame_batches.is_empty()
+		for rec in original_flame_meshes:
+			if is_instance_valid(rec.node):rec.node.visible=not mobile_flame_batch_active
+		for group in mobile_flame_batches:
+			group.node.visible=mobile_flame_batch_active
+		force=true
+	if not mobile_flame_batch_active:return
+	flame_batch_clock+=dt
+	if not force and flame_batch_clock<.055:return
+	flame_batch_clock=0.
+	# One typed transform buffer upload per sector instead of per-flame
+	# material draw. Parent torch animation retains its exact current local pose;
+	# shader TIME provides continuous flicker between buffer updates.
+	for group in mobile_flame_batches:
+		var buffer:PackedFloat32Array=group.buffer
+		var count:=0
+		for mi in group.nodes:
+			var f:Node3D=mi.get_parent()
+			if not f.visible:continue
+			var tr:Transform3D=f.transform*mi.transform
+			var j:=count*12
+			buffer[j]=tr.basis.x.x;buffer[j+1]=tr.basis.y.x;buffer[j+2]=tr.basis.z.x;buffer[j+3]=tr.origin.x
+			buffer[j+4]=tr.basis.x.y;buffer[j+5]=tr.basis.y.y;buffer[j+6]=tr.basis.z.y;buffer[j+7]=tr.origin.y
+			buffer[j+8]=tr.basis.x.z;buffer[j+9]=tr.basis.y.z;buffer[j+10]=tr.basis.z.z;buffer[j+11]=tr.origin.z
+			count+=1
+		group.buffer=buffer
+		var node:MultiMeshInstance3D=group.node
+		node.multimesh.buffer=buffer
+		node.multimesh.visible_instance_count=count
+		node.visible=count>0
 
 func _material(key:String,texture:String,color:Color,rough:float=0.84,metal:float=0.0)->StandardMaterial3D:
 	var m:=StandardMaterial3D.new()
