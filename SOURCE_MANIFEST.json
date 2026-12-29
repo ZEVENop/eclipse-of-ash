@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C113-Exact-FPP-Arm-Extraction",
-  "native_regressions": "169/169 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C114-Exact-Original-Terrain-Boot-Cache",
+  "native_regressions": "170/170 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 39046,
-      "sha256": "d5721bcf335c42b4ce4b0a8510360d2e4d41db10286b3b96775890b02428ab65"
+      "size": 39674,
+      "sha256": "cbf30fbbcf0c2d985adbf87a0283914384b35b12f155da2aa1043a4b519f3465"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -19259,8 +19259,8 @@
       "sha256": "bf73872b7afad9b8471017ddb93b13564d53df1ef28bc57515e8204cbc79468c"
     },
     "world/original_terrain.gd": {
-      "size": 62487,
-      "sha256": "850a06066d0ed4a177b4c7109d3c59d04858a2c500ed02c72a810e233e02d75f"
+      "size": 65570,
+      "sha256": "d2a0f6b6446b2f8898e1a87e7b047b25f78d2c242eea61781215a721422da9c1"
     },
     "world/original_terrain.gd.uid": {
       "size": 20,
@@ -20657,6 +20657,22 @@
     "art/fpp_arm_extraction_v165/PROVENANCE.md": {
       "size": 1952,
       "sha256": "6995995b8cb5b8f3850215c38f14bfceedad371c3f1ed0c406a9d991ab267d45"
+    },
+    "assets/world/terrain_cache/original_terrain_grid_v166.res": {
+      "size": 3623770,
+      "sha256": "5180cec6570e7461287c618b11ea36fed04c96b4e3d05cfa1fcf6e2c2591f8ec"
+    },
+    "tests/story_exact_grid_boot_cache_v166.gd": {
+      "size": 5002,
+      "sha256": "46d9b776c89f8b9570f04563008cbc1ecde351a1151fcbf0512e4f92e852b6f8"
+    },
+    "art/terrain_boot_cache_v166/PROVENANCE.md": {
+      "size": 2467,
+      "sha256": "9fa97d4a5eeb370500688bb177ad341887cca929ba85277d624ee4fad6189749"
+    },
+    "art/terrain_boot_cache_v166/regenerate_grid_cache_v166.gd": {
+      "size": 2522,
+      "sha256": "f19655143fe75fc1f151a7ed5b13eb1f039ac7707a1836e7cf12e63ed668bb51"
     }
   }
 }

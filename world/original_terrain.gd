@@ -146,7 +146,54 @@ func _grid_x(z: float, offset: float) -> float:
 
 	return offset + realm.path_x(z) * (1.0 - smoothstep(64.0, 400.0, absf(offset)))
 
+# Exact deterministic C113 grid and render-sector resources. Loading avoids
+# regenerating the same 115,976 original terrain triangles and 58,473
+# analytic coordinates at every boot. Keep the procedural path as fallback.
+const EXACT_GRID_CACHE_PATH:String="res://assets/world/terrain_cache/original_terrain_grid_v166.res"
+const EXACT_GRID_CACHE_SCHEMA:String="eclipse_exact_terrain_grid_v166_c113"
+var use_baked_terrain_grid:bool=true
+var baked_grid_used:bool=false
+
+func _load_exact_terrain_grid()->bool:
+	if not ResourceLoader.exists(EXACT_GRID_CACHE_PATH):return false
+	var data:Resource=load(EXACT_GRID_CACHE_PATH)
+	if data==null or data.get_meta("schema","")!=EXACT_GRID_CACHE_SCHEMA:return false
+	var rows:PackedFloat32Array=data.get_meta("rows",PackedFloat32Array())
+	var cols:PackedFloat32Array=data.get_meta("cols",PackedFloat32Array())
+	var xs:PackedFloat64Array=data.get_meta("x",PackedFloat64Array())
+	var hs:PackedFloat32Array=data.get_meta("heights",PackedFloat32Array())
+	var mesh:Mesh=data.get_meta("source_mesh",null)
+	var sectors:Array=data.get_meta("sectors",[])
+	var triangles:int=int(data.get_meta("triangles",0))
+	if rows.size()!=267 or cols.size()!=219 or xs.size()!=rows.size()*cols.size() or hs.size()!=xs.size():return false
+	if not is_instance_valid(mesh) or mesh.get_surface_count()!=1 or mesh.surface_get_array_len(0)!=xs.size() or mesh.surface_get_array_index_len(0)!=triangles*3 or triangles!=115976 or sectors.size()!=16:return false
+	var count:int=0
+	for info in sectors:
+		if not info is Dictionary or not info.get("mesh") is Mesh or not info.get("rect") is Vector4i:return false
+		var part:Mesh=info.mesh
+		var rect:Vector4i=info.rect
+		if part.get_surface_count()!=1 or rect.z<2 or rect.w<2 or part.surface_get_array_len(0)!=rect.z*rect.w or part.surface_get_array_index_len(0)!=(rect.z-1)*(rect.w-1)*6:return false
+		count+=part.surface_get_array_index_len(0)/3
+	if count!=triangles:return false
+	grid_rows=rows;grid_columns=cols;grid_x_values=xs;grid_height_values=hs
+	terrain_mesh=MeshInstance3D.new()
+	terrain_mesh.name="PlayableSquareTerrain_800x800"
+	terrain_mesh.mesh=mesh;terrain_mesh.material_override=terrain_material
+	terrain_mesh.cast_shadow=int(data.get_meta("source_shadow",GeometryInstance3D.SHADOW_CASTING_SETTING_ON))
+	terrain_mesh.layers=int(data.get_meta("source_layers",1));terrain_mesh.gi_mode=int(data.get_meta("source_gi",GeometryInstance3D.GI_MODE_STATIC))
+	add_child(terrain_mesh)
+	terrain_render_sectors=Node3D.new();terrain_render_sectors.name="ExactGroundRenderSectors41";add_child(terrain_render_sectors)
+	for info in sectors:
+		var n:=MeshInstance3D.new();n.name=str(info.name);n.mesh=info.mesh
+		n.material_override=terrain_material;n.cast_shadow=int(info.shadow);n.layers=int(info.layers);n.gi_mode=int(info.gi)
+		n.set_meta("source_grid_rect",info.rect);terrain_render_sectors.add_child(n)
+	terrain_render_sectors.set_meta("exact_source_triangles",triangles)
+	set_terrain_partitioned(true);baked_grid_used=true
+	return true
+
 func _build_square_ground() -> void :
+	baked_grid_used=false
+	if use_baked_terrain_grid and _load_exact_terrain_grid():return
 
 	grid_rows.clear();grid_columns.clear();grid_height_values.clear();grid_x_values.clear()
 
