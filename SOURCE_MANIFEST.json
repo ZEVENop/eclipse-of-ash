@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C103-Exact-Navigation-Query",
-  "native_regressions": "159/159 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C104-Exact-Local-Building-Batches",
+  "native_regressions": "160/160 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 31241,
-      "sha256": "e6988c5a0389933be2fd3460395a5117986a710c845bbad43fa4c0fdd9cefdbd"
+      "size": 31907,
+      "sha256": "e7ae248e6059e2063ab6093ffe8ea7b294fb8ff1a909740b93340d661fd5b9f8"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 149946,
-      "sha256": "8407e7592556cd7188bac3fd98f16a37038e5950daabb17635011bddc3aba1c1"
+      "size": 150118,
+      "sha256": "53c4d511b570974d0bd7c29273f191092eb06b9e9ae0c955ccd59f201cc4b43a"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -19275,8 +19275,8 @@
       "sha256": "f4e5e1dcf8c90001486f60a69c7cc9a41988391c0f33f41c935d55a7313ee0d3"
     },
     "world/realm.gd": {
-      "size": 97943,
-      "sha256": "2e310fe84cd6300f80621f6e5e54579905919d2736b52b289860aa8275682dd0"
+      "size": 98720,
+      "sha256": "60abeeabcbab8c666e4f1c4bd3ffbe9ef6a24bb75154b8d23f0e18c1cfc65081"
     },
     "world/realm.gd.uid": {
       "size": 20,
@@ -20485,6 +20485,18 @@
     "art/exact_navigation_query_v155/PROVENANCE.md": {
       "size": 1465,
       "sha256": "e69a8ad11c885fc39ede19e74433300b9c38ed3f8413be65f765120f88f41997"
+    },
+    "world/nearby_building_residual_batches_v156.gd": {
+      "size": 6646,
+      "sha256": "2daf96fec479456cb94168cb5456fc642a96465c907f785c8c6b00c7c96744ab"
+    },
+    "tests/story_local_residual_batch_v156.gd": {
+      "size": 8127,
+      "sha256": "642deae87016a2fb5652b38d23648e021860e3de37880eb9ebed89048a781583"
+    },
+    "art/nearby_building_residual_v156/PROVENANCE.md": {
+      "size": 2646,
+      "sha256": "e26106e6dc56d51daae0c19e7e48b11f99013c86c786eac6b6b3b6d2a4d8be27"
     }
   }
 }

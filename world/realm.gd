@@ -61,6 +61,8 @@ var road_visual_rows: Array[Node3D] = []
 var road_visual_stats: Dictionary = {}
 var scenery_batch_stats: Dictionary = {}
 var scenery_batches: Array[Dictionary] = []
+var nearby_building_batches:Node3D
+var simple_building_batch_requested:=false
 var mossvale_giant_records:Array[Dictionary]=[]
 var mossvale_giant_detail:RefCounted
 var face_tree_draw_batches: Node3D
@@ -1233,6 +1235,7 @@ func set_quality(level: String, simulate_mobile:bool=false) -> void :
 				material.roughness_texture=material.get_meta("v22_detail_roughness") if quality=="high" else null
 	if is_instance_valid(terrain_fill): terrain_fill.set_quality(quality)
 	if is_instance_valid(expanse): expanse.set_quality(quality)
+	_refresh_simple_building_batch()
 
 # GL Compatibility on a high-DPI Android display otherwise renders native
 # physical pixels. Low/medium render at the authored 960x540 base (expanded
@@ -1492,6 +1495,7 @@ func _cull_nearby(camera_pos: Vector3) -> void :
 
 
 
+	if is_instance_valid(nearby_building_batches):nearby_building_batches.sync()
 	if is_instance_valid(central_footings):central_footings.update_visibility(camera_pos,draw)
 	if is_instance_valid(terrain_fill):terrain_fill.update_simple_woodland_surface()
 	if mossvale_giant_detail!=null:mossvale_giant_detail.tick()
@@ -1747,6 +1751,15 @@ func set_simple_settlement_grade(enabled:bool,villages:Node3D)->void:
 
 func update_simple_settlement_grade(daylight:float)->void:
 	if settlement_day_grade!=null:settlement_day_grade.refresh(daylight)
+
+func set_simple_building_batch(enabled:bool)->void:
+	simple_building_batch_requested=enabled
+	_refresh_simple_building_batch()
+
+func _refresh_simple_building_batch()->void:
+	if simple_building_batch_requested and mobile_scene and quality=="medium" and not is_instance_valid(nearby_building_batches):
+		nearby_building_batches=load("res://world/nearby_building_residual_batches_v156.gd").new();add_child(nearby_building_batches);nearby_building_batches.configure(self)
+	if is_instance_valid(nearby_building_batches):nearby_building_batches.set_requested(simple_building_batch_requested)
 
 func set_simple_canopy(enabled:bool)->void:
 	if is_instance_valid(terrain_fill):terrain_fill.set_simple_canopy(enabled)
