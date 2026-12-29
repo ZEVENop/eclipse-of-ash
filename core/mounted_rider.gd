@@ -35,7 +35,7 @@ var seat_error: = 0.0
 var fixed_reins: MeshInstance3D
 var fixed_reins_was_visible: bool = false
 var live_reins: MeshInstance3D
-var live_rein_mesh: ImmediateMesh
+var live_rein_mesh: ArrayMesh
 var live_rein_material: Material
 var rein_head_bone: int = -1
 var rein_bit_local: Array[Vector3] = []
@@ -344,7 +344,7 @@ func _begin_live_reins() -> void:
 	var bit_to_head: Transform3D = hsk.get_bone_global_rest(rein_head_bone).affine_inverse() * hsk.get_bone_global_rest(saddle_bone) * saddle_bind
 	# Centers of the two original GLB rein bit-end rings, in raw bind space.
 	rein_bit_local = [bit_to_head * Vector3(0.0034, -0.03305, 0.0379364), bit_to_head * Vector3(-0.0034, -0.03305, 0.0379364)]
-	live_rein_mesh = ImmediateMesh.new()
+	live_rein_mesh = ArrayMesh.new()
 	live_reins = MeshInstance3D.new()
 	live_reins.name = "LiveLeatherReins"
 	live_reins.mesh = live_rein_mesh
@@ -354,18 +354,17 @@ func _begin_live_reins() -> void:
 	live_reins.global_transform = Transform3D.IDENTITY
 	fixed_reins.hide()
 
-func _rein_vertex(v: Vector3, n: Vector3, u: float, vv: float) -> void:
-	live_rein_mesh.surface_set_normal(n)
-	live_rein_mesh.surface_set_uv(Vector2(u, vv))
-	live_rein_mesh.surface_add_vertex(v)
-
+# Submit the identical unindexed leather triangles in one array surface,
+# rather than 384 individual vertex/normal/UV renderer calls. Preserve the
+# real posed bit and hand attachments, normals, UVs, material and lifecycle.
 func _update_live_reins(armed: bool) -> void:
 	if not is_instance_valid(live_reins) or not is_instance_valid(fixed_reins) or rein_bit_local.size() != 2: return
 	fixed_reins.hide()
-	live_rein_mesh.clear_surfaces()
-	live_rein_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, live_rein_material)
 	rein_hand_endpoints.clear()
 	rein_rendered_segments = 0
+	var vertices:=PackedVector3Array()
+	var normals:=PackedVector3Array()
+	var uvs:=PackedVector2Array()
 	var up: Vector3 = horse.global_basis.y.normalized()
 	var right: Vector3 = horse.global_basis.x.normalized()
 	for i in range(2):
@@ -376,7 +375,6 @@ func _update_live_reins(armed: bool) -> void:
 		var end: Vector3 = _saddle_point(Vector3(sign_value * 0.0032, -0.0105, 0.0415)) if resting else _bone_world("Middle1." + side)
 		if not end.is_finite(): continue
 		rein_hand_endpoints.append(end)
-		# A small slack catenary, with an outward curve to clear the neck.
 		var points: Array[Vector3] = []
 		for k in range(9):
 			var f: float = float(k) / 8.0
@@ -391,17 +389,25 @@ func _update_live_reins(armed: bool) -> void:
 			var w: Vector3 = width * 0.010
 			var h: Vector3 = normal * 0.003
 			var offsets: Array[Vector3] = [w+h, -w+h, -w-h, w-h]
+			var u0:float=float(k)/8.0
+			var u1:float=float(k+1)/8.0
 			for face in range(4):
 				var next: int = (face + 1) % 4
 				var n: Vector3 = (offsets[face] + offsets[next]).normalized()
-				_rein_vertex(a+offsets[face], n, float(k)/8.0, 0.0)
-				_rein_vertex(b+offsets[face], n, float(k+1)/8.0, 0.0)
-				_rein_vertex(b+offsets[next], n, float(k+1)/8.0, 1.0)
-				_rein_vertex(a+offsets[face], n, float(k)/8.0, 0.0)
-				_rein_vertex(b+offsets[next], n, float(k+1)/8.0, 1.0)
-				_rein_vertex(a+offsets[next], n, float(k)/8.0, 1.0)
+				var a0:Vector3=a+offsets[face]
+				var b0:Vector3=b+offsets[face]
+				var b1:Vector3=b+offsets[next]
+				var a1:Vector3=a+offsets[next]
+				vertices.append(a0);vertices.append(b0);vertices.append(b1);vertices.append(a0);vertices.append(b1);vertices.append(a1)
+				normals.append(n);normals.append(n);normals.append(n);normals.append(n);normals.append(n);normals.append(n)
+				uvs.append(Vector2(u0,0.0));uvs.append(Vector2(u1,0.0));uvs.append(Vector2(u1,1.0));uvs.append(Vector2(u0,0.0));uvs.append(Vector2(u1,1.0));uvs.append(Vector2(u0,1.0))
 			rein_rendered_segments += 1
-	live_rein_mesh.surface_end()
+	live_rein_mesh.clear_surfaces()
+	if not vertices.is_empty():
+		var arrays:Array=[];arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX]=vertices;arrays[Mesh.ARRAY_NORMAL]=normals;arrays[Mesh.ARRAY_TEX_UV]=uvs
+		live_rein_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		live_rein_mesh.surface_set_material(0,live_rein_material)
 
 func _wrist_weapon_orientation(axis_world: Vector3) -> Basis:
 	var i: int = bone_map.get("Wrist." + weapon_hand, -1)

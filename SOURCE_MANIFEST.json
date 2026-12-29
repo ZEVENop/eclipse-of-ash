@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C106-Exact-Terrain-Visibility-Query",
-  "native_regressions": "162/162 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C107-Staged-Exploration-Preload-And-Exact-Reins",
+  "native_regressions": "163/163 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 33170,
-      "sha256": "683e3a3b4fc2ba4464c5bf00b312d1b25a4c4206dd18312a7852554610bf9144"
+      "size": 34195,
+      "sha256": "3d87cdbca619e6f9a9f0e445feda1aa78f4d03a5a7689b389d672ee5c484048a"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -17019,8 +17019,8 @@
       "sha256": "d9ac0236ea739972864efb672aa89fbf2c24430cfe73a26b66a34978a723259d"
     },
     "core/game.gd": {
-      "size": 150118,
-      "sha256": "53c4d511b570974d0bd7c29273f191092eb06b9e9ae0c955ccd59f201cc4b43a"
+      "size": 152442,
+      "sha256": "05a8c7f4b3ad3f856dd4ce94fa65b5b6e2a3c1359e3ab565bce868a4cf84365e"
     },
     "core/game.gd.uid": {
       "size": 20,
@@ -17031,8 +17031,8 @@
       "sha256": "dad22e3619b9f6c2b0399cb79e753727636d4f016a6915ee65ef5cd94873fbe7"
     },
     "core/mounted_rider.gd": {
-      "size": 24920,
-      "sha256": "c2220d3f330aa707d1e7f3bb13c4a27337c88a376bbae843911e8d385fb5994b"
+      "size": 25450,
+      "sha256": "1b479b81ccc9c2309101da8705c948e190a6be112e95bbd00329fd7e232d7702"
     },
     "core/potion_drink_v19.gd": {
       "size": 17030,
@@ -20513,6 +20513,14 @@
     "art/terrain_visibility_query_v158/PROVENANCE.md": {
       "size": 1794,
       "sha256": "ebdd22739231289632169610b23f19dadc0eccc199e9312590b0f000e3234f22"
+    },
+    "tests/story_exploration_preload_reins_v159.gd": {
+      "size": 9880,
+      "sha256": "4ba65f8f5cee945b8385abbb8f8d496a876cf444606a9336d1b8b80230f718ef"
+    },
+    "art/exploration_preload_reins_v159/PROVENANCE.md": {
+      "size": 3477,
+      "sha256": "6f40fc9f388b99dd4a47fda28fd8431d2753c77c646cc91ffb3290dfbf10ed5a"
     }
   }
 }

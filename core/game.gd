@@ -9,6 +9,37 @@ func _boot_stage(percent:float,status:String)->void:
 	boot_progress.emit(percent,status)
 	await get_tree().process_frame
 	await get_tree().process_frame
+# Prepare original exploration resources while the real staged loading overlay
+# is still visible. Keep the same lazy scene creation, route checks and physics.
+const SIMPLE_EXPLORATION_WARM_PATHS:Array[String]=[
+	"res://world/ashwood_witness_v137.gd",
+	"res://assets/actors/ashwood_witness/ashwood_witness_lod0.glb",
+	"res://assets/actors/ashwood_witness/ashwood_witness_lod1.glb",
+	"res://assets/actors/ashwood_witness/ashwood_witness_lod2.glb",
+	"res://world/story_woodland_floor_v140.gd",
+	"res://world/moonwake_skiff_v138.gd",
+	"res://assets/world/moonwake/moonwake_river_skiff.glb"]
+var simple_exploration_warm_cache:Dictionary={}
+func _prewarm_simple_exploration()->void:
+	# One resource per stage; no extra loader subthreads on a modest phone.
+	for i in SIMPLE_EXPLORATION_WARM_PATHS.size():
+		await _boot_stage(92.0+float(i),"Preparing the witness, woodland and waterways…")
+		var path:String=SIMPLE_EXPLORATION_WARM_PATHS[i]
+		var resource:Resource=null
+		if ResourceLoader.has_cached(path):resource=load(path)
+		else:
+			var result:=ResourceLoader.load_threaded_request(path,"",false)
+			if result==OK:
+				var status:=ResourceLoader.load_threaded_get_status(path)
+				while status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+					await get_tree().process_frame
+					status=ResourceLoader.load_threaded_get_status(path)
+				if status==ResourceLoader.THREAD_LOAD_LOADED:resource=ResourceLoader.load_threaded_get(path)
+		# An unavailable prewarm is not a new gameplay failure: the original
+		# lazy loading and validation paths below remain unchanged.
+		if is_instance_valid(resource):simple_exploration_warm_cache[path]=resource
+func _release_exploration_warm_range(first:int,last:int)->void:
+	for i in range(first,last+1):simple_exploration_warm_cache.erase(SIMPLE_EXPLORATION_WARM_PATHS[i])
 const Realm = preload("res://world/realm.gd")
 const Traversal = preload("res://world/traversal_surfaces_v19.gd")
 const Soundscape = preload("res://audio/soundscape.gd")
@@ -343,6 +374,9 @@ func _ready() -> void :
 	else: realm.set_quality(realm.quality)
 	economy = preload("res://world/loot_economy.gd").new();add_child(economy);economy.configure(self);economy.attach_ui()
 	survival = preload("res://story/survival.gd").new();add_child(survival);survival.build(self);battle.survival = survival
+	# Complete the loading yields BEFORE scheduling physical waygate placement.
+	# Waygates must wait for the first enabled physics step, as before.
+	if staged_boot and not creator_build:await _prewarm_simple_exploration()
 	sky_waygates=preload("res://world/sky_waygates_v22.gd").new();add_child(sky_waygates);sky_waygates.build(self)
 	if creator_build:
 		creator_editor = preload("res://core/creator_editor.gd").new()
@@ -437,6 +471,7 @@ func start_game(chill: bool, with_intro: bool) -> void :
 	if is_instance_valid(npc_dialogue) and npc_dialogue.is_open(): _close_npc_dialogue()
 	_set_swimming(false)
 	campaign.chill = chill
+	if not campaign.story.simple_knight or campaign.survival:simple_exploration_warm_cache.clear()
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not chill and not campaign.survival)
 	if is_instance_valid(realm.day_night):realm.day_night.set_simple_day_grade(campaign.story.simple_knight and not campaign.survival)
 	realm.set_simple_mossvale(campaign.story.simple_knight and not campaign.survival)
@@ -926,10 +961,12 @@ func _physics_process(dt: float) -> void :
 		w.name="AshwoodWitness";add_child(w)
 		if w.configure(realm):ashwood_witness=w
 		else:w.queue_free()
+		_release_exploration_warm_range(0,3)
 	if is_instance_valid(ashwood_witness):ashwood_witness.tick(dt,player_body.position,camera.global_position,witness_enabled)
 	var woodland_enabled:bool=campaign.story.simple_knight and not campaign.survival and interior_kind.is_empty() and not _in_demon_realm() and not _in_castle(player_body.position)
 	if woodland_enabled and not is_instance_valid(woodland_floor) and player_body.position.z<10.:
 		woodland_floor=load("res://world/story_woodland_floor_v140.gd").new();add_child(woodland_floor);woodland_floor.setup(realm)
+		_release_exploration_warm_range(4,4)
 	if is_instance_valid(woodland_floor):woodland_floor.tick(dt,player_body.position,woodland_enabled)
 	if creator_build:
 		battle.creator_allowed = true
@@ -982,6 +1019,7 @@ func _physics_process(dt: float) -> void :
 		var b=load("res://world/moonwake_skiff_v138.gd").new();b.name="MoonwakeSkiff";add_child(b)
 		if b.configure(self,load("res://assets/world/moonwake/moonwake_river_skiff.glb")):moonwake=b
 		else:b.queue_free()
+		_release_exploration_warm_range(5,6)
 	var aboard:bool=is_instance_valid(moonwake) and moonwake.tick(dt,d,false)
 	var indoors_castle:bool=false
 	if aboard:
@@ -2908,6 +2946,7 @@ func _load_checkpoint(in_survival: bool = false, in_chill:bool=false) -> void :
 	campaign.kaelen = d.get("kaelen", false)
 	campaign.ending = str(d.get("ending", ""))
 	campaign.load_story(d.get("story", {}) if not in_survival else {})
+	if not campaign.story.simple_knight or in_survival:simple_exploration_warm_cache.clear()
 	if is_instance_valid(realm.day_night):realm.day_night.set_story_chiaroscuro(campaign.story.guided_start and not campaign.chill and not in_survival)
 	if is_instance_valid(realm.day_night):realm.day_night.set_simple_day_grade(campaign.story.simple_knight and not in_survival)
 	realm.set_simple_mossvale(campaign.story.simple_knight and not in_survival)
