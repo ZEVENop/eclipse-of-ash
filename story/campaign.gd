@@ -106,7 +106,7 @@ func quest_lore()->String:
 				"keeper":return "Your crest is burned, your name erased. Mara kept the names of the crown's missing soldiers."
 				"riel":return "Mara remembers the coat, not the face. Riel keeps cards that once held the names of the living."
 				"scouts":return "The patrols carry the crown's orders. Dismount before them; lock onto one scout at blade's reach. Guard or use Riel's Rune Burst if surrounded."
-				"warriors":return "The crown's patrol wears stolen names like medals. Rest before entering the Deep Forest; face one foe at a time."
+				"warriors":return "The crown's patrol wears stolen names like medals. Rest before the Deep Forest. If surrounded, tap More > Skills > Rune Burst, then strike."
 				"watcher":return "The watcher protects the crown's last honest seal. Lock on and guard its flying bolts; let the old stone's magic turn against it."
 				"seal":return "The Watcher has fallen. Follow the road into the Deep Forest; the iron seal may name the hand that betrayed your regiment."
 				"dead":return "Aurelian's seal leads where the cave holds soldiers without names. Guard, then strike when they approach."

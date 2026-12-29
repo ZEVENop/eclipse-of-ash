@@ -187,6 +187,7 @@ func _spawn_story_patrol(id:String,p:Vector3,key:String)->void:
 		actor.set_meta("story_patrol",key)
 		actor.set_meta("story_objective",true)
 		if key.begins_with("scout:"):actor.set_meta("original_scout_home",actor.home)
+		if key in ["warrior:0","warrior:1"]:actor.set_meta("original_warrior_home",actor.home)
 
 # The guided opening leads the player down the physical old bridge.
 # Its three story patrol scouts must be inside the walkable forest road,
@@ -209,6 +210,22 @@ func configure_story_patrol_approach(enabled:bool)->void:
 			home=candidate
 		a.set_meta("guided_scout_route",enabled)
 		preload("res://combat/story_scout_finish_v111.gd").apply(a,enabled)
+		a.home=home;a.position=home;a.base_y=home.y
+	# Only the two required original guided Deep Forest warriors use the
+	# dry southern bridge approach. The third shaman and legacy homes stay
+	# unchanged. Never relocate a defeated patrol or modify its combat stats.
+	for a in enemies:
+		if not is_instance_valid(a) or a.dead or not a.has_meta("original_warrior_home"):continue
+		if bool(a.get_meta("guided_warrior_route",false))==enabled:continue
+		var home:Vector3=a.get_meta("original_warrior_home")
+		if enabled:
+			var index:int=int(str(a.get_meta("story_patrol","warrior:0")).get_slice(":",1))
+			var z:float=-98.0 if index==0 else -108.5
+			var x:float=realm.path_x(z)+(-.85 if index==0 else .85)
+			var candidate:=Vector3(x,_floor(Vector3(x,0,z)),z)
+			if not _legal(candidate) or _safe(candidate) or is_finite(realm.water_surface_at(x,z)):continue
+			home=candidate
+		a.set_meta("guided_warrior_route",enabled)
 		a.home=home;a.position=home;a.base_y=home.y
 	ai_selection_dirty=true
 
@@ -1552,14 +1569,15 @@ func update(dt: float) -> void :
 		# of chasing from the entire forest. All other enemies retain
 		# the original pursuit range and patrol route.
 		var guided_scout:bool=a.get_meta("guided_scout_route",false)
-		var pursuit_range:float=4.7 if guided_scout else 12.0
+		var guided_warrior:bool=a.get_meta("guided_warrior_route",false)
+		var pursuit_range:float=4.7 if guided_scout else (6.0 if guided_warrior else 12.0)
 		if dist < pursuit_range and dist > melee_reach - 0.45 and a.poise <= 0 and (not _safe(hero.position) or placed):
 			var direction:Vector3=delta.normalized()
 			var stride:float=dt*_speed(a,2.0 if a.kind=="fiendling" else (.92 if a.kind=="troll" else 1.3))
 			for turn in [0.,.55,-.55]:
 				var step_dir:Vector3=direction.rotated(Vector3.UP,turn)
 				var proposed:Vector3=a.position+step_dir*stride
-				if proposed.distance_to(a.home)<(3.8 if guided_scout else 18.0) and _can_enemy_step(a,proposed) and _crowd_step_open(a,proposed):
+				if proposed.distance_to(a.home)<(3.8 if guided_scout else (4.8 if guided_warrior else 18.0)) and _can_enemy_step(a,proposed) and _crowd_step_open(a,proposed):
 					var ray:=PhysicsRayQueryParameters3D.create(a.position+Vector3.UP*.65,proposed+Vector3.UP*.65,1)
 					if get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
 						a.position=proposed;a.position.y=_floor(a.position);moving=true
@@ -1568,7 +1586,7 @@ func update(dt: float) -> void :
 			if not moving:a.rotation.y=lerp_angle(a.rotation.y,atan2(-direction.x,-direction.z),1.-exp(-dt*7.))
 		if not moving and dist > 5.0 and dist < 30.0 and a.kind in ["scout", "warrior", "undead", "elite", "zombie", "skeleton", "troll", "iron_guardian", "fiendling"]:
 			var angle: float = Time.get_ticks_msec() * 0.00024 + a.home.x * 0.31
-			var patrol: Vector3 = a.home + Vector3(cos(angle) * (.55 if guided_scout else 2.15), 0, sin(angle) * (.65 if guided_scout else 1.72))
+			var patrol: Vector3 = a.home + Vector3(cos(angle) * (.55 if guided_scout else (.75 if guided_warrior else 2.15)), 0, sin(angle) * (.65 if guided_scout else (.85 if guided_warrior else 1.72)))
 			var dpat: Vector3 = patrol - a.position
 			dpat.y = 0
 			if dpat.length() > 0.25:

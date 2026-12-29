@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C107-Staged-Exploration-Preload-And-Exact-Reins",
-  "native_regressions": "163/163 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C108-Guided-Deep-Forest-Warrior-Route",
+  "native_regressions": "164/164 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 34195,
-      "sha256": "3d87cdbca619e6f9a9f0e445feda1aa78f4d03a5a7689b389d672ee5c484048a"
+      "size": 34930,
+      "sha256": "1163877e1a6c08ca76e4023c166b3b0d075fd502dc9b72b038f5e09cd6da505c"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16939,8 +16939,8 @@
       "sha256": "0dd371477659a8d15fc70d7c5f24aa3937624fb2d33f72c5d87d5a79b1431227"
     },
     "combat/battle.gd": {
-      "size": 136624,
-      "sha256": "d015e7227caf3635360a4f2aac136ff0cf9cc7d739ebd77fa470b9de1526987d"
+      "size": 137812,
+      "sha256": "24c2fb554fc87c5d9d3fbf4833597ecd6f759ec0aefbabbf595a33bc6f3119e2"
     },
     "combat/battle.gd.uid": {
       "size": 19,
@@ -17067,8 +17067,8 @@
       "sha256": "afd414c5a82b56547618a61310a0a3a4468effd6928d4a6a6c17a2639cba1f01"
     },
     "story/campaign.gd": {
-      "size": 13330,
-      "sha256": "565d7feb07d9a0b97071353d0d0dd081f7b92400074501f488aac7752e52be2c"
+      "size": 13357,
+      "sha256": "6446131a4a6c166501f371c063675c9ed81a38abd21ec938ca3f78d69be29ddf"
     },
     "story/campaign.gd.uid": {
       "size": 20,
@@ -20521,6 +20521,14 @@
     "art/exploration_preload_reins_v159/PROVENANCE.md": {
       "size": 3477,
       "sha256": "6f40fc9f388b99dd4a47fda28fd8431d2753c77c646cc91ffb3290dfbf10ed5a"
+    },
+    "tests/story_guided_warrior_route_v160.gd": {
+      "size": 3494,
+      "sha256": "a15a74437c752e39121f520285b378028ed2305904c7e72762cad0f22abcc3af"
+    },
+    "art/guided_warrior_route_v160/PROVENANCE.md": {
+      "size": 1738,
+      "sha256": "093c5a77cc308e5bb3233b1808c235c19692929d03e3d27fc36400d3bc650e50"
     }
   }
 }
