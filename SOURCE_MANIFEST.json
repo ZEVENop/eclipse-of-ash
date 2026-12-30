@@ -1,14 +1,14 @@
 {
-  "checkpoint": "DebtOfHeaven-Simple-Quality-C116-Selected-Original-PBR-Data-Texture-Budget",
-  "native_regressions": "172/172 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
+  "checkpoint": "DebtOfHeaven-Simple-Quality-C117-Astra-Architecture-Native-LOD",
+  "native_regressions": "173/173 exact native after cloud reset recovery; candidate and independent main native GL; handset untested",
   "published_files": {
     ".gitignore": {
       "size": 348,
       "sha256": "3764112566ffdc8cbe4cfaebd13547304dda5a7d679e12ec4de34b05d4d57ef2"
     },
     "README.md": {
-      "size": 40787,
-      "sha256": "fc3cca226e8bdcb09487132c03458ea598ff327d5a603a3c25547784c900b27c"
+      "size": 41441,
+      "sha256": "138ce56fba9788cf9a0c9dc57d36ff6f0e37fb4b9c4658126e544fd22553b419"
     },
     "ROADMAP.md": {
       "size": 3372,
@@ -16487,12 +16487,12 @@
       "sha256": "741d309552852fbb351f51257545f41420f79d1cc793ba1f5806be922b84b833"
     },
     "assets/world/cathedral.glb": {
-      "size": 2460260,
-      "sha256": "f91b0a0a27e5cb0b864f53130138e7fef37a0480874caeffa042b176d5a8929b"
+      "size": 3157924,
+      "sha256": "d2b3d7f6c817f224b31b8957dc641db7b9fd2d6eceb6c50635f3301b704500ac"
     },
     "assets/world/cathedral.glb.import": {
-      "size": 887,
-      "sha256": "be2c4dbad16e0068bbbc4130caae48e45a4876411b549784cff43617e3566b39"
+      "size": 933,
+      "sha256": "d0ee645d30e1e7e135766b4af50b73cc5706aca9239218d1f399e007c4e139e8"
     },
     "assets/world/cathedral_AshMasonry.png": {
       "size": 88560,
@@ -16615,12 +16615,12 @@
       "sha256": "bdb8b19065a3714b7f5abb665666431c53ae774713c0629f40a99d2eeb82ff7e"
     },
     "assets/world/gatehouse.glb": {
-      "size": 1114980,
-      "sha256": "9615b0c891628440294d910fddf603b1cef7b75a92c730788945b4fb5821162d"
+      "size": 1072660,
+      "sha256": "258fc1b53992aedd854991c3eddf507e18d1b955ba7ee85d45ab7b46750d0e17"
     },
     "assets/world/gatehouse.glb.import": {
-      "size": 887,
-      "sha256": "f4ef6d82dffce6608d7f4ef26d07117d8874fa36b641370a3ccae16be6e4b30a"
+      "size": 933,
+      "sha256": "3feedb980681d7183b26565b9b410de71395a8ef8032adb4d9560ef22c022a62"
     },
     "assets/world/gatehouse_AshMasonry.png": {
       "size": 88560,
@@ -16647,12 +16647,12 @@
       "sha256": "74626f754d01b9e505bb071e6993cce0bf257e81c74144c0bc8ed7e8f7e6b999"
     },
     "assets/world/house.glb": {
-      "size": 1106132,
-      "sha256": "ca20fc22ef46e47c42fe2cb063d98b2dd237985cf94ff1c426ea9761e8c05d8b"
+      "size": 682924,
+      "sha256": "4dbe4ecb26964c2224dbec2a2d2424ed02aa864ef12564763f2aefa35808d43b"
     },
     "assets/world/house.glb.import": {
-      "size": 875,
-      "sha256": "b516a87414d334e7e106ddebb1e219a831784e1e3c3f5b4c14dff4c468592860"
+      "size": 921,
+      "sha256": "eb54bad29617fac138dce2319b0674ff908a24ce15814e1177849bc23bac9f89"
     },
     "assets/world/house_Iron.png": {
       "size": 82285,
@@ -16767,12 +16767,12 @@
       "sha256": "e62cf3e4e6e39b262328d16f546b4dd5ea9c9add236d99ad4477f8de8ab80b75"
     },
     "assets/world/potion_shop.glb": {
-      "size": 1091400,
-      "sha256": "dfd33fe887623fd76387518b3a45e7487dd95f68f2212127a90e9488916b6750"
+      "size": 840904,
+      "sha256": "2fc904423cfed04dc8c65d5b8cf67d5165e6fed194058732352930d2d5e267df"
     },
     "assets/world/potion_shop.glb.import": {
-      "size": 892,
-      "sha256": "bc8bcfa205c6e415f7d20510cd7ab16f2d1725e39926fd925c8460efb101772d"
+      "size": 938,
+      "sha256": "ef8a0e3b6e07be18f3e19c9e152b49ae52613ed6b171759305ba2a840f648c4d"
     },
     "assets/world/potion_shop_AlchemyCorkGrain.png": {
       "size": 6249,
@@ -16863,12 +16863,12 @@
       "sha256": "a4fa30c70c250a87789f1a14d52edd21d0693e339535f85c463880655763fb6b"
     },
     "assets/world/tower.glb": {
-      "size": 782832,
-      "sha256": "76b6b439f8f14f92483693ab3acd6a6a2933830a80bc6734c7f07de87505b5f9"
+      "size": 434728,
+      "sha256": "11ba01765cec9df49d2ca4b35ad00ceb426c9e57a980c0664d4e4d2e43eeb6a5"
     },
     "assets/world/tower.glb.import": {
-      "size": 874,
-      "sha256": "1cd9297307c34f005d9d9ff87a824e2455eea282acb16b919010761f060d4d5e"
+      "size": 920,
+      "sha256": "4ff124151d76e9e683dc35e7f14e7c61c27bda729dff2b55972e42177ca54c90"
     },
     "assets/world/tower_Cloth.png": {
       "size": 75087,
@@ -20729,6 +20729,186 @@
     "art/mobile_data_texture_v168/PROVENANCE.md": {
       "size": 5247,
       "sha256": "9c0b8e43ad0ade7d33a701125b982709ee0051cd949b5065c47d8b1c726b2ff4"
+    },
+    "art/astra_environment_v169/PROVENANCE.md": {
+      "size": 2331,
+      "sha256": "e49e5ae1b1d9f54f565ae320960fe2e1539f502b1abeffe9b313289f8d0a6996"
+    },
+    "assets/world/eb_surfaces/ashlar_n.png": {
+      "size": 100740,
+      "sha256": "7f0c9078d182f79bc791b6ea9050d19d6c4b60696030d45f1271671632938885"
+    },
+    "assets/world/eb_surfaces/ashlar_n.png.import": {
+      "size": 1015,
+      "sha256": "6a10229f65e9c80da32d373475b9c8f780552d3e2cc09b74a3753ef564ec2e0b"
+    },
+    "assets/world/eb_surfaces/ashlar_rm.png": {
+      "size": 12350,
+      "sha256": "a64f62e361a8ee17a2d0c5606ecce8f943cce4a1ae5ed4c56ba3737cdc85dd33"
+    },
+    "assets/world/eb_surfaces/ashlar_rm.png.import": {
+      "size": 1020,
+      "sha256": "a1c1d51471b833e97d348170dbdb64d51835a3e2f98851b5f46298ff585fdca6"
+    },
+    "assets/world/eb_surfaces/cathedral_CutLimestone.png": {
+      "size": 114993,
+      "sha256": "98f7a8c31903647be57dc1f201b97d2fbb678814fe6bb0933d200cf5fb12c236"
+    },
+    "assets/world/eb_surfaces/cathedral_CutLimestone.png.import": {
+      "size": 1085,
+      "sha256": "d17d4683a31fcf6679546a78b863f86e125e64707450c725098cb94f4b2e2a55"
+    },
+    "assets/world/eb_surfaces/clay_d.png": {
+      "size": 5354,
+      "sha256": "ecfcdd5af63908b808bb7cb6bde23f52ec8c27b2babc3d727c766b7f53f8dfca"
+    },
+    "assets/world/eb_surfaces/clay_d.png.import": {
+      "size": 1005,
+      "sha256": "f7a6bd82ce6bd21ab0b417f04e246044b97efc0cde8fc95bc01ab31ce4814313"
+    },
+    "assets/world/eb_surfaces/cork_d.png": {
+      "size": 6249,
+      "sha256": "e33b340c942d401330018d3775adcd1cfa8461c1802a8523ba31749a73e8f95b"
+    },
+    "assets/world/eb_surfaces/cork_d.png.import": {
+      "size": 1005,
+      "sha256": "a15123fcd34f225904f4dfba0d6461b8a3667fa25d8a1fbe077453e76f1f5992"
+    },
+    "assets/world/eb_surfaces/dress_n.png": {
+      "size": 17841,
+      "sha256": "c4fd3a55a050e8690d791d4e73f25123cbc4186870b5bda2f4275b30932d5e4b"
+    },
+    "assets/world/eb_surfaces/dress_n.png.import": {
+      "size": 1010,
+      "sha256": "4b9065d4162d2d632312e45c9515842392c421b71f47abb5398237bf8fc3d716"
+    },
+    "assets/world/eb_surfaces/dress_rm.png": {
+      "size": 3134,
+      "sha256": "d7e978c656383afbb75221d8687823941d2bed2520c717c1529cda22dfbcef1d"
+    },
+    "assets/world/eb_surfaces/dress_rm.png.import": {
+      "size": 1015,
+      "sha256": "1be4727eef11c1c4b8bf9daf6f0b1cb534a62cfac7ccb1a93c688c6f264f0a4d"
+    },
+    "assets/world/eb_surfaces/gatehouse_AshMasonry.png": {
+      "size": 129079,
+      "sha256": "2480b29f916c8aeed79bafc7f5de3d414b6f613f6626f3f1c52b6adac0030c1b"
+    },
+    "assets/world/eb_surfaces/gatehouse_AshMasonry.png.import": {
+      "size": 1075,
+      "sha256": "2bbb354627b56fca4a7f5ce9f61e88ec6096c1e3b39000d6dff344285da00290"
+    },
+    "assets/world/eb_surfaces/gatehouse_CutLimestone.png": {
+      "size": 117429,
+      "sha256": "72123a40a16e037d883f07171589acbdb8bee8ffd1baf4829a33d10214c546ab"
+    },
+    "assets/world/eb_surfaces/gatehouse_CutLimestone.png.import": {
+      "size": 1084,
+      "sha256": "b1e71edfb13b6299092ccf8026dd8bf279730d274972ae12856a8a5a57aaafb5"
+    },
+    "assets/world/eb_surfaces/import_lods.gd": {
+      "size": 2204,
+      "sha256": "17f137c1ceef3834b85b3fe63c2f435e2f472f0a3d5baeabd295508319ca712c"
+    },
+    "assets/world/eb_surfaces/iron_d.png": {
+      "size": 30188,
+      "sha256": "7c6e3e6d73c3190b5efb85d0c525f5000ecead52b0c6c98857dd4f29063508a2"
+    },
+    "assets/world/eb_surfaces/iron_d.png.import": {
+      "size": 1005,
+      "sha256": "e97c8f9dd36a1a0674a5183e82ef1901a87a3a31a1503ea632d3fa2d6f6e482d"
+    },
+    "assets/world/eb_surfaces/lime_d.png": {
+      "size": 107658,
+      "sha256": "f4b2cafe015cfaabd13f4e8c71fb525752c53f9ecc2f280ed49d95b27be78c7c"
+    },
+    "assets/world/eb_surfaces/lime_d.png.import": {
+      "size": 1005,
+      "sha256": "ad7abddbcd617a139a1c0a00fa454674dd7c95598d7764aec1c38048d9ecc1a9"
+    },
+    "assets/world/eb_surfaces/lime_n.png": {
+      "size": 22092,
+      "sha256": "d5172ddf0c124ef709af5ae5ff50dcb5c4cba650ed0a898cd6cc6814f3872e1e"
+    },
+    "assets/world/eb_surfaces/lime_n.png.import": {
+      "size": 1005,
+      "sha256": "30dcc9454876166bd3a9b0352a65b176f7b0030ef49bba915f53a64332ea2551"
+    },
+    "assets/world/eb_surfaces/lime_rm.png": {
+      "size": 3100,
+      "sha256": "2ae5d2347438bf5e5151c83db20e907cab66393e6e4d36ff166bfa6557bf0187"
+    },
+    "assets/world/eb_surfaces/lime_rm.png.import": {
+      "size": 1010,
+      "sha256": "f3366f42e96656a7237b8a22b1eabb04f608a49ecdfc0dd3058c0664b4fcecdf"
+    },
+    "assets/world/eb_surfaces/oak_d.png": {
+      "size": 104307,
+      "sha256": "56a69954c3345883edc75d04c8f840a871ce0f2b290fce8b738d9a794f8a83b1"
+    },
+    "assets/world/eb_surfaces/oak_d.png.import": {
+      "size": 1000,
+      "sha256": "4e3f1071f869a963a5667f86d62f0aaa934a2fa547e0c828076b4b8030834e2d"
+    },
+    "assets/world/eb_surfaces/oak_n.png": {
+      "size": 14331,
+      "sha256": "0a3d91a27a6d23f6b1ffbcd4b404ed6bde5212f1e4df8e24f9da448013db32be"
+    },
+    "assets/world/eb_surfaces/oak_n.png.import": {
+      "size": 1000,
+      "sha256": "02d501657b16023f9333b3d43672a09adffb725e5e73e2301d73b151bfc23832"
+    },
+    "assets/world/eb_surfaces/oak_rm.png": {
+      "size": 3316,
+      "sha256": "ef0172aec8ca163f276965069e14a3f114621fbd077db2dfb2e03d2bec20a594"
+    },
+    "assets/world/eb_surfaces/oak_rm.png.import": {
+      "size": 1005,
+      "sha256": "56a9f189daeb01ad0a7f7508a381eb87a64e5e3331de9bd81295de2a1798f310"
+    },
+    "assets/world/eb_surfaces/slate_d.png": {
+      "size": 333318,
+      "sha256": "a6509a2f5408768aa601519f56d58dc70fa2bb83dca8493a111323fdba4d14d1"
+    },
+    "assets/world/eb_surfaces/slate_d.png.import": {
+      "size": 1009,
+      "sha256": "b627ddea2742a5dbbf095a1d6944041be39d5d93ec46db15ef84b58d213b97d2"
+    },
+    "assets/world/eb_surfaces/slate_n.png": {
+      "size": 70234,
+      "sha256": "e8c72cedb6a7c9341ffe60f79b6708bc4bc9cc3ba2c5961d30048e7bd1667ae5"
+    },
+    "assets/world/eb_surfaces/slate_n.png.import": {
+      "size": 1010,
+      "sha256": "89ef5fd1067beea08cdae38b330929a74958f6709ceb382cac46a5e0babb39ce"
+    },
+    "assets/world/eb_surfaces/slate_rm.png": {
+      "size": 11358,
+      "sha256": "68de65c8835f5832d014557818d10002197203eb4c1ef7dc8c6335cc7090bf15"
+    },
+    "assets/world/eb_surfaces/slate_rm.png.import": {
+      "size": 1014,
+      "sha256": "1d3640c88cfbfd433e3545a355de47d039be1ff10123cb474d284d5d4736f2fc"
+    },
+    "assets/world/eb_surfaces/verdigris_d.png": {
+      "size": 32874,
+      "sha256": "b65ec92e6ccf73df775eb3db52175a9fe621f320893e2570ec7c4eaaccd1cc16"
+    },
+    "assets/world/eb_surfaces/verdigris_d.png.import": {
+      "size": 1030,
+      "sha256": "249e2a1db2b22f5d89d234daffe82bf0353a302da12f9026da96ac6413ab901d"
+    },
+    "assets/world/eb_surfaces/wool_d.png": {
+      "size": 4637,
+      "sha256": "d7d4a03dc85ca2ba939a5580ad25281d36c6dd10c114a912cfbff3d47fe7acae"
+    },
+    "assets/world/eb_surfaces/wool_d.png.import": {
+      "size": 1005,
+      "sha256": "ce0d1e95179fa5f7436fd87b7b52110912bc4106d959553359baec8dcd760a27"
+    },
+    "tests/story_astra_environment_lod_v169.gd": {
+      "size": 19174,
+      "sha256": "ac79ca74c5f0dc6e08875bdf0f74bf9e139868c0eb9d6775e5f42aa6e9e4cb2c"
     }
   }
 }
